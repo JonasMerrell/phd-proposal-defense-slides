@@ -484,18 +484,38 @@
                         <path fill="rgba(102, 187, 106, 0.35)" stroke="rgba(46, 125, 50, 0.9)" stroke-width="2">
                           <animate attributeName="d"
                             values="M 75,45 L 145,45 L 145,115 L 75,115 Z;
-                                    M 78,38 L 148,40 L 142,122 L 72,120 Z;
-                                    M 78,38 L 148,40 L 142,122 L 72,120 Z;
+                                    M 63,33 L 143,41 L 157,127 L 77,119 Z;
+                                    M 63,33 L 143,41 L 157,127 L 77,119 Z;
                                     M 75,45 L 145,45 L 145,115 L 75,115 Z"
                             keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         </path>
 
-                        <!-- Crystallographic slip planes inside the square -->
+                        <!-- Crystallographic slip planes deforming with the square -->
                         <g stroke="rgba(46, 125, 50, 0.75)" stroke-width="1.2" stroke-dasharray="3 3">
-                          <line x1="78" y1="82" x2="118" y2="45"/>
-                          <line x1="78" y1="104" x2="138" y2="45"/>
-                          <line x1="88" y1="115" x2="145" y2="58"/>
-                          <line x1="110" y1="115" x2="145" y2="80"/>
+                          <line x1="75" y1="75" x2="115" y2="45">
+                            <animate attributeName="x1" values="75;71;71;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y1" values="75;71;71;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="x2" values="115;111;111;115" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y2" values="45;37;37;45" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          </line>
+                          <line x1="75" y1="95" x2="135" y2="45">
+                            <animate attributeName="x1" values="75;73;73;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y1" values="95;91;91;95" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="x2" values="135;131;131;135" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y2" values="45;39;39;45" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          </line>
+                          <line x1="85" y1="115" x2="145" y2="65">
+                            <animate attributeName="x1" values="85;87;87;85" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y1" values="115;120;120;115" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="x2" values="145;147;147;145" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y2" values="65;70;70;65" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          </line>
+                          <line x1="105" y1="115" x2="145" y2="85">
+                            <animate attributeName="x1" values="105;107;107;105" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y1" values="115;122;122;115" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="x2" values="145;151;151;145" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                            <animate attributeName="y2" values="85;90;90;85" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          </line>
                         </g>
 
                         <!-- Material point dot and label x* -->
@@ -503,55 +523,55 @@
                         <text x="118" y="76" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">x*</text>
                       </g>
 
-                      <!-- 1. Top face oblique arrow (random angle: up and left) -->
-                      <line x1="105" y1="45" x2="101" y2="40" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
-                        <animate attributeName="x1" values="105;108;108;105" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y1" values="45;39;39;45" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="x2" values="101;76;76;101" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y2" values="40;-3;-3;40" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <!-- 1. Top face oblique arrow (pulls up and left, grows longer with load) -->
+                      <line x1="110" y1="45" x2="101" y2="39" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
+                        <animate attributeName="x1" values="110;103;103;110" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y1" values="45;37;37;45" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x2" values="101;71;71;101" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y2" values="39;-5;-5;39" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                       </line>
                       <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">
-                        <animate attributeName="x" values="96;68;68;96" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="36;-7;-7;36" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x" values="93;63;63;93" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="35;-9;-9;35" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         &sigma;*
                       </text>
 
-                      <!-- 2. Bottom face oblique arrow (random angle: down and right) -->
-                      <line x1="120" y1="115" x2="122" y2="121" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
-                        <animate attributeName="x1" values="120;116;116;120" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y1" values="115;121;121;115" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="x2" values="122;132;132;122" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y2" values="121;167;167;121" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <!-- 2. Bottom face oblique arrow (pulls down and right, grows longer with load) -->
+                      <line x1="110" y1="115" x2="119" y2="121" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
+                        <animate attributeName="x1" values="110;117;117;110" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y1" values="115;123;123;115" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x2" values="119;133;133;119" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y2" values="121;169;169;121" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                       </line>
                       <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">
-                        <animate attributeName="x" values="128;140;140;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="128;174;174;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x" values="125;141;141;125" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="128;176;176;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         &sigma;*
                       </text>
 
-                      <!-- 3. Right face oblique arrow (random angle: right and down) -->
-                      <line x1="145" y1="72" x2="151" y2="76" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
-                        <animate attributeName="x1" values="145;145;145;145" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y1" values="72;74;74;72" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="x2" values="151;191;191;151" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y2" values="76;106;106;76" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <!-- 3. Right face oblique arrow (pulls right and down, grows longer with load) -->
+                      <line x1="145" y1="80" x2="151" y2="84" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
+                        <animate attributeName="x1" values="145;150;150;145" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y1" values="80;84;84;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x2" values="151;194;194;151" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y2" values="84;112;112;84" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                       </line>
                       <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">
-                        <animate attributeName="x" values="158;199;199;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="82;112;112;82" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x" values="158;202;202;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="90;118;118;90" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         &sigma;*
                       </text>
 
-                      <!-- 4. Left face oblique arrow (random angle: left and up) -->
-                      <line x1="75" y1="88" x2="69" y2="85" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
-                        <animate attributeName="x1" values="75;75;75;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y1" values="88;87;87;88" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="x2" values="69;27;27;69" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y2" values="85;61;61;85" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <!-- 4. Left face oblique arrow (pulls left and up, grows longer with load) -->
+                      <line x1="75" y1="80" x2="69" y2="76" stroke="var(--obj3)" stroke-width="2" marker-end="url(#stressArrow)">
+                        <animate attributeName="x1" values="75;70;70;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y1" values="80;76;76;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x2" values="69;24;24;69" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y2" values="76;52;52;76" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                       </line>
                       <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">
-                        <animate attributeName="x" values="62;17;17;62" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="82;57;57;82" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="x" values="62;14;14;62" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="72;48;48;72" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         &sigma;*
                       </text>
                     </svg>
