@@ -83,12 +83,13 @@
         <div class="eyebrow obj3">OBJECTIVE 3 &middot; METHOD<span class="rule"></span></div>
         <h2 class="h-title">Plasticity-Aware Local Energy Density</h2>
         <div class="obj-body">
-          <div class="obj-left" style="--c:var(--obj3)">
-            <ul class="obj-list">
-              <li class="fragment" data-fragment-index="0">We must account for global plasticity if we want to handle spectrum loading or fully reversed loading, using EVPSC to compute the macroscopic response</li>
-              <li class="fragment" data-fragment-index="1">Integrating it to the applied loading gives the global plasticity-inclusive energy density, U<sup>T,Global</sup></li>
-              <li class="fragment" data-fragment-index="2">&kappa;(x*) maps this global energy density to the local scale</li>
-              <li class="fragment" data-fragment-index="3">Captures texture-dependent yielding and hardening that a linear-elastic assumption cannot</li>
+          <div class="obj-left" style="--c:var(--obj3); display:flex; flex-direction:column; justify-content:space-between;">
+            <ul class="obj-list" style="gap: 10px;">
+              <li class="fragment" data-fragment-index="0">We must account for global plasticity if we want to handle spectrum loading or fully reversed loading</li>
+              <li class="fragment" data-fragment-index="1">EVPSC serves as a surrogate for the polycrystal response by solving the Eshelby inclusion problem</li>
+              <li class="fragment" data-fragment-index="2">Integrating it to the applied loading gives the global plasticity-inclusive energy density, U<sup>T,Global</sup></li>
+              <li class="fragment" data-fragment-index="3">&kappa;(x*) maps this global energy density to the local scale</li>
+              <li class="fragment" data-fragment-index="4">Captures texture-dependent yielding and hardening that a linear-elastic assumption cannot</li>
             </ul>
           </div>
           <div class="obj-right">
@@ -104,13 +105,13 @@
                 <line x1="136" y1="37" x2="136" y2="290" stroke="var(--text-dim)" stroke-width="1.1" stroke-dasharray="4 3"/>
                 <text x="136" y="306" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
 
-                <g class="fragment" data-fragment-index="1">
+                <g class="fragment" data-fragment-index="2">
                   <path d="M60,290 L85,134 C 94,74 111,45 136,37 L136,290 Z" fill="var(--obj3)" fill-opacity=".2" stroke="none"/>
                   <path d="M112,190 C 124,197 136,201 148,204" stroke="var(--text-dim)" stroke-width="1.3" fill="none" marker-end="url(#dimArrow)"/>
                   <text x="190" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="13">T,Global</tspan></text>
                 </g>
 
-                <g class="fragment" data-fragment-index="2">
+                <g class="fragment" data-fragment-index="3">
                   <rect x="220" y="40" width="160" height="40" fill="var(--surface-2)" stroke="var(--obj2)" stroke-width="1.5"/>
                   <text x="300" y="65" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Linear elastic FE</text>
                   <path d="M300,80 L300,183" stroke="var(--obj2)" stroke-width="1.8" fill="none" marker-end="url(#s2arrow)"/>
