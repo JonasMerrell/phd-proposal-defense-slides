@@ -191,23 +191,11 @@
                           calcMode="linear"/>
                       </path>
 
-                      <!-- Hotspot marker x* right on hole notch curve -->
-                      <g>
-                        <circle r="9" fill="var(--obj3)" opacity="0.25">
-                          <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="r" values="7;12;12;7" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="opacity" values="0.15;0.5;0.5;0.15" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        </circle>
-                        <circle r="4" fill="var(--obj3)">
-                          <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        </circle>
-                        <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)" y="84">
-                          <animate attributeName="x" values="136;132;132;136" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          x*
-                        </text>
-                      </g>
+                      <!-- Marker x* right on hole notch curve -->
+                      <text font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)" y="84">
+                        <animate attributeName="x" values="132;128;128;132" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        x*
+                      </text>
 
                       <!-- Bottom tension arrows -->
                       <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#plateArrowDown)">
@@ -320,24 +308,12 @@
                         </path>
                       </g>
 
-                      <!-- Triple Junction Highlight at x* -->
-                      <g>
-                        <circle r="4" fill="var(--obj3)">
-                          <animate attributeName="cx" values="110;110;110;110" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="cy" values="72;70;70;72" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        </circle>
-                        <circle r="8" fill="none" stroke="var(--obj3)" stroke-width="1.2" stroke-dasharray="2 2">
-                          <animate attributeName="cx" values="110;110;110;110" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="cy" values="72;70;70;72" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="r" values="7;11;11;7" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="opacity" values="0.4;1;1;0.4" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        </circle>
-                        <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">
-                          <animate attributeName="x" values="118;118;118;118" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="y" values="69;67;67;69" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          x*
-                        </text>
-                      </g>
+                      <!-- Triple Junction label at x* -->
+                      <text font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)">
+                        <animate attributeName="x" values="115;115;115;115" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="69;67;67;69" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        x*
+                      </text>
 
                       <!-- Bottom global loading arrows -->
                       <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#polyArrowDown)">
@@ -539,13 +515,8 @@
                         <line x1="110" y1="80" x2="188" y2="28" stroke="var(--rule)" stroke-width="2.4"/>
                         <line x1="110" y1="80" x2="118" y2="150" stroke="var(--rule)" stroke-width="2.4"/>
 
-                        <!-- Plastic strain / dissipation hotspot at Triple Junction x* -->
-                        <circle cx="110" cy="80" r="18" fill="var(--obj3)">
-                          <animate attributeName="opacity" values="0.12;0.52;0.52;0.12" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          <animate attributeName="r" values="14;22;22;14" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        </circle>
-                        <circle cx="110" cy="80" r="4.5" fill="var(--obj3)"/>
-                        <text x="118" y="74" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)">x*</text>
+                        <!-- Triple junction label x* -->
+                        <text x="116" y="74" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)">x*</text>
                       </g>
 
                       <!-- Multiaxial loading arrows on local triple junction -->
