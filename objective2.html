@@ -103,7 +103,131 @@
             <div class="obj-footer">Sim et al., 2025 &middot; Loiodice et al., 2026 &middot; Merrell et al., 2025</div>
           </div>
           <div class="obj-right">
-            <div class="fig-card fill"><img src="figs/training_micros_full.png" alt="Line chart of achieved GNN test R squared for predicting elastic strain energy density versus number of training SEVMs, for four datasets isolating grain orientation, shape, and location effects; dataset 4 which varies all three has not converged even at 9000 training SEVMs"/></div>
+            <div class="fig-card fill" style="padding:8px 12px; display:flex; align-items:center; justify-content:center; background:var(--surface-1); border:1px solid var(--rule); border-radius:8px;">
+              <svg viewBox="0 0 540 380" style="width:100%; height:100%; max-height:460px; font-family:var(--font-sans);" role="img" aria-label="Plot of Achieved GNN test R-squared for predicting elastic strain energy density versus Number of Training SEVMs across four datasets isolating orientation, shape, location, and combined microstructure effects">
+                <defs>
+                  <clipPath id="gnnPlotClip">
+                    <rect x="65" y="25" width="425" height="295"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Gridlines -->
+                <g stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8">
+                  <line x1="65" y1="261.0" x2="490" y2="261.0"/>
+                  <line x1="65" y1="202.0" x2="490" y2="202.0"/>
+                  <line x1="65" y1="143.0" x2="490" y2="143.0"/>
+                  <line x1="65" y1="84.0" x2="490" y2="84.0"/>
+                  <line x1="65" y1="25.0" x2="490" y2="25.0"/>
+                  <line x1="159.4" y1="25" x2="159.4" y2="320"/>
+                  <line x1="253.9" y1="25" x2="253.9" y2="320"/>
+                  <line x1="348.3" y1="25" x2="348.3" y2="320"/>
+                  <line x1="442.8" y1="25" x2="442.8" y2="320"/>
+                </g>
+
+                <!-- 75 SEVM budget indicator -->
+                <line x1="68.5" y1="25" x2="68.5" y2="320" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
+                <text x="72.5" y="39" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="#d62728">75 SEVMs</text>
+
+                <!-- Axes -->
+                <rect x="65" y="25" width="425" height="295" fill="none" stroke="var(--text-dim)" stroke-width="1.4"/>
+
+                <!-- Y Ticks -->
+                <g font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)" text-anchor="end">
+                  <line x1="61" y1="320.0" x2="65" y2="320.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="324.0">0.0</text>
+                  <line x1="61" y1="261.0" x2="65" y2="261.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="265.0">0.2</text>
+                  <line x1="61" y1="202.0" x2="65" y2="202.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="206.0">0.4</text>
+                  <line x1="61" y1="143.0" x2="65" y2="143.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="147.0">0.6</text>
+                  <line x1="61" y1="84.0" x2="65" y2="84.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="88.0">0.8</text>
+                  <line x1="61" y1="25.0" x2="65" y2="25.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="29.0">1.0</text>
+                </g>
+
+                <!-- X Ticks -->
+                <g font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)" text-anchor="middle">
+                  <line x1="65.0" y1="320" x2="65.0" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="65.0" y="338">0</text>
+                  <line x1="159.4" y1="320" x2="159.4" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="159.4" y="338">2000</text>
+                  <line x1="253.9" y1="320" x2="253.9" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="253.9" y="338">4000</text>
+                  <line x1="348.3" y1="320" x2="348.3" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="348.3" y="338">6000</text>
+                  <line x1="442.8" y1="320" x2="442.8" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="442.8" y="338">8000</text>
+                </g>
+
+                <!-- Axis Titles -->
+                <text x="277" y="365" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--text-normal)">Number of Training SEVMs</text>
+                <text transform="rotate(-90)" x="-172" y="18" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--text-normal)">Achieved GNN test <tspan font-style="italic">R</tspan><tspan baseline-shift="super" font-size="10">2</tspan> for predicting <tspan font-style="italic">U</tspan></text>
+
+                <!-- Data Series -->
+                <g clip-path="url(#gnnPlotClip)">
+                  <!-- Dataset #1 -->
+                  <path d="M 65.0,320.0 L 65.5,277.2 L 68.5,113.5 L 72.1,89.0 L 79.2,77.2 L 93.3,49.8 L 121.7,41.2 L 178.3,35.9 L 291.7,37.1 L 518.3,36.5" fill="none" stroke="#1f77b4" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="320.0" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="277.2" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="68.5" cy="113.5" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="89.0" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="79.2" cy="77.2" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="49.8" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="41.2" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="178.3" cy="35.9" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="291.7" cy="37.1" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+
+                  <!-- Dataset #2 -->
+                  <path d="M 65.0,320.0 L 65.5,143.3 L 72.1,77.8 L 93.3,56.9 L 121.7,53.0 L 135.8,46.2 L 301.1,40.6 L 537.2,38.3" fill="none" stroke="#ff7f0e" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="320.0" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="143.3" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="77.8" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="56.9" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="53.0" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="135.8" cy="46.2" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="301.1" cy="40.6" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+
+                  <!-- Dataset #3 -->
+                  <path d="M 65.0,320.0 L 65.5,300.5 L 72.1,141.8 L 93.3,118.2 L 121.7,92.3 L 178.3,75.2 L 291.7,61.3 L 395.6,53.6 L 537.2,54.5" fill="none" stroke="#2ca02c" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="320.0" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="300.5" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="141.8" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="118.2" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="92.3" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="178.3" cy="75.2" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="291.7" cy="61.3" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="395.6" cy="53.6" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+
+                  <!-- Dataset #4 -->
+                  <path d="M 65.0,320.0 L 65.5,307.3 L 72.1,271.6 L 79.2,239.2 L 93.3,197.3 L 121.7,176.3 L 178.3,170.1 L 291.7,167.8 L 518.3,110.0" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="320.0" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="307.3" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="271.6" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="79.2" cy="239.2" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="197.3" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="176.3" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="178.3" cy="170.1" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="291.7" cy="167.8" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                </g>
+
+                <!-- Legend -->
+                <rect x="350" y="180" width="130" height="115" fill="var(--surface-1)" stroke="var(--rule)" stroke-width="1.2" rx="4" opacity="0.95"/>
+                <line x1="360" y1="198" x2="382" y2="198" stroke="#1f77b4" stroke-width="2.4"/>
+                <circle cx="371" cy="198" r="3" fill="#1f77b4"/>
+                <text x="388" y="202" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #1</text>
+                <line x1="360" y1="222" x2="382" y2="222" stroke="#ff7f0e" stroke-width="2.4"/>
+                <circle cx="371" cy="222" r="3" fill="#ff7f0e"/>
+                <text x="388" y="226" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #2</text>
+                <line x1="360" y1="246" x2="382" y2="246" stroke="#2ca02c" stroke-width="2.4"/>
+                <circle cx="371" cy="246" r="3" fill="#2ca02c"/>
+                <text x="388" y="250" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #3</text>
+                <line x1="360" y1="270" x2="382" y2="270" stroke="#d62728" stroke-width="2.4"/>
+                <circle cx="371" cy="270" r="3" fill="#d62728"/>
+                <text x="388" y="274" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #4</text>
+              </svg>
+            </div>
           </div>
         </div>
         <div class="slide-num"></div>
