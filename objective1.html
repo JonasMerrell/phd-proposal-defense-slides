@@ -79,7 +79,7 @@
           <div class="obj-left" style="--c:var(--obj1)">
             <ul class="obj-list" style="gap: 20px;">
               <li class="fragment" data-fragment-index="0" style="font-size: 21px; line-height: 1.48; padding-left: 22px;">LEFM allows for cycles to failure to be computed</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 21px; line-height: 1.48; padding-left: 22px;">A Paris law relates the crack growth rate with K</li>
+              <li class="fragment" data-fragment-index="1" style="font-size: 21px; line-height: 1.48; padding-left: 22px;">A Paris law relates the crack growth rate with <span class="ktx" style="font-size:1.05em;">\Delta K</span></li>
               <li class="fragment" data-fragment-index="2" style="font-size: 21px; line-height: 1.48; padding-left: 22px;">We can integrate the Paris law to determine the number of cycles to failure</li>
             </ul>
           </div>
@@ -93,82 +93,65 @@
                 </defs>
 
                 <!-- Regime Zone Backgrounds -->
-                <rect x="54" y="16" width="84" height="344" fill="rgba(241, 245, 249, 0.6)"/>
-                <rect x="138" y="16" width="120" height="344" fill="rgba(37, 99, 235, 0.05)"/>
-                <rect x="258" y="16" width="88" height="344" fill="rgba(239, 68, 68, 0.04)"/>
+                <rect x="44" y="16" width="90" height="344" fill="rgba(241, 245, 249, 0.6)"/>
+                <rect x="134" y="16" width="124" height="344" fill="rgba(37, 99, 235, 0.05)"/>
+                <rect x="258" y="16" width="90" height="344" fill="rgba(239, 68, 68, 0.04)"/>
 
                 <!-- Regime Dividing Lines -->
                 <g stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3">
-                  <line x1="138" y1="16" x2="138" y2="360"/>
+                  <line x1="134" y1="16" x2="134" y2="360"/>
                   <line x1="258" y1="16" x2="258" y2="360"/>
                 </g>
 
                 <!-- Threshold & Critical Guide Lines -->
                 <g stroke="#64748b" stroke-width="1.1" stroke-dasharray="2.5 2.5">
-                  <line x1="108" y1="16" x2="108" y2="360"/>
+                  <line x1="104" y1="16" x2="104" y2="360"/>
                   <line x1="306" y1="16" x2="306" y2="360"/>
-                  <line x1="54" y1="278" x2="108" y2="278"/>
-                  <line x1="54" y1="96" x2="306" y2="96"/>
                 </g>
 
                 <!-- Outer Frame -->
-                <rect x="54" y="16" width="292" height="344" fill="none" stroke="#334155" stroke-width="2.2"/>
+                <rect x="44" y="16" width="304" height="344" fill="none" stroke="#334155" stroke-width="2.2"/>
 
                 <!-- Regime Titles -->
                 <g font-family="var(--font-sans)" font-size="15.5" font-weight="700" fill="#1e293b" text-anchor="middle">
-                  <text x="96" y="40">Regime I</text>
-                  <text x="198" y="40" fill="#1d4ed8">Regime II</text>
-                  <text x="302" y="40">Regime III</text>
+                  <text x="89" y="40">Regime I</text>
+                  <text x="196" y="40" fill="#1d4ed8">Regime II</text>
+                  <text x="303" y="40">Regime III</text>
                 </g>
 
                 <!-- Paris Law Tangent Line (Dash-Dot) -->
-                <line x1="76" y1="294" x2="318" y2="52" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="9 3 2.5 3" opacity="0.9"/>
+                <line x1="72" y1="294" x2="318" y2="52" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="9 3 2.5 3" opacity="0.9"/>
 
                 <!-- Sigmoidal Crack Growth Curve -->
-                <path d="M 110,348 C 110,296 122,250 144,226 L 254,116 C 274,90 304,58 304,22" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 106,348 C 106,296 118,250 140,226 L 252,116 C 274,90 304,58 304,22" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
                 <!-- Equation Annotation in Regime II -->
-                <g font-family="var(--font-sans)">
-                  <!-- Pointer Arrow -->
-                  <path d="M 210,198 Q 202,188 196,176" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#parisArrow)"/>
-                  <text x="178" y="218" font-size="16" font-weight="700" fill="#0f172a">
-                    <tspan font-style="italic">da</tspan>/<tspan font-style="italic">dN</tspan>
-                  </text>
-                  <text x="168" y="240" font-size="16" font-weight="700" fill="#0f172a">
-                    = <tspan fill="#1d4ed8">C</tspan>(&Delta;<tspan font-style="italic">K</tspan>)<tspan baseline-shift="super" font-size="11.5" fill="#1d4ed8">m</tspan>
-                  </text>
-                </g>
-
-                <!-- Y Ticks / Labels -->
-                <g font-family="var(--font-mono)" font-size="13.5" font-weight="600" fill="#475569" text-anchor="end">
-                  <line x1="49" y1="278" x2="54" y2="278" stroke="#334155" stroke-width="1.5"/>
-                  <text x="46" y="282">log v<tspan baseline-shift="sub" font-size="10">th</tspan></text>
-
-                  <line x1="49" y1="96" x2="54" y2="96" stroke="#334155" stroke-width="1.5"/>
-                  <text x="46" y="100">log v<tspan baseline-shift="sub" font-size="10">cr</tspan></text>
-                </g>
+                <path d="M 210,196 Q 202,186 195,176" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#parisArrow)"/>
+                <foreignObject x="135" y="196" width="140" height="60">
+                  <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:20px; color:#0f172a; font-weight:600;">\dfrac{da}{dN} = C(\Delta K)^m</div>
+                </foreignObject>
 
                 <!-- X Ticks / Labels -->
                 <g font-family="var(--font-mono)" font-size="13.5" font-weight="600" fill="#475569" text-anchor="middle">
-                  <line x1="108" y1="360" x2="108" y2="365" stroke="#334155" stroke-width="1.5"/>
-                  <text x="108" y="380">log &Delta;K<tspan baseline-shift="sub" font-size="10">th</tspan></text>
+                  <line x1="104" y1="360" x2="104" y2="365" stroke="#334155" stroke-width="1.5"/>
+                  <text x="104" y="380">log &Delta;K<tspan baseline-shift="sub" font-size="10">th</tspan></text>
 
                   <line x1="306" y1="360" x2="306" y2="365" stroke="#334155" stroke-width="1.5"/>
                   <text x="306" y="380">log &Delta;K<tspan baseline-shift="sub" font-size="10">cr</tspan></text>
                 </g>
 
                 <!-- Main Axis Titles -->
-                <text x="200" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18.5" font-weight="700" fill="#0f172a">
+                <text x="196" y="404" text-anchor="middle" font-family="var(--font-body)" font-size="18.5" font-weight="700" fill="#0f172a">
                   log &Delta;K
                 </text>
-                <text transform="rotate(-90)" x="-188" y="15" text-anchor="middle" font-family="var(--font-body)" font-size="18.5" font-weight="700" fill="#0f172a">
+                <text transform="rotate(-90)" x="-188" y="16" text-anchor="middle" font-family="var(--font-body)" font-size="18.5" font-weight="700" fill="#0f172a">
                   log (<tspan font-style="italic">da</tspan>/<tspan font-style="italic">dN</tspan>)
                 </text>
               </svg>
             </div>
-            <div class="eq-row" style="justify-content:center; font-size:22px; margin-top:8px;">
-              <span class="eq-base">da/dN&nbsp;=&nbsp;C(&Delta;K)<sup>m</sup></span>
-              <span class="eq-term fw" style="margin-left:14px;">&rArr;&nbsp;N<sub>f</sub>&nbsp;=&nbsp;&int;&nbsp;da&nbsp;/&nbsp;[C(&Delta;K)<sup>m</sup>]</span>
+            <div class="eq-row" style="justify-content:center; align-items:center; margin-top:10px;">
+              <span class="ktx" style="font-size:24px; color:var(--text);">\dfrac{da}{dN} = C(\Delta K)^m</span>
+              <span class="ktx" style="font-size:24px; color:var(--obj1); margin-left:20px;">\implies N_f = \int_{a_i}^{a_c} \dfrac{da}{C(\Delta K)^m}</span>
             </div>
           </div>
         </div>
