@@ -102,132 +102,179 @@
             </ul>
             <div class="obj-footer">Sim et al., 2025 &middot; Loiodice et al., 2026 &middot; Merrell et al., 2025</div>
           </div>
-          <div class="obj-right">
-            <div class="fig-card fill" style="padding:8px 12px; display:flex; align-items:center; justify-content:center; background:var(--surface-1); border:1px solid var(--rule); border-radius:8px;">
-              <svg viewBox="0 0 540 380" style="width:100%; height:100%; max-height:460px; font-family:var(--font-sans);" role="img" aria-label="Plot of Achieved GNN test R-squared for predicting elastic strain energy density versus Number of Training SEVMs across four datasets isolating orientation, shape, location, and combined microstructure effects">
+          <div class="obj-right" style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+            <div class="fig-card fill" style="padding:6px 10px; display:flex; align-items:center; justify-content:center; background:var(--surface-1); border:1px solid var(--rule); border-radius:8px;">
+              <svg viewBox="0 0 540 305" style="width:100%; height:auto; max-height:285px; font-family:var(--font-sans);" role="img" aria-label="Plot of Achieved GNN test R-squared for predicting elastic strain energy density versus Number of Training SEVMs across four datasets isolating orientation, shape, location, and combined microstructure effects">
                 <defs>
                   <clipPath id="gnnPlotClip">
-                    <rect x="65" y="25" width="425" height="295"/>
+                    <rect x="65" y="25" width="425" height="230"/>
                   </clipPath>
                 </defs>
 
                 <!-- Gridlines -->
                 <g stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8">
-                  <line x1="65" y1="261.0" x2="490" y2="261.0"/>
-                  <line x1="65" y1="202.0" x2="490" y2="202.0"/>
-                  <line x1="65" y1="143.0" x2="490" y2="143.0"/>
-                  <line x1="65" y1="84.0" x2="490" y2="84.0"/>
+                  <line x1="65" y1="209.0" x2="490" y2="209.0"/>
+                  <line x1="65" y1="163.0" x2="490" y2="163.0"/>
+                  <line x1="65" y1="117.0" x2="490" y2="117.0"/>
+                  <line x1="65" y1="71.0" x2="490" y2="71.0"/>
                   <line x1="65" y1="25.0" x2="490" y2="25.0"/>
-                  <line x1="159.4" y1="25" x2="159.4" y2="320"/>
-                  <line x1="253.9" y1="25" x2="253.9" y2="320"/>
-                  <line x1="348.3" y1="25" x2="348.3" y2="320"/>
-                  <line x1="442.8" y1="25" x2="442.8" y2="320"/>
+                  <line x1="159.4" y1="25" x2="159.4" y2="255"/>
+                  <line x1="253.9" y1="25" x2="253.9" y2="255"/>
+                  <line x1="348.3" y1="25" x2="348.3" y2="255"/>
+                  <line x1="442.8" y1="25" x2="442.8" y2="255"/>
                 </g>
 
-                <!-- 75 SEVM budget indicator -->
-                <line x1="68.5" y1="25" x2="68.5" y2="320" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
-                <text x="72.5" y="39" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="#d62728">75 SEVMs</text>
-
                 <!-- Axes -->
-                <rect x="65" y="25" width="425" height="295" fill="none" stroke="var(--text-dim)" stroke-width="1.4"/>
+                <rect x="65" y="25" width="425" height="230" fill="none" stroke="var(--text-dim)" stroke-width="1.4"/>
 
                 <!-- Y Ticks -->
-                <g font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)" text-anchor="end">
-                  <line x1="61" y1="320.0" x2="65" y2="320.0" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="57" y="324.0">0.0</text>
-                  <line x1="61" y1="261.0" x2="65" y2="261.0" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="57" y="265.0">0.2</text>
-                  <line x1="61" y1="202.0" x2="65" y2="202.0" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="57" y="206.0">0.4</text>
-                  <line x1="61" y1="143.0" x2="65" y2="143.0" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="57" y="147.0">0.6</text>
-                  <line x1="61" y1="84.0" x2="65" y2="84.0" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="57" y="88.0">0.8</text>
+                <g font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)" text-anchor="end">
+                  <line x1="61" y1="255.0" x2="65" y2="255.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="259.0">0.0</text>
+                  <line x1="61" y1="209.0" x2="65" y2="209.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="213.0">0.2</text>
+                  <line x1="61" y1="163.0" x2="65" y2="163.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="167.0">0.4</text>
+                  <line x1="61" y1="117.0" x2="65" y2="117.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="121.0">0.6</text>
+                  <line x1="61" y1="71.0" x2="65" y2="71.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="57" y="75.0">0.8</text>
                   <line x1="61" y1="25.0" x2="65" y2="25.0" stroke="var(--text-dim)" stroke-width="1.2"/>
                   <text x="57" y="29.0">1.0</text>
                 </g>
 
                 <!-- X Ticks -->
-                <g font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)" text-anchor="middle">
-                  <line x1="65.0" y1="320" x2="65.0" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="65.0" y="338">0</text>
-                  <line x1="159.4" y1="320" x2="159.4" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="159.4" y="338">2000</text>
-                  <line x1="253.9" y1="320" x2="253.9" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="253.9" y="338">4000</text>
-                  <line x1="348.3" y1="320" x2="348.3" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="348.3" y="338">6000</text>
-                  <line x1="442.8" y1="320" x2="442.8" y2="324" stroke="var(--text-dim)" stroke-width="1.2"/>
-                  <text x="442.8" y="338">8000</text>
+                <g font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)" text-anchor="middle">
+                  <line x1="65.0" y1="255" x2="65.0" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="65.0" y="271">0</text>
+                  <line x1="159.4" y1="255" x2="159.4" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="159.4" y="271">2000</text>
+                  <line x1="253.9" y1="255" x2="253.9" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="253.9" y="271">4000</text>
+                  <line x1="348.3" y1="255" x2="348.3" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="348.3" y="271">6000</text>
+                  <line x1="442.8" y1="255" x2="442.8" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <text x="442.8" y="271">8000</text>
                 </g>
 
                 <!-- Axis Titles -->
-                <text x="277" y="365" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--text-normal)">Number of Training SEVMs</text>
-                <text transform="rotate(-90)" x="-172" y="18" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="600" fill="var(--text-normal)">Achieved GNN test <tspan font-style="italic">R</tspan><tspan baseline-shift="super" font-size="10">2</tspan> for predicting <tspan font-style="italic">U</tspan></text>
+                <text x="277" y="296" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--text-normal)">Number of Training SEVMs</text>
+                <text transform="rotate(-90)" x="-140" y="18" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--text-normal)">Achieved GNN test <tspan font-style="italic">R</tspan><tspan baseline-shift="super" font-size="9">2</tspan> for predicting <tspan font-style="italic">U</tspan></text>
 
                 <!-- Data Series -->
                 <g clip-path="url(#gnnPlotClip)">
                   <!-- Dataset #1 -->
-                  <path d="M 65.0,320.0 L 65.5,277.2 L 68.5,113.5 L 72.1,89.0 L 79.2,77.2 L 93.3,49.8 L 121.7,41.2 L 178.3,35.9 L 291.7,37.1 L 518.3,36.5" fill="none" stroke="#1f77b4" stroke-width="2.4" stroke-linejoin="round"/>
-                  <circle cx="65.0" cy="320.0" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="65.5" cy="277.2" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="68.5" cy="113.5" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="72.1" cy="89.0" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="79.2" cy="77.2" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="93.3" cy="49.8" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="121.7" cy="41.2" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="178.3" cy="35.9" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="291.7" cy="37.1" r="3.5" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <path d="M 65.0,255.0 L 65.5,221.7 L 68.5,94.0 L 72.1,74.9 L 79.2,65.7 L 93.3,44.3 L 121.7,37.7 L 178.3,33.5 L 291.7,34.4 L 518.3,34.0" fill="none" stroke="#1f77b4" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="255.0" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="221.7" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="68.5" cy="94.0" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="74.9" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="79.2" cy="65.7" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="44.3" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="37.7" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="178.3" cy="33.5" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="291.7" cy="34.4" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
 
                   <!-- Dataset #2 -->
-                  <path d="M 65.0,320.0 L 65.5,143.3 L 72.1,77.8 L 93.3,56.9 L 121.7,53.0 L 135.8,46.2 L 301.1,40.6 L 537.2,38.3" fill="none" stroke="#ff7f0e" stroke-width="2.4" stroke-linejoin="round"/>
-                  <circle cx="65.0" cy="320.0" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="65.5" cy="143.3" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="72.1" cy="77.8" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="93.3" cy="56.9" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="121.7" cy="53.0" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="135.8" cy="46.2" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="301.1" cy="40.6" r="3.5" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <path d="M 65.0,255.0 L 65.5,117.2 L 72.1,66.2 L 93.3,49.8 L 121.7,46.8 L 135.8,41.6 L 301.1,37.2 L 537.2,35.4" fill="none" stroke="#ff7f0e" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="255.0" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="117.2" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="66.2" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="49.8" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="46.8" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="135.8" cy="41.6" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="301.1" cy="37.2" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
 
                   <!-- Dataset #3 -->
-                  <path d="M 65.0,320.0 L 65.5,300.5 L 72.1,141.8 L 93.3,118.2 L 121.7,92.3 L 178.3,75.2 L 291.7,61.3 L 395.6,53.6 L 537.2,54.5" fill="none" stroke="#2ca02c" stroke-width="2.4" stroke-linejoin="round"/>
-                  <circle cx="65.0" cy="320.0" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="65.5" cy="300.5" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="72.1" cy="141.8" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="93.3" cy="118.2" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="121.7" cy="92.3" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="178.3" cy="75.2" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="291.7" cy="61.3" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="395.6" cy="53.6" r="3.5" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <path d="M 65.0,255.0 L 65.5,239.8 L 72.1,116.1 L 93.3,97.7 L 121.7,77.4 L 178.3,64.1 L 291.7,53.3 L 395.6,47.3 L 537.2,48.0" fill="none" stroke="#2ca02c" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="255.0" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="239.8" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="116.1" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="97.7" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="77.4" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="178.3" cy="64.1" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="291.7" cy="53.3" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="395.6" cy="47.3" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
 
                   <!-- Dataset #4 -->
-                  <path d="M 65.0,320.0 L 65.5,307.3 L 72.1,271.6 L 79.2,239.2 L 93.3,197.3 L 121.7,176.3 L 178.3,170.1 L 291.7,167.8 L 518.3,110.0" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round"/>
-                  <circle cx="65.0" cy="320.0" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="65.5" cy="307.3" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="72.1" cy="271.6" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="79.2" cy="239.2" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="93.3" cy="197.3" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="121.7" cy="176.3" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="178.3" cy="170.1" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                  <circle cx="291.7" cy="167.8" r="3.5" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <path d="M 65.0,255.0 L 65.5,245.1 L 72.1,217.3 L 79.2,192.0 L 93.3,159.3 L 121.7,143.0 L 178.3,138.2 L 291.7,136.3 L 518.3,91.2" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="65.0" cy="255.0" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="65.5" cy="245.1" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="72.1" cy="217.3" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="79.2" cy="192.0" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="93.3" cy="159.3" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="121.7" cy="143.0" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="178.3" cy="138.2" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                  <circle cx="291.7" cy="136.3" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
                 </g>
 
                 <!-- Legend -->
-                <rect x="350" y="180" width="130" height="115" fill="var(--surface-1)" stroke="var(--rule)" stroke-width="1.2" rx="4" opacity="0.95"/>
-                <line x1="360" y1="198" x2="382" y2="198" stroke="#1f77b4" stroke-width="2.4"/>
-                <circle cx="371" cy="198" r="3" fill="#1f77b4"/>
-                <text x="388" y="202" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #1</text>
-                <line x1="360" y1="222" x2="382" y2="222" stroke="#ff7f0e" stroke-width="2.4"/>
-                <circle cx="371" cy="222" r="3" fill="#ff7f0e"/>
-                <text x="388" y="226" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #2</text>
-                <line x1="360" y1="246" x2="382" y2="246" stroke="#2ca02c" stroke-width="2.4"/>
-                <circle cx="371" cy="246" r="3" fill="#2ca02c"/>
-                <text x="388" y="250" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #3</text>
-                <line x1="360" y1="270" x2="382" y2="270" stroke="#d62728" stroke-width="2.4"/>
-                <circle cx="371" cy="270" r="3" fill="#d62728"/>
-                <text x="388" y="274" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-normal)">Dataset #4</text>
+                <rect x="362" y="140" width="118" height="100" fill="var(--surface-1)" stroke="var(--rule)" stroke-width="1.2" rx="4" opacity="0.95"/>
+                <line x1="370" y1="154" x2="388" y2="154" stroke="#1f77b4" stroke-width="2.4"/>
+                <circle cx="379" cy="154" r="2.5" fill="#1f77b4"/>
+                <text x="394" y="158" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #1</text>
+                <line x1="370" y1="175" x2="388" y2="175" stroke="#ff7f0e" stroke-width="2.4"/>
+                <circle cx="379" cy="175" r="2.5" fill="#ff7f0e"/>
+                <text x="394" y="179" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #2</text>
+                <line x1="370" y1="196" x2="388" y2="196" stroke="#2ca02c" stroke-width="2.4"/>
+                <circle cx="379" cy="196" r="2.5" fill="#2ca02c"/>
+                <text x="394" y="200" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #3</text>
+                <line x1="370" y1="217" x2="388" y2="217" stroke="#d62728" stroke-width="2.4"/>
+                <circle cx="379" cy="217" r="2.5" fill="#d62728"/>
+                <text x="394" y="221" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #4</text>
               </svg>
             </div>
+
+            <!-- Table of Dataset Variation Factors -->
+            <table style="width:100%; border-collapse:collapse; font-size:12px; font-family:var(--font-sans); background:var(--surface-1); border:1px solid var(--rule); border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <thead>
+                <tr style="background:var(--surface-2); border-bottom:1.5px solid var(--rule); text-align:left; color:var(--text-dim); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">
+                  <th style="padding:5px 8px;">Dataset</th>
+                  <th style="padding:5px 8px; text-align:center;">Orientation</th>
+                  <th style="padding:5px 8px; text-align:center;">Shape</th>
+                  <th style="padding:5px 8px; text-align:center;">Location</th>
+                  <th style="padding:5px 8px;">Isolated Physics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--rule);">
+                  <td style="padding:5px 8px; font-weight:700; color:#1f77b4; white-space:nowrap;">
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#1f77b4; margin-right:5px;"></span>Dataset #1
+                  </td>
+                  <td style="padding:5px 8px; text-align:center; font-weight:600; color:var(--text-normal);">Varied</td>
+                  <td style="padding:5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
+                  <td style="padding:5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
+                  <td style="padding:5px 8px; font-size:11px; color:var(--text-dim);">Orientation only</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--rule);">
+                  <td style="padding:5px 8px; font-weight:700; color:#ff7f0e; white-space:nowrap;">
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#ff7f0e; margin-right:5px;"></span>Dataset #2
+                  </td>
+                  <td style="padding:5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
+                  <td style="padding:5px 8px; text-align:center; font-weight:600; color:var(--text-normal);">Varied</td>
+                  <td style="padding:5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
+                  <td style="padding:5px 8px; font-size:11px; color:var(--text-dim);">Grain shape only</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--rule);">
+                  <td style="padding:5px 8px; font-weight:700; color:#2ca02c; white-space:nowrap;">
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#2ca02c; margin-right:5px;"></span>Dataset #3
+                  </td>
+                  <td style="padding:5px 8px; text-align:center; font-weight:600; color:var(--text-normal);">Varied</td>
+                  <td style="padding:5px 8px; text-align:center; font-weight:600; color:var(--text-normal);">Varied</td>
+                  <td style="padding:5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
+                  <td style="padding:5px 8px; font-size:11px; color:var(--text-dim);">Orientation + shape</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 8px; font-weight:700; color:#d62728; white-space:nowrap;">
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#d62728; margin-right:5px;"></span>Dataset #4
+                  </td>
+                  <td style="padding:5px 8px; text-align:center; font-weight:700; color:#d62728;">Varied</td>
+                  <td style="padding:5px 8px; text-align:center; font-weight:700; color:#d62728;">Varied</td>
+                  <td style="padding:5px 8px; text-align:center; font-weight:700; color:#d62728;">Varied</td>
+                  <td style="padding:5px 8px; font-size:11px; font-weight:600; color:#d62728;">All varied (realistic)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
         <div class="slide-num"></div>
