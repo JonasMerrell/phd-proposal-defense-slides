@@ -406,27 +406,25 @@
         <h2 class="h-title">Training Data Requirements</h2>
         <div class="obj-body" style="grid-template-columns: 0.88fr 1.12fr; gap: 20px; align-items:center;">
           <div class="obj-left" style="--c:var(--obj1); display:flex; flex-direction:column; justify-content:space-between;">
-            <ul class="obj-list" style="gap: 10px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">3D singular crack-front FEA (FRANC3D + Abaqus) is computationally intensive</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Monolithic learning across the full 4D space <span class="ktx">(a/c,\, a/t,\, c/b,\, \phi)</span> demands prohibitive datasets to prevent overfitting</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Mechanics decomposition reduces training from the full 3D parameter cube to two 2D planar slices</li>
-              <li class="fragment" data-fragment-index="3" style="font-size: 16px; line-height: 1.35; padding-left: 18px;"><span class="ktx">M</span> and <span class="ktx">g</span> are trained on the <span class="ktx">c/b = 0</span> plane (<span class="ktx">\phi = \pi/2</span> and full <span class="ktx">\phi</span>)</li>
-              <li class="fragment" data-fragment-index="4" style="font-size: 16px; line-height: 1.35; padding-left: 18px;"><span class="ktx">f_w</span> is trained on the <span class="ktx">a/c = 1</span> semi-circular slice</li>
-              <li class="fragment" data-fragment-index="5" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">2,500 training simulations and 400 isolated test models evaluated automatically</li>
+            <ul class="obj-list" style="gap: 16px;">
+              <li class="fragment" data-fragment-index="0" style="font-size: 18px; line-height: 1.45; padding-left: 20px;">Mechanics decomposition reduces training from the full 3D parameter cube to two 2D planar slices</li>
+              <li class="fragment" data-fragment-index="1" style="font-size: 18px; line-height: 1.45; padding-left: 20px;"><span class="ktx">M</span> and <span class="ktx">g</span> are trained on the <span class="ktx">c/b = 0</span> plane (<span class="ktx">\phi = \pi/2</span> and full <span class="ktx">\phi</span>)</li>
+              <li class="fragment" data-fragment-index="2" style="font-size: 18px; line-height: 1.45; padding-left: 20px;"><span class="ktx">f_w</span> is trained on the <span class="ktx">a/c = 1</span> semi-circular slice</li>
+              <li class="fragment" data-fragment-index="3" style="font-size: 18px; line-height: 1.45; padding-left: 20px;">2,500 training simulations and 400 isolated test models evaluated automatically</li>
             </ul>
-            <div class="obj-footer" style="padding-top:8px; font-size:13px;">Merrell et al., <b>Engineering Fracture Mechanics</b>, 2025</div>
+            <div class="obj-footer" style="padding-top:12px; font-size:14px;">Merrell et al., <b>Engineering Fracture Mechanics</b>, 2025</div>
           </div>
           <div class="obj-right" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
             <div class="fig-card fill" style="padding:0; background:transparent; border:none; box-shadow:none; width:100%; display:flex; justify-content:center;">
               <svg viewBox="0 0 460 380" style="width:100%; height:auto; font-family:var(--font-sans); display:block; background:transparent;" role="img" aria-label="3D training data cube showing animated sub-domain slices: blue points on c/b=0 plane for M and g, and red points on a/c=1 plane for f_w">
                 <!-- Legend Well Above the 3D Box with Synchronized Fragment Animation -->
                 <g transform="translate(110, 14)">
-                  <g class="fragment" data-fragment-index="3">
+                  <g class="fragment" data-fragment-index="1">
                     <circle cx="0" cy="0" r="4.5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
                     <text x="10" y="3.5" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">M, g training data (c/b = 0)</text>
                   </g>
 
-                  <g class="fragment" data-fragment-index="4">
+                  <g class="fragment" data-fragment-index="2">
                     <circle cx="0" cy="18" r="4.5" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2"/>
                     <text x="10" y="21.5" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">f<tspan font-size="8.5" baseline-shift="sub">w</tspan> training data (a/c = 1)</text>
                   </g>
@@ -456,7 +454,7 @@
     <line x1="173.2" y1="262.8" x2="290.7" y2="328.6" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.6"/>
 
                 <!-- Animated Slice 1: M, g Training Plane (c/b = 0) -->
-                <g id="sliceMG" class="fragment" data-fragment-index="3">
+                <g id="sliceMG" class="fragment" data-fragment-index="1">
                   <polygon points="65.3,294.7 182.9,360.5 344.7,312.7 227.1,246.8" fill="#3b82f6" fill-opacity="0.22" stroke="#2563eb" stroke-width="1.2"/>
       <circle cx="182.9" cy="360.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.95"/>
       <circle cx="169.8" cy="353.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.95"/>
@@ -531,7 +529,7 @@
                 </g>
 
                 <!-- Animated Slice 2: f_w Training Plane (a/c = 1.0) -->
-                <g id="sliceFW" class="fragment" data-fragment-index="4">
+                <g id="sliceFW" class="fragment" data-fragment-index="2">
                   <polygon points="117.6,323.9 279.4,276.1 279.4,78.8 117.6,126.6" fill="#ef4444" fill-opacity="0.22" stroke="#dc2626" stroke-width="1.2"/>
       <circle cx="117.6" cy="126.6" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.95"/>
       <circle cx="117.6" cy="166.1" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.95"/>
