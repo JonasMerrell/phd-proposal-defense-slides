@@ -404,53 +404,191 @@
         <span class="tick-bl"></span><span class="tick-br"></span>
         <div class="eyebrow obj1">OBJECTIVE 1 &middot; TRAINING DATA<span class="rule"></span></div>
         <h2 class="h-title">Training Data Requirements</h2>
-        <div class="obj-body" style="grid-template-columns: 0.9fr 1.1fr; gap: 24px;">
+        <div class="obj-body" style="grid-template-columns: 0.88fr 1.12fr; gap: 20px; align-items:center;">
           <div class="obj-left" style="--c:var(--obj1); display:flex; flex-direction:column; justify-content:space-between;">
-            <ul class="obj-list" style="gap: 12px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">3D singular crack-front FEA (FRANC3D + Abaqus) is computationally intensive</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Monolithic learning across the full 4D space <span class="ktx">(a/c,\, a/t,\, c/b,\, \phi)</span> requires massive datasets to prevent overfitting</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Mechanics-based decomposition splits the problem into isolated 2D and 1D sub-domains</li>
-              <li class="fragment" data-fragment-index="3" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Cuts training data demand by orders of magnitude while strictly enforcing asymptotic physics</li>
-              <li class="fragment" data-fragment-index="4" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Automated pipeline evaluated 2,500 training simulations and 400 isolated test models</li>
+            <ul class="obj-list" style="gap: 10px;">
+              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">3D singular crack-front FEA (FRANC3D + Abaqus) is computationally intensive</li>
+              <li class="fragment" data-fragment-index="1" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Monolithic learning across the full 4D space <span class="ktx">(a/c,\, a/t,\, c/b,\, \phi)</span> demands prohibitive datasets to prevent overfitting</li>
+              <li class="fragment" data-fragment-index="2" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Mechanics decomposition reduces training from the full 3D parameter cube to two 2D planar slices</li>
+              <li class="fragment" data-fragment-index="3" style="font-size: 16px; line-height: 1.35; padding-left: 18px;"><span class="ktx">M</span> and <span class="ktx">g</span> are trained on the <span class="ktx">c/b = 0</span> plane (<span class="ktx">\phi = \pi/2</span> and full <span class="ktx">\phi</span>)</li>
+              <li class="fragment" data-fragment-index="4" style="font-size: 16px; line-height: 1.35; padding-left: 18px;"><span class="ktx">f_w</span> is trained on the <span class="ktx">a/c = 1</span> semi-circular slice</li>
+              <li class="fragment" data-fragment-index="5" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">2,500 training simulations and 400 isolated test models evaluated automatically</li>
             </ul>
             <div class="obj-footer" style="padding-top:8px; font-size:13px;">Merrell et al., <b>Engineering Fracture Mechanics</b>, 2025</div>
           </div>
-          <div class="obj-right" style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
-            <!-- Training Strategy Comparison Cards -->
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-              <div style="background:var(--surface-1); border:1.5px solid var(--rule); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;">
-                <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#dc2626; text-transform:uppercase; letter-spacing:0.5px;">Monolithic Learning</div>
-                <div style="font-size:13px; font-weight:700; color:var(--text);">Full 4D Search</div>
-                <div style="font-size:12px; color:var(--text-dim); line-height:1.35;">Direct <span class="ktx">K_I(a/c, a/t, c/b, \phi)</span> requires dense 4D grid, prone to non-physical boundary behavior.</div>
-              </div>
-              <div style="background:var(--surface-1); border:1.5px solid var(--obj1); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(29,78,216,0.08);">
-                <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--obj1); text-transform:uppercase; letter-spacing:0.5px;">Mechanics Decomposition</div>
-                <div style="font-size:13px; font-weight:700; color:var(--text);">Sub-domain GPSR</div>
-                <div style="font-size:12px; color:var(--text-dim); line-height:1.35;">Trains <span class="ktx">f_w, M, g</span> on targeted 2D/1D cuts with built-in asymptotic infinite-body limits.</div>
-              </div>
-            </div>
+          <div class="obj-right" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <div class="fig-card fill" style="padding:0; background:transparent; border:none; box-shadow:none; width:100%; display:flex; justify-content:center;">
+              <svg viewBox="0 0 460 365" style="width:100%; height:auto; font-family:var(--font-sans); display:block; background:transparent;" role="img" aria-label="3D training data cube showing sub-domain reduction: blue points on c/b=0 plane for M and g, and red points on a/c=1 plane for f_w">
+                <!-- Background Walls -->
+                <polygon points="228.2,230.4 351.7,299.5 351.7,89.4 228.2,20.3" fill="var(--surface-1)" stroke="var(--rule)" stroke-width="1"/>
+                <polygon points="58.3,280.6 228.2,230.4 228.2,20.3 58.3,70.5" fill="var(--surface-1)" stroke="var(--rule)" stroke-width="1" opacity="0.6"/>
+                <polygon points="58.3,280.6 181.8,349.7 351.7,299.5 228.2,230.4" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.2"/>
 
-            <!-- Simulation Pipeline & Dataset Summary Card -->
-            <div style="background:var(--surface-1); border:1.5px solid var(--rule); border-radius:8px; padding:12px 16px;">
-              <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">FE Simulation Dataset Breakdown</div>
-              <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align:center;">
-                <div style="background:var(--surface-2); padding:8px 6px; border-radius:6px;">
-                  <div style="font-family:var(--font-mono); font-size:18px; font-weight:700; color:var(--obj1);">2,500</div>
-                  <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Training Models</div>
-                </div>
-                <div style="background:var(--surface-2); padding:8px 6px; border-radius:6px;">
-                  <div style="font-family:var(--font-mono); font-size:18px; font-weight:700; color:var(--text);">400</div>
-                  <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Holdout Test Models</div>
-                </div>
-                <div style="background:var(--surface-2); padding:8px 6px; border-radius:6px;">
-                  <div style="font-family:var(--font-mono); font-size:18px; font-weight:700; color:#059669;">&lt; 0.05%</div>
-                  <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Mesh Convergence</div>
-                </div>
-              </div>
-              <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--rule); font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim);">
-                <span>Mesh: 8 rings &middot; 14 circ. elem.</span>
-                <span>~350 SIF points / crack</span>
-              </div>
+                <!-- Internal Gridlines -->
+    <line x1="248.8" y1="241.9" x2="248.8" y2="31.8" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="283.1" y1="261.1" x2="283.1" y2="51.0" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="317.4" y1="280.3" x2="317.4" y2="70.2" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="228.2" y1="177.9" x2="351.7" y2="247.0" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="228.2" y1="125.3" x2="351.7" y2="194.4" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="228.2" y1="72.8" x2="351.7" y2="141.9" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="115.0" y1="263.9" x2="115.0" y2="53.8" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="171.6" y1="247.1" x2="171.6" y2="37.0" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="58.3" y1="228.1" x2="228.2" y2="177.9" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="58.3" y1="175.6" x2="228.2" y2="125.3" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="58.3" y1="123.0" x2="228.2" y2="72.8" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="78.9" y1="292.1" x2="248.8" y2="241.9" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="113.2" y1="311.3" x2="283.1" y2="261.1" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="147.5" y1="330.5" x2="317.4" y2="280.3" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="115.0" y1="263.9" x2="238.4" y2="333.0" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="171.6" y1="247.1" x2="295.0" y2="316.2" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+                <!-- 3D Bounding Box Front Edges -->
+                <line x1="58.3" y1="280.6" x2="181.8" y2="349.7" stroke="var(--text)" stroke-width="1.4"/>
+                <line x1="181.8" y1="349.7" x2="351.7" y2="299.5" stroke="var(--text)" stroke-width="1.4"/>
+                <line x1="351.7" y1="299.5" x2="351.7" y2="89.4" stroke="var(--text)" stroke-width="1.4"/>
+
+                <!-- Top Frame Wireframe (Subtle) -->
+                <line x1="58.3" y1="70.5" x2="181.8" y2="139.6" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="181.8" y1="139.6" x2="351.7" y2="89.4" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="181.8" y1="349.7" x2="181.8" y2="139.6" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="58.3" y1="280.6" x2="58.3" y2="70.5" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3"/>
+
+                <!-- Depth-Sorted 3D Points -->
+    <circle cx="181.8" cy="349.7" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="113.2" cy="101.2" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="168.1" cy="342.0" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="113.2" cy="143.2" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="210.1" cy="341.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="141.5" cy="92.8" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="154.3" cy="334.4" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="113.2" cy="185.3" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="196.4" cy="333.7" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="141.5" cy="134.9" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="238.4" cy="333.0" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="169.8" cy="84.5" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="140.6" cy="326.7" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="113.2" cy="227.3" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="182.7" cy="326.0" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="141.5" cy="176.9" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="224.7" cy="325.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="169.8" cy="126.5" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="266.7" cy="324.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="198.1" cy="76.1" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="126.9" cy="319.0" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="113.2" cy="269.3" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="168.9" cy="318.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="141.5" cy="218.9" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="211.0" cy="317.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="169.8" cy="168.5" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="253.0" cy="316.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="198.1" cy="118.1" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="295.0" cy="316.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="226.5" cy="67.7" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="113.2" cy="311.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="155.2" cy="310.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="141.5" cy="260.9" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="197.3" cy="309.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="169.8" cy="210.5" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="239.3" cy="309.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="198.1" cy="160.1" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="281.3" cy="308.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="226.5" cy="109.8" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="323.3" cy="307.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="254.8" cy="59.4" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="99.5" cy="303.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="141.5" cy="303.0" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="183.5" cy="302.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="169.8" cy="252.6" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="225.6" cy="301.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="198.1" cy="202.2" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="267.6" cy="300.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="226.5" cy="151.8" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="309.6" cy="300.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="254.8" cy="101.4" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="351.7" cy="299.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="283.1" cy="51.0" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="85.8" cy="296.0" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="127.8" cy="295.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="169.8" cy="294.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="211.9" cy="293.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="198.1" cy="244.2" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="253.9" cy="293.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="226.5" cy="193.8" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="295.9" cy="292.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="254.8" cy="143.4" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="337.9" cy="291.8" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="283.1" cy="93.0" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="72.1" cy="288.3" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="114.1" cy="287.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="156.1" cy="286.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="198.1" cy="286.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="240.2" cy="285.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="226.5" cy="235.8" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="282.2" cy="284.8" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="254.8" cy="185.4" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="324.2" cy="284.1" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="283.1" cy="135.0" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="58.3" cy="280.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="100.4" cy="279.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="142.4" cy="279.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="184.4" cy="278.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="226.5" cy="277.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="268.5" cy="277.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="254.8" cy="227.5" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="310.5" cy="276.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="283.1" cy="177.1" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="86.7" cy="272.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="128.7" cy="271.6" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="170.7" cy="270.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="212.7" cy="270.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="254.8" cy="269.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="296.8" cy="268.8" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="283.1" cy="219.1" r="3.8" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="115.0" cy="263.9" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="157.0" cy="263.2" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="199.0" cy="262.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="241.1" cy="261.8" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="283.1" cy="261.1" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="143.3" cy="255.5" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="185.3" cy="254.8" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="227.3" cy="254.1" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="269.4" cy="253.4" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="171.6" cy="247.1" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="213.6" cy="246.4" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="255.7" cy="245.8" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="199.9" cy="238.8" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="241.9" cy="238.1" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="228.2" cy="230.4" r="3.8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" opacity="0.9"/>
+
+                <!-- Axis Ticks & Labels -->
+    <text x="72.9" y="308.1" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.5</text>
+    <text x="107.2" y="327.3" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">1.0</text>
+    <text x="141.5" y="346.5" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">1.5</text>
+    <text x="175.8" y="365.7" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">2.0</text>
+    <text x="191.8" y="359.7" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.2</text>
+    <text x="248.4" y="343.0" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.4</text>
+    <text x="305.0" y="326.2" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.6</text>
+    <text x="361.7" y="309.5" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.8</text>
+    <text x="363.7" y="303.0" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.0</text>
+    <text x="363.7" y="250.5" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.1</text>
+    <text x="363.7" y="197.9" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.2</text>
+    <text x="363.7" y="145.4" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.3</text>
+    <text x="363.7" y="92.9" font-family="var(--font-mono)" font-size="10" fill="var(--text-dim)">0.4</text>
+
+                <!-- Axis Titles -->
+                <text x="108" y="336" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--text)">a/c</text>
+                <text x="288" y="342" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--text)">a/t</text>
+                <text x="388" y="190" text-anchor="start" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--text)">c/b</text>
+
+                <!-- Legend at Top -->
+                <g transform="translate(130, 20)">
+                  <circle cx="0" cy="0" r="4.5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+                  <text x="10" y="3.5" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">M, g training data (c/b = 0)</text>
+
+                  <circle cx="0" cy="18" r="4.5" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2"/>
+                  <text x="10" y="21.5" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">f<tspan font-size="8.5" baseline-shift="sub">w</tspan> training data (a/c = 1)</text>
+                </g>
+              </svg>
             </div>
           </div>
         </div>
