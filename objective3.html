@@ -217,9 +217,9 @@
                     </svg>
                   </div>
 
-                  <!-- State 2: 2D Polycrystal with Triple Junction at x* -->
+                  <!-- State 2: 2D Polycrystal with Triple Junction at x* (Stretching and Necks) -->
                   <div class="fragment" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
-                    <svg id="polycrystalGlobalSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="2D depiction of a polycrystalline aggregate loaded under global tension, showing multiple grains and an internal triple junction marked at x*">
+                    <svg id="polycrystalGlobalSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="2D depiction of a polycrystalline aggregate loaded under global tension, stretching and necking in sync with the global strain ramp, with an internal triple junction marked at x*">
                       <defs>
                         <marker id="polyArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                           <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
@@ -232,41 +232,113 @@
                       <!-- Top global loading arrows -->
                       <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#polyArrowUp)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <line x1="70" y1="26" x2="70" y2="10"/>
-                        <line x1="110" y1="26" x2="110" y2="10"/>
-                        <line x1="150" y1="26" x2="150" y2="10"/>
+                        <line x1="75" y1="28" x2="75" y2="12"/>
+                        <line x1="110" y1="28" x2="110" y2="12"/>
+                        <line x1="145" y1="28" x2="145" y2="12"/>
                       </g>
-                      <text x="110" y="7" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
+                      <text x="110" y="8" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         &sigma;<tspan baseline-shift="sub" font-size="10">global</tspan>
                       </text>
 
-                      <!-- Polycrystal grains block with deformation -->
-                      <g>
-                        <g>
-                          <animateTransform attributeName="transform" type="matrix" values="1 0 0 1 0 0; 0.96 0 0 1.07 4.4 -5.6; 0.96 0 0 1.07 4.4 -5.6; 1 0 0 1 0 0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          
-                          <!-- Grains -->
-                          <polygon points="45,28 105,28 110,75 45,62" fill="rgba(66, 165, 245, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
-                          <polygon points="105,28 175,28 175,68 110,75" fill="rgba(255, 183, 77, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
-                          <polygon points="45,62 110,75 112,118 78,132 45,132" fill="rgba(102, 187, 106, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
-                          <polygon points="110,75 175,68 175,132 112,118" fill="rgba(171, 71, 188, 0.22)" stroke="var(--rule)" stroke-width="1.2"/>
-                          <polygon points="45,102 78,132 45,132" fill="rgba(38, 198, 218, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
-                          <polygon points="112,118 175,132 112,132" fill="rgba(255, 112, 67, 0.22)" stroke="var(--rule)" stroke-width="1.2"/>
+                      <!-- Polycrystal grains morphing under tensile stretch & necking -->
+                      <g stroke="var(--rule)" stroke-width="1.3">
+                        <!-- Grain 1 (Top-Left) -->
+                        <path fill="rgba(66, 165, 245, 0.3)">
+                          <animate attributeName="d"
+                            values="M 55,32 L 102,32 L 110,72 L 78,85 L 55,68 Z;
+                                    M 58,23 L 103,23 L 110,70 L 81,85 L 62,68 Z;
+                                    M 58,23 L 103,23 L 110,70 L 81,85 L 62,68 Z;
+                                    M 55,32 L 102,32 L 110,72 L 78,85 L 55,68 Z"
+                            keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </path>
 
-                          <!-- Triple Junction Highlight at x* = (110, 75) -->
-                          <circle cx="110" cy="75" r="4.5" fill="var(--obj3)"/>
-                          <circle cx="110" cy="75" r="8" fill="none" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="2 2"/>
-                          <text x="119" y="72" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">x*</text>
-                        </g>
+                        <!-- Grain 2 (Top-Right) -->
+                        <path fill="rgba(255, 183, 77, 0.3)">
+                          <animate attributeName="d"
+                            values="M 102,32 L 165,32 L 165,75 L 110,72 Z;
+                                    M 103,23 L 162,23 L 158,75 L 110,70 Z;
+                                    M 103,23 L 162,23 L 158,75 L 110,70 Z;
+                                    M 102,32 L 165,32 L 165,75 L 110,72 Z"
+                            keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </path>
+
+                        <!-- Grain 3 (Center Triple Junction Core) -->
+                        <path fill="rgba(102, 187, 106, 0.3)">
+                          <animate attributeName="d"
+                            values="M 110,72 L 165,75 L 115,105 L 78,85 Z;
+                                    M 110,70 L 158,75 L 114,112 L 81,85 Z;
+                                    M 110,70 L 158,75 L 114,112 L 81,85 Z;
+                                    M 110,72 L 165,75 L 115,105 L 78,85 Z"
+                            keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </path>
+
+                        <!-- Grain 4 (Bottom-Right) -->
+                        <path fill="rgba(171, 71, 188, 0.26)">
+                          <animate attributeName="d"
+                            values="M 165,75 L 165,128 L 135,128 L 115,105 Z;
+                                    M 158,75 L 162,137 L 134,137 L 114,112 Z;
+                                    M 158,75 L 162,137 L 134,137 L 114,112 Z;
+                                    M 165,75 L 165,128 L 135,128 L 115,105 Z"
+                            keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </path>
+
+                        <!-- Grain 5 (Bottom-Center) -->
+                        <path fill="rgba(255, 112, 67, 0.26)">
+                          <animate attributeName="d"
+                            values="M 115,105 L 135,128 L 85,128 L 78,85 Z;
+                                    M 114,112 L 134,137 L 86,137 L 81,85 Z;
+                                    M 114,112 L 134,137 L 86,137 L 81,85 Z;
+                                    M 115,105 L 135,128 L 85,128 L 78,85 Z"
+                            keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </path>
+
+                        <!-- Grain 6 (Bottom-Left) -->
+                        <path fill="rgba(38, 198, 218, 0.3)">
+                          <animate attributeName="d"
+                            values="M 55,68 L 78,85 L 85,128 L 55,128 L 55,102 Z;
+                                    M 62,68 L 81,85 L 86,137 L 58,137 L 61,104 Z;
+                                    M 62,68 L 81,85 L 86,137 L 58,137 L 61,104 Z;
+                                    M 55,68 L 78,85 L 85,128 L 55,128 L 55,102 Z"
+                            keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </path>
+
+                        <!-- Outer bounding outline with lateral necking and vertical stretch -->
+                        <path fill="none" stroke="var(--rule)" stroke-width="1.6">
+                          <animate attributeName="d"
+                            values="M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z;
+                                    M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z;
+                                    M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z;
+                                    M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z"
+                            keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </path>
+                      </g>
+
+                      <!-- Triple Junction Highlight at x* -->
+                      <g>
+                        <circle r="4" fill="var(--obj3)">
+                          <animate attributeName="cx" values="110;110;110;110" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="cy" values="72;70;70;72" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </circle>
+                        <circle r="8" fill="none" stroke="var(--obj3)" stroke-width="1.2" stroke-dasharray="2 2">
+                          <animate attributeName="cx" values="110;110;110;110" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="cy" values="72;70;70;72" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="r" values="7;11;11;7" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="opacity" values="0.4;1;1;0.4" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </circle>
+                        <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">
+                          <animate attributeName="x" values="118;118;118;118" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="y" values="69;67;67;69" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          x*
+                        </text>
                       </g>
 
                       <!-- Bottom global loading arrows -->
                       <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#polyArrowDown)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <line x1="70" y1="134" x2="70" y2="150"/>
-                        <line x1="110" y1="134" x2="110" y2="150"/>
-                        <line x1="150" y1="134" x2="150" y2="150"/>
+                        <line x1="75" y1="132" x2="75" y2="148"/>
+                        <line x1="110" y1="132" x2="110" y2="148"/>
+                        <line x1="145" y1="132" x2="145" y2="148"/>
                       </g>
                       <text x="110" y="160" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
