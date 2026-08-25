@@ -141,7 +141,7 @@
         <span class="tick-bl"></span><span class="tick-br"></span>
         <div class="eyebrow obj3">OBJECTIVE 3 &middot; METHOD<span class="rule"></span></div>
         <h2 class="h-title">Glinka Style Energy-Matched Material-Point Crystal Plasticity</h2>
-        <div class="obj-body">
+        <div class="obj-body" style="grid-template-columns: 0.74fr 1.26fr;">
           <div class="obj-left" style="--c:var(--obj3)">
             <ul class="obj-list">
               <li>A single-crystal CP model at x* is loaded in strain control by ramping the intital elastic strain tensor</li>
@@ -152,133 +152,303 @@
           </div>
           <div class="obj-right" style="gap:6px;">
             <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:.06em; color:var(--text-dim); text-align:center;">GLOBAL (SEVM) &middot; RAMPING TO &epsiv;&#8320;</div>
-            <div class="diagram-wrap">
-              <svg id="globalRampSvg" viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the smooth global EVPSC response at the SEVM scale, ramping in sync with the local curve below from zero strain up to epsilon zero, with the shaded area filling in as it ramps">
-                <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
-                  <line x1="50" y1="12" x2="50" y2="140"/>
-                  <line x1="50" y1="140" x2="430" y2="140"/>
-                </g>
-                <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
-                <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
-                <line x1="130" y1="20" x2="130" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
-                <text x="130" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
-                <text x="90" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">p,SEVM</tspan></text>
-                <defs>
-                  <clipPath id="globalRampClip">
-                    <rect id="globalRampClipRect" x="50" y="12" width="0" height="128">
-                      <animate attributeName="width" values="0;2.1;4.3;6.4;8.5;10.7;12.7;14.9;17;19.1;21.3;23.3;25.5;27.7;30.3;33.3;36.8;40.8;45.4;50.4;55.8;61.6;67.6;73.7;80;80;73.7;67.6;61.6;55.8;50.4;45.4;40.8;36.8;33.3;30.3;27.7;25.5;23.3;21.3;19.1;17;14.9;12.7;10.7;8.5;6.4;4.3;2.1;0" keyTimes="0;0.0229;0.0458;0.0688;0.0917;0.1146;0.1375;0.1604;0.1833;0.2063;0.2292;0.2521;0.275;0.2979;0.3208;0.3438;0.3667;0.3896;0.4125;0.4354;0.4583;0.4813;0.5042;0.5271;0.55;0.85;0.8562;0.8625;0.8688;0.875;0.8812;0.8875;0.8937;0.9;0.9062;0.9125;0.9187;0.925;0.9313;0.9375;0.9437;0.95;0.9562;0.9625;0.9688;0.975;0.9812;0.9875;0.9937;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    </rect>
-                  </clipPath>
-                </defs>
-                <path d="M50,140 L76,66 C 86,37.5 104,24 130,20 L130,140 Z" fill="var(--text-dim)" opacity=".2" stroke="none" clip-path="url(#globalRampClip)"/>
-                <path pathLength="100" d="M50,140 L76,66 C 86,37.5 104,24 130,20" stroke="var(--text-dim)" stroke-width="1.8" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
-                  <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                </path>
-                <circle r="4.5" fill="var(--text-dim)">
-                  <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L76,66 C 86,37.5 104,24 130,20"/>
-                </circle>
-              </svg>
-            </div>
-            <div style="text-align:center; font-family:var(--font-mono); font-size:15px; letter-spacing:.03em; color:var(--obj2);">&darr;&nbsp;&times;&nbsp;&kappa;(x*)</div>
-            <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
-              <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:.06em; color:var(--obj3); text-align:center;">LOCAL (x*) &middot; RAMPING TO &epsiv;*</div>
-              <button type="button" id="localPlotToggle" class="local-plot-btn">Swap plot</button>
-            </div>
-            <div class="diagram-wrap">
-              <div id="localPlotA" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
-                <svg viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the local material-point crystal plasticity response at x star, showing a sharp bilinear elastic-plastic transition that ramps in sync with the global curve above from zero strain up to epsilon star, with the shaded area filling in as it ramps">
+            <div style="display:grid; grid-template-columns: 0.88fr 1.12fr; gap:10px; align-items:center; width:100%; min-height:0;">
+              <div class="diagram-wrap" style="width:100%; height:100%;">
+                <svg id="plateWarpSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="Plate with a circular hole loaded in uniaxial tension, warping and elongating in sync with the global strain ramp">
+                  <defs>
+                    <marker id="plateArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+                    </marker>
+                    <marker id="plateArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+                    </marker>
+                  </defs>
+
+                  <!-- Top tension arrows -->
+                  <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#plateArrowUp)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    <line x1="75" y1="28" x2="75" y2="12"/>
+                    <line x1="110" y1="28" x2="110" y2="12"/>
+                    <line x1="145" y1="28" x2="145" y2="12"/>
+                  </g>
+                  <text x="110" y="8" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    &sigma;
+                  </text>
+
+                  <!-- Warping plate with hole -->
+                  <path fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.6" fill-rule="evenodd">
+                    <animate attributeName="d"
+                      values="M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z M 110,62 A 18 18 0 1 0 110,98 A 18 18 0 1 0 110,62 Z;
+                              M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z M 110,56 A 14 24 0 1 0 110,104 A 14 24 0 1 0 110,56 Z;
+                              M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z M 110,56 A 14 24 0 1 0 110,104 A 14 24 0 1 0 110,56 Z;
+                              M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z M 110,62 A 18 18 0 1 0 110,98 A 18 18 0 1 0 110,62 Z"
+                      keyTimes="0;0.55;0.85;1"
+                      dur="4s"
+                      repeatCount="indefinite"
+                      calcMode="linear"/>
+                  </path>
+
+                  <!-- Hotspot marker x* -->
+                  <g>
+                    <circle r="3.5" fill="var(--obj3)">
+                      <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    </circle>
+                    <text font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)" y="84">
+                      <animate attributeName="x" values="134;130;130;134" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      x*
+                    </text>
+                  </g>
+
+                  <!-- Bottom tension arrows -->
+                  <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#plateArrowDown)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    <line x1="75" y1="132" x2="75" y2="148"/>
+                    <line x1="110" y1="132" x2="110" y2="148"/>
+                    <line x1="145" y1="132" x2="145" y2="148"/>
+                  </g>
+                  <text x="110" y="160" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    &sigma;
+                  </text>
+                </svg>
+              </div>
+              <div class="diagram-wrap" style="width:100%; height:100%;">
+                <svg id="globalRampSvg" viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the smooth global EVPSC response at the SEVM scale, ramping in sync with the local curve below from zero strain up to epsilon zero, with the shaded area filling in as it ramps">
                   <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
                     <line x1="50" y1="12" x2="50" y2="140"/>
                     <line x1="50" y1="140" x2="430" y2="140"/>
                   </g>
                   <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
                   <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
-                  <line x1="370" y1="61" x2="370" y2="140" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="4 3"/>
-                  <text x="370" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">&epsiv;*</text>
-                  <text x="220" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">U<tspan baseline-shift="super" font-size="9">p</tspan>(x*) = &kappa; U<tspan baseline-shift="super" font-size="9">p,SEVM</tspan></text>
+                  <line x1="130" y1="20" x2="130" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
+                  <text x="130" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
+                  <text x="90" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">p,SEVM</tspan></text>
                   <defs>
-                    <clipPath id="localRampClip">
-                      <rect id="localRampClipRect" x="50" y="12" width="0" height="128">
-                        <animate attributeName="width" values="0;11.3;22.4;33.5;44.6;55.7;66.8;78;91.5;105.8;120.1;134.4;148.6;162.8;177.2;191.5;205.8;220.1;234.4;248.6;262.9;277.3;291.4;305.7;320;320;305.7;291.4;277.3;262.9;248.6;234.4;220.1;205.8;191.5;177.2;162.8;148.6;134.4;120.1;105.8;91.5;78;66.8;55.7;44.6;33.5;22.4;11.3;0" keyTimes="0;0.0229;0.0458;0.0688;0.0917;0.1146;0.1375;0.1604;0.1833;0.2063;0.2292;0.2521;0.275;0.2979;0.3208;0.3438;0.3667;0.3896;0.4125;0.4354;0.4583;0.4813;0.5042;0.5271;0.55;0.85;0.8562;0.8625;0.8688;0.875;0.8812;0.8875;0.8937;0.9;0.9062;0.9125;0.9187;0.925;0.9313;0.9375;0.9437;0.95;0.9562;0.9625;0.9688;0.975;0.9812;0.9875;0.9937;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    <clipPath id="globalRampClip">
+                      <rect id="globalRampClipRect" x="50" y="12" width="0" height="128">
+                        <animate attributeName="width" values="0;2.1;4.3;6.4;8.5;10.7;12.7;14.9;17;19.1;21.3;23.3;25.5;27.7;30.3;33.3;36.8;40.8;45.4;50.4;55.8;61.6;67.6;73.7;80;80;73.7;67.6;61.6;55.8;50.4;45.4;40.8;36.8;33.3;30.3;27.7;25.5;23.3;21.3;19.1;17;14.9;12.7;10.7;8.5;6.4;4.3;2.1;0" keyTimes="0;0.0229;0.0458;0.0688;0.0917;0.1146;0.1375;0.1604;0.1833;0.2063;0.2292;0.2521;0.275;0.2979;0.3208;0.3438;0.3667;0.3896;0.4125;0.4354;0.4583;0.4813;0.5042;0.5271;0.55;0.85;0.8562;0.8625;0.8688;0.875;0.8812;0.8875;0.8937;0.9;0.9062;0.9125;0.9187;0.925;0.9313;0.9375;0.9437;0.95;0.9562;0.9625;0.9688;0.975;0.9812;0.9875;0.9937;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                       </rect>
                     </clipPath>
                   </defs>
-                  <path d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61 L370,140 Z" fill="var(--obj3)" opacity=".28" stroke="none" clip-path="url(#localRampClip)"/>
-                  <path pathLength="100" d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61" stroke="var(--obj3)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+                  <path d="M50,140 L76,66 C 86,37.5 104,24 130,20 L130,140 Z" fill="var(--text-dim)" opacity=".2" stroke="none" clip-path="url(#globalRampClip)"/>
+                  <path pathLength="100" d="M50,140 L76,66 C 86,37.5 104,24 130,20" stroke="var(--text-dim)" stroke-width="1.8" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
                     <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                   </path>
-                  <circle r="4.5" fill="var(--obj3)">
-                    <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61"/>
+                  <circle r="4.5" fill="var(--text-dim)">
+                    <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L76,66 C 86,37.5 104,24 130,20"/>
                   </circle>
                 </svg>
               </div>
-              <div id="localPlotB" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
-                <svg viewBox="0 0 460 200" role="img" aria-label="Stress-strain plot of the single-crystal response along the six independent Voigt loading directions, each a distinctly colored curve, with the area under each curve filling in from zero strain and all six reaching their full extent together, in sync with the ramp animation above">
+            </div>
+            <div style="text-align:center; font-family:var(--font-mono); font-size:15px; letter-spacing:.03em; color:var(--obj2);">&darr;&nbsp;&times;&nbsp;&kappa;(x*)</div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
+              <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:.06em; color:var(--obj3); text-align:center;">LOCAL (x*) &middot; RAMPING TO &epsiv;*</div>
+              <button type="button" id="localPlotToggle" class="local-plot-btn">Swap plot</button>
+            </div>
+            <div style="display:grid; grid-template-columns: 0.88fr 1.12fr; gap:10px; align-items:center; width:100%; min-height:0;">
+              <div class="diagram-wrap" style="width:100%; height:100%;">
+                <svg id="localZoomSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="Zoomed-in view of the notch root material point x* under concentrated multiaxial loading, deforming and accumulating plastic strain in sync with the local crystal plasticity response">
                   <defs>
-                    <clipPath id="voigtClip0">
-                      <rect x="199" y="158" width="0" height="0">
-                        <animate attributeName="width" values="0;56;56;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="158;90;90;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="height" values="0;68;68;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      </rect>
-                    </clipPath>
-                    <clipPath id="voigtClip1">
-                      <rect x="199" y="158" width="0" height="0">
-                        <animate attributeName="width" values="0;37;37;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="158;140;140;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="height" values="0;18;18;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      </rect>
-                    </clipPath>
-                    <clipPath id="voigtClip2">
-                      <rect x="198.75" y="158.24" width="0" height="0">
-                        <animate attributeName="width" values="0;222;222;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="158.24;36.29;36.29;158.24" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="height" values="0;121.95;121.95;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      </rect>
-                    </clipPath>
-                    <clipPath id="voigtClip3">
-                      <rect x="199" y="158" width="0" height="0">
-                        <animate attributeName="width" values="0;92;92;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="height" values="0;6;6;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      </rect>
-                    </clipPath>
-                    <clipPath id="voigtClip4">
-                      <rect x="199" y="158" width="0" height="0">
-                        <animate attributeName="x" values="199;60;60;199" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="width" values="0;139;139;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="height" values="0;11;11;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      </rect>
-                    </clipPath>
-                    <clipPath id="voigtClip5">
-                      <rect x="199" y="158" width="0" height="0">
-                        <animate attributeName="width" values="0;2;2;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="y" values="158;140;140;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        <animate attributeName="height" values="0;18;18;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      </rect>
-                    </clipPath>
+                    <marker id="localArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                    </marker>
+                    <marker id="localArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                    </marker>
                   </defs>
 
-                  <text x="245" y="18" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Stress&ndash;strain</text>
+                  <!-- Microstructure background grains -->
+                  <path d="M 45,15 Q 75,80 45,145 L 205,145 L 205,15 Z" fill="var(--surface-2)" stroke="none"/>
+                  
+                  <!-- Faint grain boundaries -->
+                  <g stroke="var(--rule)" stroke-width="1.2" fill="none">
+                    <line x1="140" y1="15" x2="135" y2="75"/>
+                    <line x1="135" y1="75" x2="145" y2="145"/>
+                    <line x1="135" y1="75" x2="205" y2="70"/>
+                    <line x1="75" y1="80" x2="135" y2="75"/>
+                  </g>
 
-                  <rect x="60" y="28" width="370" height="148" fill="none" stroke="var(--text-dim)" stroke-width="1"/>
-                  <text x="40" y="38" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
-                  <text x="444" y="190" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+                  <!-- Deforming notch root boundary -->
+                  <path fill="none" stroke="var(--rule)" stroke-width="2">
+                    <animate attributeName="d"
+                      values="M 45,15 Q 75,80 45,145;
+                              M 40,6 Q 84,80 40,154;
+                              M 40,6 Q 84,80 40,154;
+                              M 45,15 Q 75,80 45,145"
+                      keyTimes="0;0.55;0.85;1"
+                      dur="4s"
+                      repeatCount="indefinite"
+                      calcMode="linear"/>
+                  </path>
 
-                  <path d="M199,158 C210,138 222,112 236,98 C244,94 250,92 255,90 L255,158 Z" fill="#1f77b4" opacity=".18" stroke="none" clip-path="url(#voigtClip0)"/>
-                  <path d="M199,158 C208,150 218,145 227,142 C231,141 233,141 236,140 L236,158 Z" fill="#2ca02c" opacity=".18" stroke="none" clip-path="url(#voigtClip1)"/>
-                  <path d="M198.75,158.24 L217.25,149.36 L245,128.64 L282,102 L328.25,72.4 L374.5,48.72 L420.75,36.29 L420.75,158.24 Z" fill="#9467bd" opacity=".18" stroke="none" clip-path="url(#voigtClip2)"/>
-                  <path d="M199,158 C215,161 232,163 254,163.5 C268,164 280,164 291,164 L291,158 Z" fill="#e377c2" opacity=".18" stroke="none" clip-path="url(#voigtClip3)"/>
-                  <path d="M60,167 C75,169 85,169 97,168 C110,167 122,167 134,166.5 C148,166 160,164 171,162 C182,160 191,159 199,158 L60,158 Z" fill="#bcbd22" opacity=".18" stroke="none" clip-path="url(#voigtClip4)"/>
-                  <path d="M199,158 C199.5,150 200.3,144 201,140 L201,158 Z" fill="#17becf" opacity=".18" stroke="none" clip-path="url(#voigtClip5)"/>
+                  <!-- Material Point RVE / Crystal at x* -->
+                  <path fill="var(--obj3)" stroke="var(--obj3)" stroke-width="1.5">
+                    <animate attributeName="d"
+                      values="M 75,64 L 122,64 L 122,96 L 75,96 Z;
+                              M 84,54 L 120,56 L 120,104 L 84,106 Z;
+                              M 84,54 L 120,56 L 120,104 L 84,106 Z;
+                              M 75,64 L 122,64 L 122,96 L 75,96 Z"
+                      keyTimes="0;0.55;0.85;1"
+                      dur="4s"
+                      repeatCount="indefinite"
+                      calcMode="linear"/>
+                    <animate attributeName="opacity"
+                      values="0.12; 0.45; 0.45; 0.12"
+                      keyTimes="0;0.55;0.85;1"
+                      dur="4s"
+                      repeatCount="indefinite"
+                      calcMode="linear"/>
+                  </path>
 
-                  <path d="M199,158 C210,138 222,112 236,98 C244,94 250,92 255,90" stroke="#1f77b4" stroke-width="1.6" fill="none"/>
-                  <path d="M199,158 C208,150 218,145 227,142 C231,141 233,141 236,140" stroke="#2ca02c" stroke-width="1.6" fill="none"/>
-                  <path d="M198.75,158.24 L217.25,149.36 L245,128.64 L282,102 L328.25,72.4 L374.5,48.72 L420.75,36.29" stroke="#9467bd" stroke-width="1.6" fill="none"/>
-                  <path d="M199,158 C215,161 232,163 254,163.5 C268,164 280,164 291,164" stroke="#e377c2" stroke-width="1.6" fill="none"/>
-                  <path d="M60,167 C75,169 85,169 97,168 C110,167 122,167 134,166.5 C148,166 160,164 171,162 C182,160 191,159 199,158" stroke="#bcbd22" stroke-width="1.6" fill="none"/>
-                  <path d="M199,158 C199.5,150 200.3,144 201,140" stroke="#17becf" stroke-width="1.6" fill="none"/>
+                  <!-- Slip planes / crystal orientation lines inside RVE -->
+                  <g stroke="var(--obj3)" stroke-width="1.2" opacity="0.8">
+                    <line x1="82" y1="92" x2="114" y2="68">
+                      <animate attributeName="x1" values="82;88;88;82" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                      <animate attributeName="y1" values="92;100;100;92" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                      <animate attributeName="y2" values="68;60;60;68" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="86" y1="78" x2="108" y2="62">
+                      <animate attributeName="x1" values="86;92;92;86" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                      <animate attributeName="y1" values="78;82;82;78" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                      <animate attributeName="y2" values="62;56;56;62" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                    </line>
+                  </g>
 
+                  <!-- Local loading tension arrows pulling on the material point -->
+                  <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#localArrowUp)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,-8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    <line x1="102" y1="58" x2="102" y2="40"/>
+                    <line x1="155" y1="58" x2="155" y2="40"/>
+                  </g>
+                  <text x="102" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,-8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    &epsiv;*
+                  </text>
+
+                  <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#localArrowDown)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,8; 0,8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    <line x1="102" y1="102" x2="102" y2="120"/>
+                    <line x1="155" y1="102" x2="155" y2="120"/>
+                  </g>
+                  <text x="102" y="132" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,8; 0,8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    &sigma;<tspan baseline-shift="sub" font-size="9">loc</tspan>
+                  </text>
+
+                  <!-- Hotspot marker x* -->
+                  <g>
+                    <circle r="4" fill="var(--obj3)">
+                      <animate attributeName="cx" values="75;84;84;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    </circle>
+                    <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)" y="84">
+                      <animate attributeName="x" values="55;62;62;55" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      x*
+                    </text>
+                  </g>
+                  
+                  <text x="145" y="152" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)">Material point x*</text>
                 </svg>
+              </div>
+
+              <div class="diagram-wrap" style="width:100%; height:100%;">
+                <div id="localPlotA" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                  <svg viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the local material-point crystal plasticity response at x star, showing a sharp bilinear elastic-plastic transition that ramps in sync with the global curve above from zero strain up to epsilon star, with the shaded area filling in as it ramps">
+                    <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
+                      <line x1="50" y1="12" x2="50" y2="140"/>
+                      <line x1="50" y1="140" x2="430" y2="140"/>
+                    </g>
+                    <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                    <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+                    <line x1="370" y1="61" x2="370" y2="140" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="4 3"/>
+                    <text x="370" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">&epsiv;*</text>
+                    <text x="220" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">U<tspan baseline-shift="super" font-size="9">p</tspan>(x*) = &kappa; U<tspan baseline-shift="super" font-size="9">p,SEVM</tspan></text>
+                    <defs>
+                      <clipPath id="localRampClip">
+                        <rect id="localRampClipRect" x="50" y="12" width="0" height="128">
+                          <animate attributeName="width" values="0;11.3;22.4;33.5;44.6;55.7;66.8;78;91.5;105.8;120.1;134.4;148.6;162.8;177.2;191.5;205.8;220.1;234.4;248.6;262.9;277.3;291.4;305.7;320;320;305.7;291.4;277.3;262.9;248.6;234.4;220.1;205.8;191.5;177.2;162.8;148.6;134.4;120.1;105.8;91.5;78;66.8;55.7;44.6;33.5;22.4;11.3;0" keyTimes="0;0.0229;0.0458;0.0688;0.0917;0.1146;0.1375;0.1604;0.1833;0.2063;0.2292;0.2521;0.275;0.2979;0.3208;0.3438;0.3667;0.3896;0.4125;0.4354;0.4583;0.4813;0.5042;0.5271;0.55;0.85;0.8562;0.8625;0.8688;0.875;0.8812;0.8875;0.8937;0.9;0.9062;0.9125;0.9187;0.925;0.9313;0.9375;0.9437;0.95;0.9562;0.9625;0.9688;0.975;0.9812;0.9875;0.9937;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </rect>
+                      </clipPath>
+                    </defs>
+                    <path d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61 L370,140 Z" fill="var(--obj3)" opacity=".28" stroke="none" clip-path="url(#localRampClip)"/>
+                    <path pathLength="100" d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61" stroke="var(--obj3)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+                      <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    </path>
+                    <circle r="4.5" fill="var(--obj3)">
+                      <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61"/>
+                    </circle>
+                  </svg>
+                </div>
+                <div id="localPlotB" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
+                  <svg viewBox="0 0 460 200" role="img" aria-label="Stress-strain plot of the single-crystal response along the six independent Voigt loading directions, each a distinctly colored curve, with the area under each curve filling in from zero strain and all six reaching their full extent together, in sync with the ramp animation above">
+                    <defs>
+                      <clipPath id="voigtClip0">
+                        <rect x="199" y="158" width="0" height="0">
+                          <animate attributeName="width" values="0;56;56;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="y" values="158;90;90;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="height" values="0;68;68;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </rect>
+                      </clipPath>
+                      <clipPath id="voigtClip1">
+                        <rect x="199" y="158" width="0" height="0">
+                          <animate attributeName="width" values="0;37;37;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="y" values="158;140;140;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="height" values="0;18;18;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </rect>
+                      </clipPath>
+                      <clipPath id="voigtClip2">
+                        <rect x="198.75" y="158.24" width="0" height="0">
+                          <animate attributeName="width" values="0;222;222;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="y" values="158.24;36.29;36.29;158.24" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="height" values="0;121.95;121.95;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </rect>
+                      </clipPath>
+                      <clipPath id="voigtClip3">
+                        <rect x="199" y="158" width="0" height="0">
+                          <animate attributeName="width" values="0;92;92;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="height" values="0;6;6;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </rect>
+                      </clipPath>
+                      <clipPath id="voigtClip4">
+                        <rect x="199" y="158" width="0" height="0">
+                          <animate attributeName="x" values="199;60;60;199" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="width" values="0;139;139;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="height" values="0;11;11;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </rect>
+                      </clipPath>
+                      <clipPath id="voigtClip5">
+                        <rect x="199" y="158" width="0" height="0">
+                          <animate attributeName="width" values="0;2;2;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="y" values="158;140;140;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="height" values="0;18;18;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </rect>
+                      </clipPath>
+                    </defs>
+
+                    <text x="245" y="18" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Stress&ndash;strain</text>
+
+                    <rect x="60" y="28" width="370" height="148" fill="none" stroke="var(--text-dim)" stroke-width="1"/>
+                    <text x="40" y="38" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                    <text x="444" y="190" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+
+                    <path d="M199,158 C210,138 222,112 236,98 C244,94 250,92 255,90 L255,158 Z" fill="#1f77b4" opacity=".18" stroke="none" clip-path="url(#voigtClip0)"/>
+                    <path d="M199,158 C208,150 218,145 227,142 C231,141 233,141 236,140 L236,158 Z" fill="#2ca02c" opacity=".18" stroke="none" clip-path="url(#voigtClip1)"/>
+                    <path d="M198.75,158.24 L217.25,149.36 L245,128.64 L282,102 L328.25,72.4 L374.5,48.72 L420.75,36.29 L420.75,158.24 Z" fill="#9467bd" opacity=".18" stroke="none" clip-path="url(#voigtClip2)"/>
+                    <path d="M199,158 C215,161 232,163 254,163.5 C268,164 280,164 291,164 L291,158 Z" fill="#e377c2" opacity=".18" stroke="none" clip-path="url(#voigtClip3)"/>
+                    <path d="M60,167 C75,169 85,169 97,168 C110,167 122,167 134,166.5 C148,166 160,164 171,162 C182,160 191,159 199,158 L60,158 Z" fill="#bcbd22" opacity=".18" stroke="none" clip-path="url(#voigtClip4)"/>
+                    <path d="M199,158 C199.5,150 200.3,144 201,140 L201,158 Z" fill="#17becf" opacity=".18" stroke="none" clip-path="url(#voigtClip5)"/>
+
+                    <path d="M199,158 C210,138 222,112 236,98 C244,94 250,92 255,90" stroke="#1f77b4" stroke-width="1.6" fill="none"/>
+                    <path d="M199,158 C208,150 218,145 227,142 C231,141 233,141 236,140" stroke="#2ca02c" stroke-width="1.6" fill="none"/>
+                    <path d="M198.75,158.24 L217.25,149.36 L245,128.64 L282,102 L328.25,72.4 L374.5,48.72 L420.75,36.29" stroke="#9467bd" stroke-width="1.6" fill="none"/>
+                    <path d="M199,158 C215,161 232,163 254,163.5 C268,164 280,164 291,164" stroke="#e377c2" stroke-width="1.6" fill="none"/>
+                    <path d="M60,167 C75,169 85,169 97,168 C110,167 122,167 134,166.5 C148,166 160,164 171,162 C182,160 191,159 199,158" stroke="#bcbd22" stroke-width="1.6" fill="none"/>
+                    <path d="M199,158 C199.5,150 200.3,144 201,140" stroke="#17becf" stroke-width="1.6" fill="none"/>
+
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
@@ -291,7 +461,7 @@
           if (!btn) return;
           btn.addEventListener('click', function(){
             setTimeout(function(){
-              ['#globalRampSvg', '#localPlotA svg', '#localPlotB svg'].forEach(function(sel){
+              ['#globalRampSvg', '#plateWarpSvg', '#localZoomSvg', '#localPlotA svg', '#localPlotB svg'].forEach(function(sel){
                 var svg = document.querySelector(sel);
                 if (svg && svg.setCurrentTime) svg.setCurrentTime(0);
               });
