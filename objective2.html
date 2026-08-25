@@ -93,14 +93,14 @@
         <h2 class="h-title">Machine Learning Bottleneck</h2>
         <div class="obj-body" style="grid-template-columns: 0.82fr 1.18fr; gap: 24px;">
           <div class="obj-left" style="--c:var(--obj2)">
-            <ul class="obj-list" style="gap: 12px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 17px; line-height: 1.4; padding-left: 20px;">GNNs map grains to nodes and boundaries to edges</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 17px; line-height: 1.4; padding-left: 20px;">Plateaus at <i>R</i>&sup2; &lt; 0.65 or requires massive training data</li>
-              <li class="fragment" data-fragment-index="6" style="font-size: 17px; line-height: 1.4; padding-left: 20px;">Predicting local fields with realistic variance takes &gt;9,000 simulations</li>
-              <li class="fragment" data-fragment-index="7" style="font-size: 17px; line-height: 1.4; padding-left: 20px;">With only 75 CPFE runs available, direct learning is infeasible</li>
-              <li class="fragment" data-fragment-index="8" style="font-size: 17px; line-height: 1.4; padding-left: 20px;"><b>Key Need:</b> Mechanics-grounded feature to collapse microstructural variance</li>
+            <ul class="obj-list" style="gap: 10px;">
+              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">GNNs map grains to nodes and boundaries to edges</li>
+              <li class="fragment" data-fragment-index="5" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Predicting local fields with realistic variance takes &gt;9,000 simulations</li>
+              <li class="fragment" data-fragment-index="6" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">GNN fails to predict with high microstructure complexity</li>
+              <li class="fragment" data-fragment-index="7" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">With only 75 CPFE runs available, direct learning is infeasible</li>
+              <li class="fragment" data-fragment-index="8" style="font-size: 16px; line-height: 1.35; padding-left: 18px;"><b>Key Need:</b> Mechanics-grounded feature to collapse microstructural variance</li>
             </ul>
-            <div class="obj-footer" style="padding-top: 12px; font-size: 13.5px;">Sim et al., 2025 &middot; Loiodice et al., 2026 &middot; Merrell et al., 2025</div>
+            <div class="obj-footer" style="padding-top: 10px; font-size: 13px;">Sim et al., 2025 &middot; Loiodice et al., 2026 &middot; Merrell et al., 2025</div>
           </div>
           <div class="obj-right" style="display:flex; flex-direction:column; gap:6px; justify-content:center; width:100%;">
             <div style="width:100%; display:flex; justify-content:center;">
@@ -164,7 +164,7 @@
                 <!-- Data Series -->
                 <g clip-path="url(#gnnPlotClip)">
                   <!-- Dataset #1 -->
-                  <g class="fragment" data-fragment-index="2">
+                  <g class="fragment" data-fragment-index="1">
                     <path d="M 48.0,260.0 L 48.4,224.0 L 51.3,86.4 L 54.6,65.8 L 61.2,55.9 L 74.5,32.8 L 100.9,25.6 L 153.9,21.2 L 259.7,22.2 L 471.5,21.7" fill="none" stroke="#1f77b4" stroke-width="2.6" stroke-linejoin="round"/>
                     <circle cx="48.0" cy="260.0" r="3.2" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
                     <circle cx="48.4" cy="224.0" r="3.2" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
@@ -178,7 +178,7 @@
                   </g>
 
                   <!-- Dataset #2 -->
-                  <g class="fragment" data-fragment-index="3">
+                  <g class="fragment" data-fragment-index="2">
                     <path d="M 48.0,260.0 L 48.4,111.4 L 54.6,56.4 L 74.5,38.8 L 100.9,35.6 L 114.2,29.9 L 268.6,25.1 L 489.1,23.2" fill="none" stroke="#ff7f0e" stroke-width="2.6" stroke-linejoin="round"/>
                     <circle cx="48.0" cy="260.0" r="3.2" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
                     <circle cx="48.4" cy="111.4" r="3.2" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
@@ -190,7 +190,7 @@
                   </g>
 
                   <!-- Dataset #3 -->
-                  <g class="fragment" data-fragment-index="4">
+                  <g class="fragment" data-fragment-index="3">
                     <path d="M 48.0,260.0 L 48.4,243.6 L 54.6,110.2 L 74.5,90.4 L 100.9,68.5 L 153.9,54.2 L 259.7,42.5 L 356.8,36.1 L 489.1,36.8" fill="none" stroke="#2ca02c" stroke-width="2.6" stroke-linejoin="round"/>
                     <circle cx="48.0" cy="260.0" r="3.2" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
                     <circle cx="48.4" cy="243.6" r="3.2" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
@@ -203,7 +203,7 @@
                   </g>
 
                   <!-- Dataset #4 -->
-                  <g class="fragment" data-fragment-index="5">
+                  <g class="fragment" data-fragment-index="4">
                     <path d="M 48.0,260.0 L 48.4,249.3 L 54.6,219.3 L 61.2,192.0 L 74.5,156.8 L 100.9,139.2 L 153.9,134.0 L 259.7,132.0 L 471.5,83.4" fill="none" stroke="#d62728" stroke-width="2.6" stroke-linejoin="round"/>
                     <circle cx="48.0" cy="260.0" r="3.2" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
                     <circle cx="48.4" cy="249.3" r="3.2" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
@@ -230,7 +230,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="fragment" data-fragment-index="2" style="border-bottom:1px solid var(--rule);">
+                <tr class="fragment" data-fragment-index="1" style="border-bottom:1px solid var(--rule);">
                   <td style="padding:3.5px 8px; font-weight:700; color:#1f77b4; white-space:nowrap;">
                     <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#1f77b4; margin-right:5px;"></span>Dataset #1
                   </td>
@@ -239,7 +239,7 @@
                   <td style="padding:3.5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
                   <td style="padding:3.5px 8px; font-size:10.5px; color:var(--text-dim);">Orientation only</td>
                 </tr>
-                <tr class="fragment" data-fragment-index="3" style="border-bottom:1px solid var(--rule);">
+                <tr class="fragment" data-fragment-index="2" style="border-bottom:1px solid var(--rule);">
                   <td style="padding:3.5px 8px; font-weight:700; color:#ff7f0e; white-space:nowrap;">
                     <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#ff7f0e; margin-right:5px;"></span>Dataset #2
                   </td>
@@ -248,7 +248,7 @@
                   <td style="padding:3.5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
                   <td style="padding:3.5px 8px; font-size:10.5px; color:var(--text-dim);">Grain shape only</td>
                 </tr>
-                <tr class="fragment" data-fragment-index="4" style="border-bottom:1px solid var(--rule);">
+                <tr class="fragment" data-fragment-index="3" style="border-bottom:1px solid var(--rule);">
                   <td style="padding:3.5px 8px; font-weight:700; color:#2ca02c; white-space:nowrap;">
                     <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#2ca02c; margin-right:5px;"></span>Dataset #3
                   </td>
@@ -257,7 +257,7 @@
                   <td style="padding:3.5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
                   <td style="padding:3.5px 8px; font-size:10.5px; color:var(--text-dim);">Orientation + shape</td>
                 </tr>
-                <tr class="fragment" data-fragment-index="5">
+                <tr class="fragment" data-fragment-index="4">
                   <td style="padding:3.5px 8px; font-weight:700; color:#d62728; white-space:nowrap;">
                     <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#d62728; margin-right:5px;"></span>Dataset #4
                   </td>
