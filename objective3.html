@@ -175,7 +175,7 @@
                       </g>
                       <text x="110" y="8" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        &sigma;
+                        &sigma;<tspan baseline-shift="super" font-size="10">global</tspan>
                       </text>
 
                       <!-- Warping plate with hole -->
@@ -191,14 +191,20 @@
                           calcMode="linear"/>
                       </path>
 
-                      <!-- Hotspot marker x* -->
+                      <!-- Hotspot marker x* right on hole notch curve -->
                       <g>
-                        <circle r="3.5" fill="var(--obj3)">
+                        <circle r="9" fill="var(--obj3)" opacity="0.25">
+                          <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="r" values="7;12;12;7" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="opacity" values="0.15;0.5;0.5;0.15" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </circle>
+                        <circle r="4" fill="var(--obj3)">
                           <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                           <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         </circle>
-                        <text font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)" y="84">
-                          <animate attributeName="x" values="134;130;130;134" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)" y="84">
+                          <animate attributeName="x" values="136;132;132;136" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                           x*
                         </text>
                       </g>
@@ -212,7 +218,7 @@
                       </g>
                       <text x="110" y="160" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        &sigma;
+                        &sigma;<tspan baseline-shift="super" font-size="10">global</tspan>
                       </text>
                     </svg>
                   </div>
@@ -238,7 +244,7 @@
                       </g>
                       <text x="110" y="8" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        &sigma;<tspan baseline-shift="sub" font-size="10">global</tspan>
+                        &sigma;<tspan baseline-shift="super" font-size="10">global</tspan>
                       </text>
 
                       <!-- Polycrystal grains morphing under tensile stretch & necking -->
@@ -342,7 +348,7 @@
                       </g>
                       <text x="110" y="160" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
                         <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                        &sigma;<tspan baseline-shift="sub" font-size="10">global</tspan>
+                        &sigma;<tspan baseline-shift="super" font-size="10">global</tspan>
                       </text>
                     </svg>
                   </div>
