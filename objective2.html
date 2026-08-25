@@ -316,14 +316,74 @@
         <div class="eyebrow obj2">OBJECTIVE 2 &middot; SHARED METHOD<span class="rule"></span></div>
         <h2 class="h-title">Bayesian Symbolic Regression with Physics Constraints</h2>
         <div class="obj-body">
-          <div class="obj-left" style="--c:var(--obj2)">
-            <ul class="obj-list">
-              <li class="fragment" data-fragment-index="0">Builds on the Bingo GPSR loop (Objective 1), but treats model coefficients as distributions</li>
-              <li class="fragment" data-fragment-index="1">Sequential Monte Carlo (SMC) estimates the coefficient posterior; a Laplace-approximated normalized marginal log-likelihood (NMLL) is the fitness function</li>
-              <li class="fragment" data-fragment-index="2">Mechanics constraints are enforced as hard fitness penalties, discarding any equation that violates them</li>
-              <li class="fragment" data-fragment-index="6">Constraints shrink the search space, reject non-physical candidates, and cut the training-data demand</li>
+          <div class="obj-left" style="--c:var(--obj2); display:flex; flex-direction:column; justify-content:space-between;">
+            <ul class="obj-list" style="gap: 8px;">
+              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Builds on the Bingo GPSR loop (Objective 1), but treats model coefficients as distributions</li>
+              <li class="fragment" data-fragment-index="1" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Sequential Monte Carlo (SMC) estimates the coefficient posterior; a Laplace-approximated NMLL serves as fitness</li>
+              <li class="fragment" data-fragment-index="2" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Mechanics constraints are enforced as hard fitness penalties, discarding violating candidates</li>
+              <li class="fragment" data-fragment-index="6" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Constraints shrink the search space, reject non-physical candidates, and cut training data demand</li>
             </ul>
-            <div class="obj-footer">Bomarito et al., <b>2023</b> &middot; Leser et al., 2024</div>
+
+            <!-- Simple Equation & AGraph Representation under Bullets -->
+            <div class="fragment" data-fragment-index="0" style="margin-top: 8px; background: var(--surface-1); border: 1.5px solid var(--rule); border-radius: 8px; padding: 8px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 4px;">
+                <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px;">AGraph Expression:</span>
+                <span class="ktx" style="font-size:16px; color:var(--text); font-weight:700;">f(x_0, x_1) = (x_0 + c_0) \cdot \sin(x_1)</span>
+              </div>
+              <svg viewBox="0 0 400 150" style="width:100%; height:auto; max-height:145px; font-family:var(--font-sans);" role="img" aria-label="AGraph computational DAG representation of (x0 + c0) * sin(x1)">
+                <defs>
+                  <marker id="agArrowL18" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                    <path d="M0,1.5 L8,5 L0,8.5 z" fill="#475569"/>
+                  </marker>
+                  <marker id="agArrowOutL18" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                    <path d="M0,1.5 L8,5 L0,8.5 z" fill="var(--obj2)"/>
+                  </marker>
+                </defs>
+
+                <!-- Edges (Left to Right) -->
+                <path d="M 58,26 L 147,52" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#agArrowL18)"/>
+                <path d="M 58,76 L 147,52" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#agArrowL18)"/>
+                <path d="M 58,124 L 144,124" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#agArrowL18)"/>
+                <path d="M 183,52 L 265,88" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#agArrowL18)"/>
+                <path d="M 186,124 L 265,88" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#agArrowL18)"/>
+                <path d="M 305,88 L 338,88" fill="none" stroke="var(--obj2)" stroke-width="2.2" marker-end="url(#agArrowOutL18)"/>
+
+                <!-- Layer 0: Terminals (x = 40) -->
+                <g transform="translate(40, 26)">
+                  <circle cx="0" cy="0" r="17" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="0" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">X<tspan font-size="9" baseline-shift="sub">0</tspan></text>
+                </g>
+                <g transform="translate(40, 76)">
+                  <circle cx="0" cy="0" r="17" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+                  <text x="0" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7e22ce">C<tspan font-size="9" baseline-shift="sub">0</tspan></text>
+                </g>
+                <g transform="translate(40, 124)">
+                  <circle cx="0" cy="0" r="17" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="0" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">X<tspan font-size="9" baseline-shift="sub">1</tspan></text>
+                </g>
+
+                <!-- Layer 1: Intermediate Operators (x = 165) -->
+                <g transform="translate(165, 52)">
+                  <circle cx="0" cy="0" r="17" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+                  <text x="0" y="5.5" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">+</text>
+                </g>
+                <g transform="translate(165, 124)">
+                  <rect x="-20" y="-14" width="40" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                  <text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">sin</text>
+                </g>
+
+                <!-- Layer 2: Root Operator (x = 285) -->
+                <g transform="translate(285, 88)">
+                  <circle cx="0" cy="0" r="19" fill="#eff6ff" stroke="var(--obj2)" stroke-width="2.2"/>
+                  <text x="0" y="6.5" text-anchor="middle" font-size="19" font-weight="700" fill="var(--obj2)">&times;</text>
+                </g>
+
+                <!-- Output Label (x = 345) -->
+                <text x="345" y="92" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="var(--obj2)">Output ŷ</text>
+              </svg>
+            </div>
+
+            <div class="obj-footer" style="padding-top:6px; font-size:13px;">Bomarito et al., <b>2023</b> &middot; Leser et al., 2024</div>
           </div>
           <div class="obj-right" style="gap:14px; justify-content:center;">
             <div class="dist-badge">
