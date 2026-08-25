@@ -191,9 +191,13 @@
                           calcMode="linear"/>
                       </path>
 
-                      <!-- Marker x* right on hole notch curve -->
-                      <text font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)" y="84">
-                        <animate attributeName="x" values="132;128;128;132" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <!-- Marker dot and label x* right on hole notch curve -->
+                      <circle r="3.5" fill="var(--obj3)">
+                        <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </circle>
+                      <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)" y="84">
+                        <animate attributeName="x" values="134;130;130;134" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         x*
                       </text>
 
@@ -308,9 +312,13 @@
                         </path>
                       </g>
 
-                      <!-- Triple Junction label at x* -->
-                      <text font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)">
-                        <animate attributeName="x" values="115;115;115;115" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      <!-- Triple Junction dot and label at x* -->
+                      <circle r="3.5" fill="var(--obj3)">
+                        <animate attributeName="cx" values="110;110;110;110" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="cy" values="72;70;70;72" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </circle>
+                      <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">
+                        <animate attributeName="x" values="117;117;117;117" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         <animate attributeName="y" values="69;67;67;69" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                         x*
                       </text>
@@ -515,8 +523,9 @@
                         <line x1="110" y1="80" x2="188" y2="28" stroke="var(--rule)" stroke-width="2.4"/>
                         <line x1="110" y1="80" x2="118" y2="150" stroke="var(--rule)" stroke-width="2.4"/>
 
-                        <!-- Triple junction label x* -->
-                        <text x="116" y="74" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)">x*</text>
+                        <!-- Triple junction dot and label x* -->
+                        <circle cx="110" cy="80" r="4.5" fill="var(--obj3)"/>
+                        <text x="117" y="74" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">x*</text>
                       </g>
 
                       <!-- Multiaxial loading arrows on local triple junction -->
