@@ -406,13 +406,14 @@
         <h2 class="h-title">Training Data Requirements</h2>
         <div class="obj-body" style="grid-template-columns: 0.88fr 1.12fr; gap: 20px; align-items:center;">
           <div class="obj-left" style="--c:var(--obj1); display:flex; flex-direction:column; justify-content:space-between;">
-            <ul class="obj-list" style="gap: 16px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 18px; line-height: 1.45; padding-left: 20px;">Mechanics decomposition reduces training from the full 3D parameter cube to two 2D planar slices</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 18px; line-height: 1.45; padding-left: 20px;"><span class="ktx">M</span> and <span class="ktx">g</span> are trained on the <span class="ktx">c/b = 0</span> plane (<span class="ktx">\phi = \pi/2</span> and full <span class="ktx">\phi</span>)</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 18px; line-height: 1.45; padding-left: 20px;"><span class="ktx">f_w</span> is trained on the <span class="ktx">a/c = 1</span> semi-circular slice</li>
-              <li class="fragment" data-fragment-index="3" style="font-size: 18px; line-height: 1.45; padding-left: 20px;">2,500 training simulations and 400 isolated test models evaluated automatically</li>
+            <ul class="obj-list" style="gap: 12px;">
+              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Training domain spans crack aspect ratio <span class="ktx">a/c \in [0.2, 2.0]</span>, depth <span class="ktx">a/t \in [0.2, 0.8]</span>, and finite width <span class="ktx">c/b \in [0, 0.4]</span></li>
+              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Mechanics decomposition reduces training from the full 3D parameter cube to two 2D planar slices</li>
+              <li class="fragment" data-fragment-index="1" style="font-size: 16px; line-height: 1.35; padding-left: 18px;"><span class="ktx">M</span> and <span class="ktx">g</span> are trained on the <span class="ktx">c/b = 0</span> plane (<span class="ktx">\phi = \pi/2</span> and full <span class="ktx">\phi</span>)</li>
+              <li class="fragment" data-fragment-index="2" style="font-size: 16px; line-height: 1.35; padding-left: 18px;"><span class="ktx">f_w</span> is trained on the <span class="ktx">a/c = 1</span> semi-circular slice</li>
+              <li class="fragment" data-fragment-index="3" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">2,500 training simulations and 400 isolated test models evaluated automatically</li>
             </ul>
-            <div class="obj-footer" style="padding-top:12px; font-size:14px;">Merrell et al., <b>Engineering Fracture Mechanics</b>, 2025</div>
+            <div class="obj-footer" style="padding-top:8px; font-size:13px;">Merrell et al., <b>Engineering Fracture Mechanics</b>, 2025</div>
           </div>
           <div class="obj-right" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
             <div class="fig-card fill" style="padding:0; background:transparent; border:none; box-shadow:none; width:100%; display:flex; justify-content:center;">
