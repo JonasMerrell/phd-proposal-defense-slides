@@ -398,6 +398,66 @@
       </div>
     </section>
 
+    <!-- 6a2: OBJECTIVE 1 TRAINING DATA REQUIREMENTS -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; TRAINING DATA<span class="rule"></span></div>
+        <h2 class="h-title">Training Data Requirements</h2>
+        <div class="obj-body" style="grid-template-columns: 0.9fr 1.1fr; gap: 24px;">
+          <div class="obj-left" style="--c:var(--obj1); display:flex; flex-direction:column; justify-content:space-between;">
+            <ul class="obj-list" style="gap: 12px;">
+              <li class="fragment" data-fragment-index="0" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">3D singular crack-front FEA (FRANC3D + Abaqus) is computationally intensive</li>
+              <li class="fragment" data-fragment-index="1" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Monolithic learning across the full 4D space <span class="ktx">(a/c,\, a/t,\, c/b,\, \phi)</span> requires massive datasets to prevent overfitting</li>
+              <li class="fragment" data-fragment-index="2" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Mechanics-based decomposition splits the problem into isolated 2D and 1D sub-domains</li>
+              <li class="fragment" data-fragment-index="3" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Cuts training data demand by orders of magnitude while strictly enforcing asymptotic physics</li>
+              <li class="fragment" data-fragment-index="4" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Automated pipeline evaluated 2,500 training simulations and 400 isolated test models</li>
+            </ul>
+            <div class="obj-footer" style="padding-top:8px; font-size:13px;">Merrell et al., <b>Engineering Fracture Mechanics</b>, 2025</div>
+          </div>
+          <div class="obj-right" style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+            <!-- Training Strategy Comparison Cards -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div style="background:var(--surface-1); border:1.5px solid var(--rule); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;">
+                <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#dc2626; text-transform:uppercase; letter-spacing:0.5px;">Monolithic Learning</div>
+                <div style="font-size:13px; font-weight:700; color:var(--text);">Full 4D Search</div>
+                <div style="font-size:12px; color:var(--text-dim); line-height:1.35;">Direct <span class="ktx">K_I(a/c, a/t, c/b, \phi)</span> requires dense 4D grid, prone to non-physical boundary behavior.</div>
+              </div>
+              <div style="background:var(--surface-1); border:1.5px solid var(--obj1); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(29,78,216,0.08);">
+                <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--obj1); text-transform:uppercase; letter-spacing:0.5px;">Mechanics Decomposition</div>
+                <div style="font-size:13px; font-weight:700; color:var(--text);">Sub-domain GPSR</div>
+                <div style="font-size:12px; color:var(--text-dim); line-height:1.35;">Trains <span class="ktx">f_w, M, g</span> on targeted 2D/1D cuts with built-in asymptotic infinite-body limits.</div>
+              </div>
+            </div>
+
+            <!-- Simulation Pipeline & Dataset Summary Card -->
+            <div style="background:var(--surface-1); border:1.5px solid var(--rule); border-radius:8px; padding:12px 16px;">
+              <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">FE Simulation Dataset Breakdown</div>
+              <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align:center;">
+                <div style="background:var(--surface-2); padding:8px 6px; border-radius:6px;">
+                  <div style="font-family:var(--font-mono); font-size:18px; font-weight:700; color:var(--obj1);">2,500</div>
+                  <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Training Models</div>
+                </div>
+                <div style="background:var(--surface-2); padding:8px 6px; border-radius:6px;">
+                  <div style="font-family:var(--font-mono); font-size:18px; font-weight:700; color:var(--text);">400</div>
+                  <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Holdout Test Models</div>
+                </div>
+                <div style="background:var(--surface-2); padding:8px 6px; border-radius:6px;">
+                  <div style="font-family:var(--font-mono); font-size:18px; font-weight:700; color:#059669;">&lt; 0.05%</div>
+                  <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Mesh Convergence</div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--rule); font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim);">
+                <span>Mesh: 8 rings &middot; 14 circ. elem.</span>
+                <span>~350 SIF points / crack</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
 <!-- 6b: OBJECTIVE 1 DEMO -->
     <section data-background-color="#EAEDEF" data-sec="3">
       <div class="sheet demo-sheet" style="padding:8px 52px 6px; gap:4px;">
