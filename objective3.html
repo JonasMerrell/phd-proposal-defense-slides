@@ -85,15 +85,15 @@
         <div class="obj-body">
           <div class="obj-left" style="--c:var(--obj3)">
             <ul class="obj-list">
-              <li class="fragment" data-fragment-index="0">Instead of assuming the global loading is always elastic, we account for global plasticity by using EVPSC to compute the SEVM response</li>
-              <li class="fragment" data-fragment-index="1">Integrating it to the applied loading gives the global plasticity-inclusive energy density, U<sup>T,SEVM</sup></li>
+              <li class="fragment" data-fragment-index="0">Instead of assuming the global loading is always elastic, we account for global plasticity by using EVPSC to compute the global response</li>
+              <li class="fragment" data-fragment-index="1">Integrating it to the applied loading gives the global plasticity-inclusive energy density, U<sup>T,Global</sup></li>
               <li class="fragment" data-fragment-index="2">&kappa;(x*) maps this global energy density to the local scale</li>
               <li class="fragment" data-fragment-index="3">Captures texture-dependent yielding and hardening that a linear-elastic assumption cannot</li>
             </ul>
           </div>
           <div class="obj-right">
             <div class="diagram-wrap">
-              <svg viewBox="0 0 460 340" role="img" aria-label="Stress-strain plot of the EVPSC homogenized response: the area under the curve up to the applied strain epsilon zero shades in transparently and an arrow points from it to the label UT,SEVM; a box reading Linear elastic FE points straight down to the expression times kappa equals UT(x*), aligned at the same height as the UT,SEVM label">
+              <svg viewBox="0 0 460 340" role="img" aria-label="Stress-strain plot of the EVPSC homogenized response: the area under the curve up to the applied strain epsilon zero shades in transparently and an arrow points from it to the label UT,Global; a box reading Linear elastic FE points straight down to the expression times kappa equals UT(x*), aligned at the same height as the UT,Global label">
                 <g stroke="var(--text-dim)" stroke-width="1.3" fill="none">
                   <line x1="60" y1="20" x2="60" y2="290"/>
                   <line x1="60" y1="290" x2="420" y2="290"/>
@@ -107,7 +107,7 @@
                 <g class="fragment" data-fragment-index="1">
                   <path d="M60,290 L85,134 C 94,74 111,45 136,37 L136,290 Z" fill="var(--obj3)" fill-opacity=".2" stroke="none"/>
                   <path d="M112,190 C 124,197 136,201 148,204" stroke="var(--text-dim)" stroke-width="1.3" fill="none" marker-end="url(#dimArrow)"/>
-                  <text x="190" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="13">T,SEVM</tspan></text>
+                  <text x="190" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="13">T,Global</tspan></text>
                 </g>
 
                 <g class="fragment" data-fragment-index="2">
@@ -349,7 +349,7 @@
                 </div>
               </div>
               <div class="diagram-wrap" style="width:100%; height:100%;">
-                <svg id="globalRampSvg" viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the smooth global EVPSC response at the SEVM scale, ramping in sync with the local curve below from zero strain up to epsilon zero, with the shaded area filling in as it ramps">
+                <svg id="globalRampSvg" viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the smooth global EVPSC response at the global scale, ramping in sync with the local curve below from zero strain up to epsilon zero, with the shaded area filling in as it ramps">
                   <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
                     <line x1="50" y1="12" x2="50" y2="140"/>
                     <line x1="50" y1="140" x2="430" y2="140"/>
@@ -358,7 +358,7 @@
                   <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
                   <line x1="130" y1="20" x2="130" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
                   <text x="130" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
-                  <text x="90" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,SEVM</tspan></text>
+                  <text x="90" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
                   <defs>
                     <clipPath id="globalRampClip">
                       <rect id="globalRampClipRect" x="50" y="12" width="0" height="128">
@@ -588,7 +588,7 @@
                       <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
                       <line x1="370" y1="61" x2="370" y2="140" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="4 3"/>
                       <text x="370" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">&epsiv;*</text>
-                      <text x="220" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">U<tspan baseline-shift="super" font-size="9">T</tspan>(x*) = &kappa; U<tspan baseline-shift="super" font-size="9">T,SEVM</tspan></text>
+                      <text x="220" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">U<tspan baseline-shift="super" font-size="9">T</tspan>(x*) = &kappa; U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
                       <defs>
                         <clipPath id="localRampClip">
                           <rect id="localRampClipRect" x="50" y="12" width="0" height="128">
