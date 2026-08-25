@@ -579,16 +579,16 @@
               <div class="diagram-wrap" style="width:100%; height:100%; min-height:0;">
                 <div class="r-stack" style="width:100%; height:100%; min-height:0;">
                   <div id="localPlotA" class="fragment fade-out" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; min-height:0;">
-                    <svg viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the local material-point crystal plasticity response at x star, showing a sharp bilinear elastic-plastic transition that ramps in sync with the global curve above from zero strain up to epsilon star, with the shaded area filling in as it ramps">
+                    <svg viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the local material-point crystal plasticity response at x star, matching the global curve in the elastic and initial yield regime and extending the plastic flow out to epsilon star, with the shaded area filling in as it ramps">
                       <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
                         <line x1="50" y1="12" x2="50" y2="140"/>
                         <line x1="50" y1="140" x2="430" y2="140"/>
                       </g>
                       <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
                       <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
-                      <line x1="370" y1="61" x2="370" y2="140" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="4 3"/>
+                      <line x1="370" y1="15" x2="370" y2="140" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="4 3"/>
                       <text x="370" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">&epsiv;*</text>
-                      <text x="220" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">U<tspan baseline-shift="super" font-size="9">T</tspan>(x*) = &kappa; U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
+                      <text x="220" y="85" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">U<tspan baseline-shift="super" font-size="9">T</tspan>(x*) = &kappa; U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
                       <defs>
                         <clipPath id="localRampClip">
                           <rect id="localRampClipRect" x="50" y="12" width="0" height="128">
@@ -596,12 +596,12 @@
                           </rect>
                         </clipPath>
                       </defs>
-                      <path d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61 L370,140 Z" fill="var(--obj3)" opacity=".28" stroke="none" clip-path="url(#localRampClip)"/>
-                      <path pathLength="100" d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61" stroke="var(--obj3)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+                      <path d="M50,140 L76,66 C 86,37.5 104,24 130,20 C 180,18.5 280,16.5 370,15 L370,140 Z" fill="var(--obj3)" opacity=".28" stroke="none" clip-path="url(#localRampClip)"/>
+                      <path pathLength="100" d="M50,140 L76,66 C 86,37.5 104,24 130,20 C 180,18.5 280,16.5 370,15" stroke="var(--obj3)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
                         <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                       </path>
                       <circle r="4.5" fill="var(--obj3)">
-                        <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61"/>
+                        <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L76,66 C 86,37.5 104,24 130,20 C 180,18.5 280,16.5 370,15"/>
                       </circle>
                     </svg>
                   </div>
