@@ -1154,19 +1154,6 @@ tspan.lbl-dim{ fill: var(--text-dim); }
     }catch(e){ /* leave raw text on failure */ }
   });
 
-  (function(){
-    var btn = document.getElementById('localPlotToggle');
-    var a = document.getElementById('localPlotA');
-    var b = document.getElementById('localPlotB');
-    if(!btn || !a || !b) return;
-    var showingA = true;
-    btn.addEventListener('click', function(){
-      showingA = !showingA;
-      a.style.display = showingA ? 'flex' : 'none';
-      b.style.display = showingA ? 'none' : 'flex';
-    });
-  })();
-
   function syncInterpTerm(){
     var chips = document.querySelectorAll('.interp-progress .term-chip[data-term]');
     var active = null;
