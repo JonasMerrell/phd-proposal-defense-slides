@@ -112,7 +112,7 @@
                 </defs>
 
                 <!-- Gridlines -->
-                <g stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8">
+                <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" opacity="0.8">
                   <line x1="65" y1="209.0" x2="490" y2="209.0"/>
                   <line x1="65" y1="163.0" x2="490" y2="163.0"/>
                   <line x1="65" y1="117.0" x2="490" y2="117.0"/>
@@ -125,118 +125,118 @@
                 </g>
 
                 <!-- Axes -->
-                <rect x="65" y="25" width="425" height="230" fill="none" stroke="var(--text-dim)" stroke-width="1.4"/>
+                <rect x="65" y="25" width="425" height="230" fill="none" stroke="#475569" stroke-width="1.4"/>
 
                 <!-- Y Ticks -->
-                <g font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)" text-anchor="end">
-                  <line x1="61" y1="255.0" x2="65" y2="255.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                <g font-family="var(--font-mono)" font-size="11" fill="#475569" text-anchor="end">
+                  <line x1="61" y1="255.0" x2="65" y2="255.0" stroke="#475569" stroke-width="1.2"/>
                   <text x="57" y="259.0">0.0</text>
-                  <line x1="61" y1="209.0" x2="65" y2="209.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="61" y1="209.0" x2="65" y2="209.0" stroke="#475569" stroke-width="1.2"/>
                   <text x="57" y="213.0">0.2</text>
-                  <line x1="61" y1="163.0" x2="65" y2="163.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="61" y1="163.0" x2="65" y2="163.0" stroke="#475569" stroke-width="1.2"/>
                   <text x="57" y="167.0">0.4</text>
-                  <line x1="61" y1="117.0" x2="65" y2="117.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="61" y1="117.0" x2="65" y2="117.0" stroke="#475569" stroke-width="1.2"/>
                   <text x="57" y="121.0">0.6</text>
-                  <line x1="61" y1="71.0" x2="65" y2="71.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="61" y1="71.0" x2="65" y2="71.0" stroke="#475569" stroke-width="1.2"/>
                   <text x="57" y="75.0">0.8</text>
-                  <line x1="61" y1="25.0" x2="65" y2="25.0" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="61" y1="25.0" x2="65" y2="25.0" stroke="#475569" stroke-width="1.2"/>
                   <text x="57" y="29.0">1.0</text>
                 </g>
 
                 <!-- X Ticks -->
-                <g font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)" text-anchor="middle">
-                  <line x1="65.0" y1="255" x2="65.0" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                <g font-family="var(--font-mono)" font-size="11" fill="#475569" text-anchor="middle">
+                  <line x1="65.0" y1="255" x2="65.0" y2="259" stroke="#475569" stroke-width="1.2"/>
                   <text x="65.0" y="271">0</text>
-                  <line x1="159.4" y1="255" x2="159.4" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="159.4" y1="255" x2="159.4" y2="259" stroke="#475569" stroke-width="1.2"/>
                   <text x="159.4" y="271">2000</text>
-                  <line x1="253.9" y1="255" x2="253.9" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="253.9" y1="255" x2="253.9" y2="259" stroke="#475569" stroke-width="1.2"/>
                   <text x="253.9" y="271">4000</text>
-                  <line x1="348.3" y1="255" x2="348.3" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="348.3" y1="255" x2="348.3" y2="259" stroke="#475569" stroke-width="1.2"/>
                   <text x="348.3" y="271">6000</text>
-                  <line x1="442.8" y1="255" x2="442.8" y2="259" stroke="var(--text-dim)" stroke-width="1.2"/>
+                  <line x1="442.8" y1="255" x2="442.8" y2="259" stroke="#475569" stroke-width="1.2"/>
                   <text x="442.8" y="271">8000</text>
                 </g>
 
                 <!-- Axis Titles -->
-                <text x="277" y="296" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--text-normal)">Number of Training SEVMs</text>
-                <text transform="rotate(-90)" x="-140" y="18" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--text-normal)">Achieved GNN test <tspan font-style="italic">R</tspan><tspan baseline-shift="super" font-size="9">2</tspan> for predicting <tspan font-style="italic">U</tspan></text>
+                <text x="277" y="296" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="#1e293b">Number of Training Microstructures</text>
+                <text transform="rotate(-90)" x="-140" y="18" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="#1e293b">GNN <tspan font-style="italic">R</tspan><tspan baseline-shift="super" font-size="9">2</tspan> predicting local values</text>
 
                 <!-- Data Series -->
                 <g clip-path="url(#gnnPlotClip)">
                   <!-- Dataset #1 -->
                   <g class="fragment" data-fragment-index="2">
                     <path d="M 65.0,255.0 L 65.5,221.7 L 68.5,94.0 L 72.1,74.9 L 79.2,65.7 L 93.3,44.3 L 121.7,37.7 L 178.3,33.5 L 291.7,34.4 L 518.3,34.0" fill="none" stroke="#1f77b4" stroke-width="2.4" stroke-linejoin="round"/>
-                    <circle cx="65.0" cy="255.0" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="65.5" cy="221.7" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="68.5" cy="94.0" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="72.1" cy="74.9" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="79.2" cy="65.7" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="93.3" cy="44.3" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="121.7" cy="37.7" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="178.3" cy="33.5" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="291.7" cy="34.4" r="3" fill="#1f77b4" stroke="var(--surface-1)" stroke-width="1"/>
+                    <circle cx="65.0" cy="255.0" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="65.5" cy="221.7" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="68.5" cy="94.0" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="72.1" cy="74.9" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="79.2" cy="65.7" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="93.3" cy="44.3" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="121.7" cy="37.7" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="178.3" cy="33.5" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="291.7" cy="34.4" r="3" fill="#1f77b4" stroke="#ffffff" stroke-width="1"/>
                   </g>
 
                   <!-- Dataset #2 -->
                   <g class="fragment" data-fragment-index="3">
                     <path d="M 65.0,255.0 L 65.5,117.2 L 72.1,66.2 L 93.3,49.8 L 121.7,46.8 L 135.8,41.6 L 301.1,37.2 L 537.2,35.4" fill="none" stroke="#ff7f0e" stroke-width="2.4" stroke-linejoin="round"/>
-                    <circle cx="65.0" cy="255.0" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="65.5" cy="117.2" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="72.1" cy="66.2" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="93.3" cy="49.8" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="121.7" cy="46.8" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="135.8" cy="41.6" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="301.1" cy="37.2" r="3" fill="#ff7f0e" stroke="var(--surface-1)" stroke-width="1"/>
+                    <circle cx="65.0" cy="255.0" r="3" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="65.5" cy="117.2" r="3" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="72.1" cy="66.2" r="3" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="93.3" cy="49.8" r="3" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="121.7" cy="46.8" r="3" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="135.8" cy="41.6" r="3" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="301.1" cy="37.2" r="3" fill="#ff7f0e" stroke="#ffffff" stroke-width="1"/>
                   </g>
 
                   <!-- Dataset #3 -->
                   <g class="fragment" data-fragment-index="4">
                     <path d="M 65.0,255.0 L 65.5,239.8 L 72.1,116.1 L 93.3,97.7 L 121.7,77.4 L 178.3,64.1 L 291.7,53.3 L 395.6,47.3 L 537.2,48.0" fill="none" stroke="#2ca02c" stroke-width="2.4" stroke-linejoin="round"/>
-                    <circle cx="65.0" cy="255.0" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="65.5" cy="239.8" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="72.1" cy="116.1" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="93.3" cy="97.7" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="121.7" cy="77.4" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="178.3" cy="64.1" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="291.7" cy="53.3" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="395.6" cy="47.3" r="3" fill="#2ca02c" stroke="var(--surface-1)" stroke-width="1"/>
+                    <circle cx="65.0" cy="255.0" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="65.5" cy="239.8" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="72.1" cy="116.1" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="93.3" cy="97.7" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="121.7" cy="77.4" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="178.3" cy="64.1" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="291.7" cy="53.3" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="395.6" cy="47.3" r="3" fill="#2ca02c" stroke="#ffffff" stroke-width="1"/>
                   </g>
 
                   <!-- Dataset #4 -->
                   <g class="fragment" data-fragment-index="5">
                     <path d="M 65.0,255.0 L 65.5,245.1 L 72.1,217.3 L 79.2,192.0 L 93.3,159.3 L 121.7,143.0 L 178.3,138.2 L 291.7,136.3 L 518.3,91.2" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round"/>
-                    <circle cx="65.0" cy="255.0" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="65.5" cy="245.1" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="72.1" cy="217.3" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="79.2" cy="192.0" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="93.3" cy="159.3" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="121.7" cy="143.0" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="178.3" cy="138.2" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
-                    <circle cx="291.7" cy="136.3" r="3" fill="#d62728" stroke="var(--surface-1)" stroke-width="1"/>
+                    <circle cx="65.0" cy="255.0" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="65.5" cy="245.1" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="72.1" cy="217.3" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="79.2" cy="192.0" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="93.3" cy="159.3" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="121.7" cy="143.0" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="178.3" cy="138.2" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+                    <circle cx="291.7" cy="136.3" r="3" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
                   </g>
                 </g>
 
                 <!-- Legend -->
-                <rect class="fragment" data-fragment-index="2" x="362" y="140" width="118" height="100" fill="var(--surface-1)" stroke="var(--rule)" stroke-width="1.2" rx="4" opacity="0.95"/>
+                <rect class="fragment" data-fragment-index="2" x="362" y="140" width="118" height="100" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" rx="4" opacity="0.95"/>
                 <g class="fragment" data-fragment-index="2">
                   <line x1="370" y1="154" x2="388" y2="154" stroke="#1f77b4" stroke-width="2.4"/>
                   <circle cx="379" cy="154" r="2.5" fill="#1f77b4"/>
-                  <text x="394" y="158" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #1</text>
+                  <text x="394" y="158" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="#1f77b4">Dataset #1</text>
                 </g>
                 <g class="fragment" data-fragment-index="3">
                   <line x1="370" y1="175" x2="388" y2="175" stroke="#ff7f0e" stroke-width="2.4"/>
                   <circle cx="379" cy="175" r="2.5" fill="#ff7f0e"/>
-                  <text x="394" y="179" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #2</text>
+                  <text x="394" y="179" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="#ff7f0e">Dataset #2</text>
                 </g>
                 <g class="fragment" data-fragment-index="4">
                   <line x1="370" y1="196" x2="388" y2="196" stroke="#2ca02c" stroke-width="2.4"/>
                   <circle cx="379" cy="196" r="2.5" fill="#2ca02c"/>
-                  <text x="394" y="200" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #3</text>
+                  <text x="394" y="200" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="#2ca02c">Dataset #3</text>
                 </g>
                 <g class="fragment" data-fragment-index="5">
                   <line x1="370" y1="217" x2="388" y2="217" stroke="#d62728" stroke-width="2.4"/>
                   <circle cx="379" cy="217" r="2.5" fill="#d62728"/>
-                  <text x="394" y="221" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-normal)">Dataset #4</text>
+                  <text x="394" y="221" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="#d62728">Dataset #4</text>
                 </g>
               </svg>
             </div>
