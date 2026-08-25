@@ -84,7 +84,92 @@
             </ul>
           </div>
           <div class="obj-right">
-            <div class="fig-card fill"><img src="figs/paris.png" alt="Paris' law fatigue crack growth curve of log da/dN versus log delta K, showing Regime A, B, and C behavior, with da/dN = C delta K to the m fit through the linear Regime B"/></div>
+            <div class="diagram-wrap" style="padding: 6px; display:flex; align-items:center; justify-content:center;">
+              <svg viewBox="0 0 350 430" style="width:100%; height:auto; max-height:380px; font-family:var(--font-sans);" role="img" aria-label="Paris' law fatigue crack growth curve of log da/dN versus log delta K, showing Regime A, B, and C behavior, with da/dN = C delta K to the m fit through the linear Regime B">
+                <defs>
+                  <marker id="parisArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,1.5 L8,5 L0,8.5 z" fill="#1e293b"/>
+                  </marker>
+                </defs>
+
+                <!-- Regime Zone Backgrounds -->
+                <rect x="52" y="20" width="80" height="340" fill="rgba(241, 245, 249, 0.6)"/>
+                <rect x="132" y="20" width="108" height="340" fill="rgba(37, 99, 235, 0.05)"/>
+                <rect x="240" y="20" width="80" height="340" fill="rgba(239, 68, 68, 0.04)"/>
+
+                <!-- Regime Dividing Lines -->
+                <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3">
+                  <line x1="132" y1="20" x2="132" y2="360"/>
+                  <line x1="240" y1="20" x2="240" y2="360"/>
+                </g>
+
+                <!-- Threshold & Critical Guide Lines -->
+                <g stroke="#64748b" stroke-width="1" stroke-dasharray="2 2">
+                  <line x1="102" y1="20" x2="102" y2="360"/>
+                  <line x1="288" y1="20" x2="288" y2="360"/>
+                  <line x1="52" y1="280" x2="102" y2="280"/>
+                  <line x1="52" y1="100" x2="288" y2="100"/>
+                </g>
+
+                <!-- Outer Frame -->
+                <rect x="52" y="20" width="268" height="340" fill="none" stroke="#334155" stroke-width="2"/>
+
+                <!-- Regime Titles -->
+                <g font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">
+                  <text x="92" y="44">Regime A</text>
+                  <text x="186" y="44" fill="#1d4ed8">Regime B</text>
+                  <text x="280" y="44">Regime C</text>
+                </g>
+
+                <!-- Paris Law Tangent Line (Dash-Dot) -->
+                <line x1="72" y1="298" x2="298" y2="52" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="8 3 2 3" opacity="0.85"/>
+
+                <!-- Sigmoidal Crack Growth Curve -->
+                <path d="M 104,346 C 104,295 116,252 136,228 L 236,120 C 256,96 286,64 286,28" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Equation Annotation in Regime B -->
+                <g font-family="var(--font-sans)">
+                  <!-- Pointer Arrow -->
+                  <path d="M 198,198 Q 190,188 184,178" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#parisArrow)"/>
+                  <text x="166" y="218" font-size="14.5" font-weight="700" fill="#0f172a">
+                    <tspan font-style="italic">da</tspan>/<tspan font-style="italic">dN</tspan>
+                  </text>
+                  <text x="156" y="238" font-size="14.5" font-weight="700" fill="#0f172a">
+                    = <tspan fill="#1d4ed8">C</tspan>(&Delta;<tspan font-style="italic">K</tspan>)<tspan baseline-shift="super" font-size="10.5" fill="#1d4ed8">m</tspan>
+                  </text>
+                </g>
+
+                <!-- Y Ticks / Labels -->
+                <g font-family="var(--font-mono)" font-size="12" font-weight="600" fill="#475569" text-anchor="end">
+                  <line x1="48" y1="280" x2="52" y2="280" stroke="#334155" stroke-width="1.4"/>
+                  <text x="45" y="284">log v<tspan baseline-shift="sub" font-size="9">th</tspan></text>
+
+                  <line x1="48" y1="100" x2="52" y2="100" stroke="#334155" stroke-width="1.4"/>
+                  <text x="45" y="104">log v<tspan baseline-shift="sub" font-size="9">cr</tspan></text>
+                </g>
+
+                <!-- X Ticks / Labels -->
+                <g font-family="var(--font-mono)" font-size="12" font-weight="600" fill="#475569" text-anchor="middle">
+                  <line x1="102" y1="360" x2="102" y2="365" stroke="#334155" stroke-width="1.4"/>
+                  <text x="102" y="380">log &Delta;K<tspan baseline-shift="sub" font-size="9">th</tspan></text>
+
+                  <line x1="288" y1="360" x2="288" y2="365" stroke="#334155" stroke-width="1.4"/>
+                  <text x="288" y="380">log &Delta;K<tspan baseline-shift="sub" font-size="9">cr</tspan></text>
+                </g>
+
+                <!-- Main Axis Titles -->
+                <text x="186" y="416" text-anchor="middle" font-family="var(--font-body)" font-size="17" font-weight="700" fill="#0f172a">
+                  log &Delta;K
+                </text>
+                <text transform="rotate(-90)" x="-190" y="15" text-anchor="middle" font-family="var(--font-body)" font-size="17" font-weight="700" fill="#0f172a">
+                  log (<tspan font-style="italic">da</tspan>/<tspan font-style="italic">dN</tspan>)
+                </text>
+              </svg>
+            </div>
+            <div class="eq-row" style="justify-content:center; font-size:18px; margin-top:4px;">
+              <span class="eq-base">da/dN&nbsp;=&nbsp;C(&Delta;K)<sup>m</sup></span>
+              <span class="eq-term fw" style="margin-left:10px;">&rArr;&nbsp;N<sub>f</sub>&nbsp;=&nbsp;&int;&nbsp;da&nbsp;/&nbsp;[C(&Delta;K)<sup>m</sup>]</span>
+            </div>
           </div>
         </div>
         <div class="slide-num"></div>
