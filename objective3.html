@@ -1,0 +1,565 @@
+    <!-- 7a: OBJECTIVE 3 OVERVIEW -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; OVERVIEW<span class="rule"></span></div>
+        <h2 class="h-title">Certification by Analysis of AM Parts</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj3)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Starting with a representation of the microstructure and defects of an AM part</li>
+              <li class="fragment" data-fragment-index="1">Predict cycles to iniation and cycles to failure</li>
+              <li class="fragment" data-fragment-index="2">Objective 3 creates this multi-scale framework which must run in under 12 hours</li>
+              <li class="fragment" data-fragment-index="3">Predicted part life must land within 30% of experiment</li>
+            </ul>
+            <div class="fund-logo"><img src="figs/DARPA_Logo_2010.png" alt="Defense Advanced Research Projects Agency logo"/></div>
+            <div class="obj-footer"><b>In progress</b> &middot; Expected publication 2026</div>
+          </div>
+          <div class="obj-right">
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 600 524" role="img" aria-label="Flow chart: an additively manufactured part is reduced to a defect and microstructure digital twin, which feeds microstructure-based crack initiation and then long crack growth; those two stages together form Objective 3 and must run within a 12 hour limit, producing a part life prediction accurate to within 30 percent of experiment">
+                <defs>
+                  <marker id="fc3aArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+
+                <g class="fragment" data-fragment-index="0">
+                  <rect x="70" y="14" width="460" height="52" fill="var(--surface-2)" stroke="var(--text-dim)" stroke-width="1.5"/>
+                  <text x="300" y="47" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">AM part</text>
+
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3aArrow)" style="color:var(--text-dim)">
+                    <line x1="300" y1="66" x2="300" y2="100"/>
+                  </g>
+
+                  <rect x="70" y="104" width="460" height="52" fill="var(--surface-2)" stroke="var(--text-dim)" stroke-width="1.5"/>
+                  <text x="300" y="137" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Defect and microstructure twin</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="1">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3aArrow)" style="color:var(--obj3)">
+                    <line x1="300" y1="156" x2="300" y2="228"/>
+                  </g>
+
+                  <rect x="70" y="232" width="460" height="52" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.5"/>
+                  <text x="300" y="265" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Microstructure-based initiation</text>
+
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3aArrow)" style="color:var(--obj3)">
+                    <line x1="300" y1="284" x2="300" y2="318"/>
+                  </g>
+
+                  <rect x="70" y="322" width="460" height="52" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.5"/>
+                  <text x="300" y="355" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Long crack growth</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="2">
+                  <rect x="40" y="196" width="520" height="208" fill="none" stroke="var(--obj3)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".85"/>
+                  <text x="56" y="220" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">OBJECTIVE 3</text>
+                  <rect x="450" y="181" width="110" height="30" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                  <text x="505" y="203" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--accent)">&le; 12 h</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="3">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3aArrow)" style="color:var(--accent)">
+                    <line x1="300" y1="374" x2="300" y2="434"/>
+                  </g>
+
+                  <rect x="115" y="438" width="370" height="72" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
+                  <text x="300" y="470" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="26" fill="var(--accent)">Part life</text>
+                  <text x="300" y="492" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">WITHIN 30% OF EXPERIMENT</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 7b: OBJECTIVE 3 METHOD / EVPSC ENERGY -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Plasticity-Aware Local Energy Density</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj3)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Instead of assuming the global loading is always elastic, we account for global plasticity by using EVPSC to compute the SEVM response</li>
+              <li class="fragment" data-fragment-index="1">Integrating it to the applied loading gives the global plasticity-inclusive energy density, U<sup>p,SEVM</sup></li>
+              <li class="fragment" data-fragment-index="2">Exactly as in Objective 2, &kappa;(x*) maps this global energy density to the local scale</li>
+              <li class="fragment" data-fragment-index="3">Captures texture-dependent yielding and hardening that a linear-elastic assumption cannot</li>
+            </ul>
+          </div>
+          <div class="obj-right">
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 460 340" role="img" aria-label="Stress-strain plot of the EVPSC homogenized response: the area under the curve up to the applied strain epsilon zero shades in transparently and an arrow points from it to the label Up,SEVM; a box reading Linear elastic FE points straight down to the expression times kappa equals Up(x*), aligned at the same height as the Up,SEVM label">
+                <g stroke="var(--text-dim)" stroke-width="1.3" fill="none">
+                  <line x1="60" y1="20" x2="60" y2="290"/>
+                  <line x1="60" y1="290" x2="420" y2="290"/>
+                </g>
+                <text x="42" y="30" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                <text x="430" y="298" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+                <path d="M60,290 L85,134 C 94,74 111,45 136,37" stroke="var(--obj3)" stroke-width="2" fill="none"/>
+                <line x1="136" y1="37" x2="136" y2="290" stroke="var(--text-dim)" stroke-width="1.1" stroke-dasharray="4 3"/>
+                <text x="136" y="306" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
+
+                <g class="fragment" data-fragment-index="1">
+                  <path d="M60,290 L85,134 C 94,74 111,45 136,37 L136,290 Z" fill="var(--obj3)" fill-opacity=".2" stroke="none"/>
+                  <path d="M112,190 C 124,197 136,201 148,204" stroke="var(--text-dim)" stroke-width="1.3" fill="none" marker-end="url(#dimArrow)"/>
+                  <text x="190" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="13">p,SEVM</tspan></text>
+                </g>
+
+                <g class="fragment" data-fragment-index="2">
+                  <rect x="220" y="40" width="160" height="40" fill="var(--surface-2)" stroke="var(--obj2)" stroke-width="1.5"/>
+                  <text x="300" y="65" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Linear elastic FE</text>
+                  <path d="M300,80 L300,183" stroke="var(--obj2)" stroke-width="1.8" fill="none" marker-end="url(#s2arrow)"/>
+                  <text x="265" y="209" text-anchor="end" font-family="var(--font-mono)" font-size="20" fill="var(--obj2)">&times;</text>
+                  <text x="300" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="var(--obj2)">&kappa;</text>
+                  <text x="313" y="209" text-anchor="start" font-family="var(--font-mono)" font-size="20" fill="var(--obj2)">=<tspan dx="5">U</tspan><tspan baseline-shift="super" font-size="13">p</tspan>(x*)</text>
+                </g>
+
+                <defs>
+                  <marker id="s2arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--obj2)"/>
+                  </marker>
+                  <marker id="dimArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--text-dim)"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 7c: OBJECTIVE 3 METHOD / ENERGY-MATCHED RAMP -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Glinka Style Energy-Matched Material-Point Crystal Plasticity</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj3)">
+            <ul class="obj-list">
+              <li>A single-crystal CP model at x* is loaded in strain control by ramping the intital elastic strain tensor</li>
+              <li>The Strain tensor is ramped until the local strain energy density matches the global strain energy density times &kappa;</li>
+              <li>The accumumalted plastic strain energy density can then be computed from the single crystal response</li>
+            </ul>
+            <div class="obj-footer">Skamniotis et al., <b>2026</b></div>
+          </div>
+          <div class="obj-right" style="gap:6px;">
+            <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:.06em; color:var(--text-dim); text-align:center;">GLOBAL (SEVM) &middot; RAMPING TO &epsiv;&#8320;</div>
+            <div class="diagram-wrap">
+              <svg id="globalRampSvg" viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the smooth global EVPSC response at the SEVM scale, ramping in sync with the local curve below from zero strain up to epsilon zero, with the shaded area filling in as it ramps">
+                <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
+                  <line x1="50" y1="12" x2="50" y2="140"/>
+                  <line x1="50" y1="140" x2="430" y2="140"/>
+                </g>
+                <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+                <line x1="130" y1="20" x2="130" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
+                <text x="130" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
+                <text x="90" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">p,SEVM</tspan></text>
+                <defs>
+                  <clipPath id="globalRampClip">
+                    <rect id="globalRampClipRect" x="50" y="12" width="0" height="128">
+                      <animate attributeName="width" values="0;2.1;4.3;6.4;8.5;10.7;12.7;14.9;17;19.1;21.3;23.3;25.5;27.7;30.3;33.3;36.8;40.8;45.4;50.4;55.8;61.6;67.6;73.7;80;80;73.7;67.6;61.6;55.8;50.4;45.4;40.8;36.8;33.3;30.3;27.7;25.5;23.3;21.3;19.1;17;14.9;12.7;10.7;8.5;6.4;4.3;2.1;0" keyTimes="0;0.0229;0.0458;0.0688;0.0917;0.1146;0.1375;0.1604;0.1833;0.2063;0.2292;0.2521;0.275;0.2979;0.3208;0.3438;0.3667;0.3896;0.4125;0.4354;0.4583;0.4813;0.5042;0.5271;0.55;0.85;0.8562;0.8625;0.8688;0.875;0.8812;0.8875;0.8937;0.9;0.9062;0.9125;0.9187;0.925;0.9313;0.9375;0.9437;0.95;0.9562;0.9625;0.9688;0.975;0.9812;0.9875;0.9937;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                    </rect>
+                  </clipPath>
+                </defs>
+                <path d="M50,140 L76,66 C 86,37.5 104,24 130,20 L130,140 Z" fill="var(--text-dim)" opacity=".2" stroke="none" clip-path="url(#globalRampClip)"/>
+                <path pathLength="100" d="M50,140 L76,66 C 86,37.5 104,24 130,20" stroke="var(--text-dim)" stroke-width="1.8" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+                  <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                </path>
+                <circle r="4.5" fill="var(--text-dim)">
+                  <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L76,66 C 86,37.5 104,24 130,20"/>
+                </circle>
+              </svg>
+            </div>
+            <div style="text-align:center; font-family:var(--font-mono); font-size:15px; letter-spacing:.03em; color:var(--obj2);">&darr;&nbsp;&times;&nbsp;&kappa;(x*)</div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
+              <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:.06em; color:var(--obj3); text-align:center;">LOCAL (x*) &middot; RAMPING TO &epsiv;*</div>
+              <button type="button" id="localPlotToggle" class="local-plot-btn">Swap plot</button>
+            </div>
+            <div class="diagram-wrap">
+              <div id="localPlotA" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                <svg viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the local material-point crystal plasticity response at x star, showing a sharp bilinear elastic-plastic transition that ramps in sync with the global curve above from zero strain up to epsilon star, with the shaded area filling in as it ramps">
+                  <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
+                    <line x1="50" y1="12" x2="50" y2="140"/>
+                    <line x1="50" y1="140" x2="430" y2="140"/>
+                  </g>
+                  <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                  <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+                  <line x1="370" y1="61" x2="370" y2="140" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="4 3"/>
+                  <text x="370" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">&epsiv;*</text>
+                  <text x="220" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--obj3)">U<tspan baseline-shift="super" font-size="9">p</tspan>(x*) = &kappa; U<tspan baseline-shift="super" font-size="9">p,SEVM</tspan></text>
+                  <defs>
+                    <clipPath id="localRampClip">
+                      <rect id="localRampClipRect" x="50" y="12" width="0" height="128">
+                        <animate attributeName="width" values="0;11.3;22.4;33.5;44.6;55.7;66.8;78;91.5;105.8;120.1;134.4;148.6;162.8;177.2;191.5;205.8;220.1;234.4;248.6;262.9;277.3;291.4;305.7;320;320;305.7;291.4;277.3;262.9;248.6;234.4;220.1;205.8;191.5;177.2;162.8;148.6;134.4;120.1;105.8;91.5;78;66.8;55.7;44.6;33.5;22.4;11.3;0" keyTimes="0;0.0229;0.0458;0.0688;0.0917;0.1146;0.1375;0.1604;0.1833;0.2063;0.2292;0.2521;0.275;0.2979;0.3208;0.3438;0.3667;0.3896;0.4125;0.4354;0.4583;0.4813;0.5042;0.5271;0.55;0.85;0.8562;0.8625;0.8688;0.875;0.8812;0.8875;0.8937;0.9;0.9062;0.9125;0.9187;0.925;0.9313;0.9375;0.9437;0.95;0.9562;0.9625;0.9688;0.975;0.9812;0.9875;0.9937;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </rect>
+                    </clipPath>
+                  </defs>
+                  <path d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61 L370,140 Z" fill="var(--obj3)" opacity=".28" stroke="none" clip-path="url(#localRampClip)"/>
+                  <path pathLength="100" d="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61" stroke="var(--obj3)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+                    <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                  </path>
+                  <circle r="4.5" fill="var(--obj3)">
+                    <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M50,140 L124,80 C 130,75.2 140,72 150,71.5 C 225,68 298,64.5 370,61"/>
+                  </circle>
+                </svg>
+              </div>
+              <div id="localPlotB" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Stress-strain plot of the single-crystal response along the six independent Voigt loading directions, each a distinctly colored curve, with the area under each curve filling in from zero strain and all six reaching their full extent together, in sync with the ramp animation above">
+                  <defs>
+                    <clipPath id="voigtClip0">
+                      <rect x="199" y="158" width="0" height="0">
+                        <animate attributeName="width" values="0;56;56;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="158;90;90;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="height" values="0;68;68;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </rect>
+                    </clipPath>
+                    <clipPath id="voigtClip1">
+                      <rect x="199" y="158" width="0" height="0">
+                        <animate attributeName="width" values="0;37;37;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="158;140;140;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="height" values="0;18;18;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </rect>
+                    </clipPath>
+                    <clipPath id="voigtClip2">
+                      <rect x="198.75" y="158.24" width="0" height="0">
+                        <animate attributeName="width" values="0;222;222;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="158.24;36.29;36.29;158.24" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="height" values="0;121.95;121.95;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </rect>
+                    </clipPath>
+                    <clipPath id="voigtClip3">
+                      <rect x="199" y="158" width="0" height="0">
+                        <animate attributeName="width" values="0;92;92;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="height" values="0;6;6;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </rect>
+                    </clipPath>
+                    <clipPath id="voigtClip4">
+                      <rect x="199" y="158" width="0" height="0">
+                        <animate attributeName="x" values="199;60;60;199" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="width" values="0;139;139;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="height" values="0;11;11;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </rect>
+                    </clipPath>
+                    <clipPath id="voigtClip5">
+                      <rect x="199" y="158" width="0" height="0">
+                        <animate attributeName="width" values="0;2;2;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="y" values="158;140;140;158" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <animate attributeName="height" values="0;18;18;0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </rect>
+                    </clipPath>
+                  </defs>
+
+                  <text x="245" y="18" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Stress&ndash;strain</text>
+
+                  <rect x="60" y="28" width="370" height="148" fill="none" stroke="var(--text-dim)" stroke-width="1"/>
+                  <text x="40" y="38" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                  <text x="444" y="190" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+
+                  <path d="M199,158 C210,138 222,112 236,98 C244,94 250,92 255,90 L255,158 Z" fill="#1f77b4" opacity=".18" stroke="none" clip-path="url(#voigtClip0)"/>
+                  <path d="M199,158 C208,150 218,145 227,142 C231,141 233,141 236,140 L236,158 Z" fill="#2ca02c" opacity=".18" stroke="none" clip-path="url(#voigtClip1)"/>
+                  <path d="M198.75,158.24 L217.25,149.36 L245,128.64 L282,102 L328.25,72.4 L374.5,48.72 L420.75,36.29 L420.75,158.24 Z" fill="#9467bd" opacity=".18" stroke="none" clip-path="url(#voigtClip2)"/>
+                  <path d="M199,158 C215,161 232,163 254,163.5 C268,164 280,164 291,164 L291,158 Z" fill="#e377c2" opacity=".18" stroke="none" clip-path="url(#voigtClip3)"/>
+                  <path d="M60,167 C75,169 85,169 97,168 C110,167 122,167 134,166.5 C148,166 160,164 171,162 C182,160 191,159 199,158 L60,158 Z" fill="#bcbd22" opacity=".18" stroke="none" clip-path="url(#voigtClip4)"/>
+                  <path d="M199,158 C199.5,150 200.3,144 201,140 L201,158 Z" fill="#17becf" opacity=".18" stroke="none" clip-path="url(#voigtClip5)"/>
+
+                  <path d="M199,158 C210,138 222,112 236,98 C244,94 250,92 255,90" stroke="#1f77b4" stroke-width="1.6" fill="none"/>
+                  <path d="M199,158 C208,150 218,145 227,142 C231,141 233,141 236,140" stroke="#2ca02c" stroke-width="1.6" fill="none"/>
+                  <path d="M198.75,158.24 L217.25,149.36 L245,128.64 L282,102 L328.25,72.4 L374.5,48.72 L420.75,36.29" stroke="#9467bd" stroke-width="1.6" fill="none"/>
+                  <path d="M199,158 C215,161 232,163 254,163.5 C268,164 280,164 291,164" stroke="#e377c2" stroke-width="1.6" fill="none"/>
+                  <path d="M60,167 C75,169 85,169 97,168 C110,167 122,167 134,166.5 C148,166 160,164 171,162 C182,160 191,159 199,158" stroke="#bcbd22" stroke-width="1.6" fill="none"/>
+                  <path d="M199,158 C199.5,150 200.3,144 201,140" stroke="#17becf" stroke-width="1.6" fill="none"/>
+
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+      <script>
+        (function(){
+          var btn = document.getElementById('localPlotToggle');
+          if (!btn) return;
+          btn.addEventListener('click', function(){
+            setTimeout(function(){
+              ['#globalRampSvg', '#localPlotA svg', '#localPlotB svg'].forEach(function(sel){
+                var svg = document.querySelector(sel);
+                if (svg && svg.setCurrentTime) svg.setCurrentTime(0);
+              });
+            }, 0);
+          });
+        })();
+      </script>
+    </section>
+
+    <!-- 7d: OBJECTIVE 3 FRAMEWORK / PART-SCALE -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; FRAMEWORK<span class="rule"></span></div>
+        <h2 class="h-title">Part-Scale Initiation Site Identification</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj3)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Candidate locations come from a part-scale FE analysis combining stress hotspots with defect size, density, and location</li>
+              <li class="fragment" data-fragment-index="1">At each candidate, a microstructure crop is solved with elastic FEniCS (as in Objective 2) to get &kappa;</li>
+              <li class="fragment" data-fragment-index="2">Each crop solves on one CPU allowing all candidates to be run in parallel</li>
+              <li class="fragment" data-fragment-index="3">Candidates are ranked by predicted N<sub>init</sub> for long-crack analysis</li>
+              <li class="fragment" data-fragment-index="3">Full long crack growth simulations are only performed at the worst locations</li>
+            </ul>
+          </div>
+          <div class="obj-right">
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 600 592" role="img" aria-label="Flow chart: part-scale FE and defect data feed into check locations; at each check location, elastic FE gives kappa of x star, which gives the plastic strain energy density delta w p of x star, which gives N init of x star; part initiation equals the minimum N init across candidates">
+                <defs>
+                  <marker id="fc3dArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+
+                <g class="fragment" data-fragment-index="0">
+                  <rect x="20" y="16" width="265" height="52" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.5"/>
+                  <text x="152.5" y="49" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="22" fill="var(--text)">Part-scale FE</text>
+
+                  <rect x="315" y="16" width="265" height="52" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.5"/>
+                  <text x="447.5" y="49" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="22" fill="var(--text)">Defects</text>
+
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--text-dim)">
+                    <line x1="152.5" y1="68" x2="288" y2="100"/>
+                    <line x1="447.5" y1="68" x2="312" y2="100"/>
+                    <line x1="300" y1="100" x2="300" y2="128" marker-end="url(#fc3dArrow)"/>
+                  </g>
+
+                  <rect x="130" y="132" width="340" height="52" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.5"/>
+                  <text x="300" y="165" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="22" fill="var(--text)">Candidate locations</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="1">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3dArrow)" style="color:var(--text-dim)">
+                    <line x1="300" y1="184" x2="300" y2="212"/>
+                  </g>
+
+                  <rect x="130" y="252" width="340" height="52" fill="var(--surface-2)" stroke="var(--obj2)" stroke-width="1.5"/>
+                  <text x="300" y="285" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="22" fill="var(--text)">Elastic FE</text>
+
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3dArrow)" style="color:var(--obj2)">
+                    <line x1="300" y1="304" x2="300" y2="330"/>
+                  </g>
+                  <text x="300" y="352" text-anchor="middle" font-family="var(--font-mono)" font-size="22" fill="var(--obj2)">&kappa;(x*)</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="2">
+                  <text x="100" y="232" font-family="var(--font-mono)" font-size="15" letter-spacing="1.2" fill="var(--obj3)">PARALLEL ACROSS CANDIDATE LOCATIONS</text>
+                  <rect x="100" y="240" width="400" height="244" fill="none" stroke="var(--obj3)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>
+                </g>
+
+                <g class="fragment" data-fragment-index="3">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3dArrow)" style="color:var(--obj3)">
+                    <line x1="300" y1="362" x2="300" y2="388"/>
+                  </g>
+                  <text x="300" y="410" text-anchor="middle" font-family="var(--font-mono)" font-size="22" fill="var(--obj3)">&Delta;w<tspan baseline-shift="super" font-size="14">p</tspan>(x*)</text>
+
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3dArrow)" style="color:var(--obj3)">
+                    <line x1="300" y1="420" x2="300" y2="446"/>
+                  </g>
+                  <text x="300" y="468" text-anchor="middle" font-family="var(--font-mono)" font-size="22" fill="var(--obj3)">N<tspan baseline-shift="sub" font-size="14">init</tspan>(x*)</text>
+
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3dArrow)" style="color:var(--accent)">
+                    <line x1="300" y1="484" x2="300" y2="516"/>
+                  </g>
+
+                  <rect x="50" y="520" width="500" height="60" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
+                  <text x="300" y="559" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="28" fill="var(--accent)">Crack location = argmin N<tspan baseline-shift="sub" font-size="17">init</tspan>(x*)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 7e: OBJECTIVE 3 FRAMEWORK / MULTI-SCALE LIFE -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; FRAMEWORK<span class="rule"></span></div>
+        <h2 class="h-title">Multi-Scale Life Prediction</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj3)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">For each ranked candidate, a crack of predetermined size a<sub>0</sub> is inserted, oriented for Mode-I loading</li>
+              <li class="fragment" data-fragment-index="1">Grown to failure using FRANC3D, or the Objective 1 Bingo SIF surrogate equations for speed, giving the long-crack life N<sub>LEFM</sub></li>
+              <li class="fragment" data-fragment-index="2">Total life at location i: N<sub>f</sub><sup>(i)</sup> = N<sub>init</sub><sup>(i)</sup> + N<sub>LEFM</sub><sup>(i)</sup></li>
+              <li class="fragment" data-fragment-index="3">Part life governed by the weakest location: N<sub>f</sub> = min<sub>i</sub> N<sub>f</sub><sup>(i)</sup>, a single deterministic evaluation for one exactly-known microstructure and defect state</li>
+            </ul>
+          </div>
+          <div class="obj-right">
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 600 508" role="img" aria-label="Diagram: N init of x star is already known per ranked candidate from Objective 2, the Objective 1 long-crack SIF model grows the crack to failure to give N LEFM, total life N f equals N init plus N LEFM, and finally an Objective 3 integration and UQ boundary is drawn around the whole framework">
+                <defs>
+                  <marker id="fc3eArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+
+                <g class="fragment" data-fragment-index="0">
+                  <text x="300" y="118" text-anchor="middle" font-family="var(--font-mono)" font-size="21" fill="var(--obj2)">N<tspan baseline-shift="sub" font-size="13">init</tspan>(x*)</text>
+
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3eArrow)" style="color:var(--text-dim)">
+                    <line x1="300" y1="132" x2="300" y2="218"/>
+                  </g>
+
+                  <rect x="105" y="222" width="390" height="72" fill="var(--surface-2)" stroke="var(--obj1)" stroke-width="1.5"/>
+                  <text x="300" y="248" text-anchor="middle" font-family="var(--font-mono)" font-size="14" letter-spacing="1.2" fill="var(--obj1)">OBJECTIVE 1</text>
+                  <text x="300" y="278" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Long-crack SIF model</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="1">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3eArrow)" style="color:var(--accent)">
+                    <line x1="300" y1="294" x2="300" y2="398"/>
+                  </g>
+                  <text x="318" y="350" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">growth to failure</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="2">
+                  <rect x="85" y="402" width="430" height="60" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
+                  <text x="300" y="441" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="26" fill="var(--accent)">N<tspan baseline-shift="sub" font-size="16">f</tspan> = N<tspan baseline-shift="sub" font-size="16">init</tspan> + N<tspan baseline-shift="sub" font-size="16">LEFM</tspan></text>
+                </g>
+
+                <g class="fragment" data-fragment-index="3">
+                  <text x="60" y="40" font-family="var(--font-mono)" font-size="14" letter-spacing="1.2" fill="var(--obj3)">OBJECTIVE 3 &middot; INTEGRATION &amp; UQ</text>
+                  <rect x="60" y="50" width="480" height="436" fill="none" stroke="var(--obj3)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="legend-row">
+              <span class="item"><span class="sw" style="background:var(--obj1)"></span>Objective 1</span>
+              <span class="item"><span class="sw" style="background:var(--obj2)"></span>Objective 2</span>
+              <span class="item"><span class="sw" style="background:var(--obj3)"></span>Objective 3</span>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 7f: OBJECTIVE 3 UQ METHOD / ACTIVE-LEARNING GP -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; UQ METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Active-Learning Gaussian Process UQ</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj3)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Microstructure and defect state are never known exactly, so results must propagate through an uncertainty-quantification layer</li>
+              <li class="fragment" data-fragment-index="1">Standard Monte Carlo is too costly even with surrogates, since part-scale FE and elastic FE evaluations are not free</li>
+              <li class="fragment" data-fragment-index="3">We apply an active-learning, GP-based UQ layer that trains GP surrogates at runtime</li>
+              <li class="fragment" data-fragment-index="4">Trained GPs evaluate millions of samples cheaply, yielding a full posterior of part life N<sub>f</sub></li>
+            </ul>
+          </div>
+          <div class="obj-right">
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 600 532" role="img" aria-label="Diagram of the active-learning Gaussian process loop: priors on uncertain inputs are randomly sampled and run through the full deterministic physics framework to produce an initial posterior and GP training data, an active-learning step then selects new points that most improve the posterior or reduce GP uncertainty, the framework is evaluated only at those points to update the GPs, and once trained the GPs are evaluated at millions of points to yield the full posterior distribution of part life">
+                <defs>
+                  <marker id="fc3fArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+
+                <g class="fragment" data-fragment-index="0">
+                  <rect x="60" y="20" width="380" height="52" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.5"/>
+                  <text x="250" y="53" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Priors on uncertain inputs</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="1">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3fArrow)" style="color:var(--text-dim)">
+                    <line x1="250" y1="72" x2="250" y2="150"/>
+                  </g>
+                  <text x="268" y="118" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">random sample</text>
+
+                  <rect x="60" y="154" width="380" height="52" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.5"/>
+                  <text x="250" y="187" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Evaluate physics framework</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="2">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3fArrow)" style="color:var(--text-dim)">
+                    <line x1="250" y1="206" x2="250" y2="284"/>
+                  </g>
+                  <text x="268" y="252" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">posterior &amp; training data</text>
+
+                  <rect x="60" y="288" width="380" height="52" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.5"/>
+                  <text x="250" y="321" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Train GP surrogates</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="3" style="color:var(--obj3)">
+                  <path d="M442,324 C 500,324 500,192 442,192" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3fArrow)"/>
+                  <text x="538" y="228" text-anchor="middle" font-family="var(--font-mono)" font-size="14" letter-spacing="1.2" fill="currentColor">ACTIVE</text>
+                  <text x="538" y="248" text-anchor="middle" font-family="var(--font-mono)" font-size="14" letter-spacing="1.2" fill="currentColor">LEARNING</text>
+                  <text x="538" y="268" text-anchor="middle" font-family="var(--font-mono)" font-size="14" letter-spacing="1.2" fill="currentColor">SELECTS</text>
+                  <text x="538" y="288" text-anchor="middle" font-family="var(--font-mono)" font-size="14" letter-spacing="1.2" fill="currentColor">NEW POINTS</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="4">
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fc3fArrow)" style="color:var(--accent)">
+                    <line x1="250" y1="340" x2="250" y2="446"/>
+                  </g>
+                  <text x="268" y="400" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">millions of cheap evaluations</text>
+
+                  <rect x="40" y="450" width="420" height="60" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
+                  <text x="250" y="489" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="26" fill="var(--accent)">Posterior of part life N<tspan baseline-shift="sub" font-size="16">f</tspan></text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 7b: OBJECTIVE 3 DEMO -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet demo-sheet" style="padding:8px 52px 6px; gap:4px;">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; DEMONSTRATION<span class="rule"></span></div>
+        <div class="demo-card">
+          <iframe id="uqDemoFrame" title="Interactive defect uncertainty study: precomputed grid viewer for microstructure, defect, and cycles-to-failure uncertainty propagation" src="Defect_uncertainty_study.html"></iframe>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- OBJECTIVE 3 PUBLICATIONS & PRESENTATIONS -->
+    <section data-background-color="#EAEDEF" data-sec="5">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj3">OBJECTIVE 3 &middot; PUBLICATIONS<span class="rule"></span></div>
+        <h2 class="h-title">Publications &amp; Presentations</h2>
+        <div class="pub-layout" style="--c:var(--obj3); grid-template-columns: 1fr; max-width: 850px;">
+          <div class="pub-col">
+            <div class="pub-col-header">Publications</div>
+            <div class="pub-list-wrap">
+              <div class="pub-card">
+                <div class="pub-badge-row">
+                  <span class="pub-badge in-prep">Planned</span>
+                  <span class="pub-year">2026</span>
+                </div>
+                <div class="pub-title">Planned publication for <em>Additive Manufacturing</em> sometime in 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+

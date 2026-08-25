@@ -1,0 +1,212 @@
+    <!-- 1: TITLE + COMMITTEE -->
+    <section data-background-color="#EAEDEF">
+      <div class="sheet title-slide">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow">PHD PROPOSAL DEFENSE<span class="rule"></span></div>
+        <div class="hero">An Interpretable Machine Learning Framework for Rapid Certification by Analysis of Additively Manufactured Components</div>
+        <div class="title-meta">
+          <span class="name">Jonas Merrell</span>
+          <span>Mechanical Engineering &middot; The University of Utah &middot; August 2026</span>
+        </div>
+        <div class="title-committee">
+          <span class="label">PhD Committee</span>
+          <div class="title-committee-list">
+            <div class="title-committee-row"><span class="n">Dr. Jacob Hochhalter</span><span class="r">Chair</span><span class="w">Mechanical Engineering, University of Utah</span></div>
+            <div class="title-committee-row"><span class="n">Dr. Ashley Spear</span><span class="w">Mechanical Engineering, University of Utah</span></div>
+            <div class="title-committee-row"><span class="n">Dr. Amir Arzani</span><span class="w">Mechanical Engineering, University of Utah</span></div>
+            <div class="title-committee-row"><span class="n">Dr. Patrick Leser</span><span class="w">NASA Langley Research Center</span></div>
+            <div class="title-committee-row"><span class="n">Dr. Robert M. Kirby</span><span class="w">School of Computing, University of Utah</span></div>
+          </div>
+        </div>
+        <div class="crack-wrap">
+          <svg viewBox="0 0 360 200" role="img" aria-label="Schematic crack path propagating across a panel, representing fatigue crack growth">
+            <polyline class="crack-path" points="10,170 58,158 74,120 112,132 130,90 168,100 182,58 222,66 236,30 276,36 292,10 350,14" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: TOC -->
+    <section data-background-color="#EAEDEF">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow">OVERVIEW<span class="rule"></span></div>
+        <h2 class="h-title">Outline</h2>
+        <div class="toc-list">
+          <div class="toc-row" style="--c:var(--accent)">
+            <span class="idx">01</span>
+            <span class="t">Motivation</span>
+            <span class="d">Why this is important</span>
+          </div>
+          <div class="toc-row" style="--c:var(--accent)">
+            <span class="idx">02</span>
+            <span class="t">Approach</span>
+            <span class="d">An end-to-end certification-by-analysis framework with uncertainty quantification.</span>
+          </div>
+          <div class="toc-row" style="--c:var(--obj1)">
+            <span class="idx">03</span>
+            <span class="t">Objective 1 &middot; Long-Crack Prediction</span>
+            <span class="d">Symbolic regression automatically discovers closed-form SIF equations.</span>
+          </div>
+          <div class="toc-row" style="--c:var(--obj2)">
+            <span class="idx">04</span>
+            <span class="t">Objective 2 &middot; Crack Initiation</span>
+            <span class="d">A Bayesian surrogate predicts cycles-to-initiation directly from microstructure distributions.</span>
+          </div>
+          <div class="toc-row" style="--c:var(--obj3)">
+            <span class="idx">05</span>
+            <span class="t">Objective 3 &middot; Multi-Scale Life UQ Framework</span>
+            <span class="d">Both surrogates combine into one probabilistic total-life prediction.</span>
+          </div>
+          <div class="toc-row" style="--c:var(--accent)">
+            <span class="idx">06</span>
+            <span class="t">Summary &amp; Timeline</span>
+            <span class="d">Contributions to date, and the path to a January 2027 dissertation defense.</span>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+<!-- 4: BIG PICTURE -->
+    <section data-background-color="#EAEDEF" data-sec="1">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow">THE BIG PICTURE<span class="rule"></span></div>
+        <h2 class="h-title">Additive Manufacturing</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--accent)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">AM parts solidify layer-by-layer under rapid, highly local thermal cycles producing grain structures, textures, and porosity that traditionally manufactured material doesn't have</li>
+              <li class="fragment" data-fragment-index="1">Lack-of-fusion voids, gas porosity, and unmelted powder are inherent to the process</li>
+              <li class="fragment" data-fragment-index="2">Crack initiation is dominated by the single worst defect and its local microstructure, which results in huge scatter in additively manufactured parts</li>
+              <li class="fragment" data-fragment-index="3">In order to certify a part for flight, this uncertainty must be quantified</li>
+            </ul>
+          </div>
+          <div class="obj-right">
+            <div class="fig-card fill">
+              <img src="figs/LPBF.png" alt="Laser powder bed fusion in progress: the laser melts metal powder along the scan path, throwing off sparks at the melt pool"/>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+<!-- 3: PROBLEM -->
+    <section data-background-color="#EAEDEF" data-sec="1">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow">MOTIVATION<span class="rule"></span></div>
+        <h2 class="h-title">Multi-Scale Initiation and Growth</h2>
+        <div class="compare-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="compare-card" style="--c:var(--obj1)">
+            <div class="compare-text">
+              <span class="tag">Objective 1: Long-crack growth</span>
+              <div class="row good fragment fade-up" data-fragment-index="0"><span class="k">State of the Art</span><span class="v">Handbooks: fast, defensible SIFs<br>FEA: accurate for any geometry</span></div>
+              <div class="row bad fragment fade-up" data-fragment-index="1"><span class="k">Problem</span><span class="v">Handbooks fail on complex geometries<br>FEA too slow for certification-scale UQ</span></div>
+              <div class="row solution fragment fade-up" data-fragment-index="2"><span class="k">Solution</span><span class="v">Symbolic regression discovers closed-form equations, more accurate and less complex than handbooks</span></div>
+            </div>
+            <div class="fig"><img src="figs/paris.png" alt="Paris' law fatigue crack growth curve of log da/dN versus log delta K, showing Regime A, B, and C behavior"/></div>
+          </div>
+          <div class="compare-card" style="--c:var(--obj2)">
+            <div class="compare-text">
+              <span class="tag">Objective 2: Crack initiation</span>
+              <div class="row good fragment fade-up" data-fragment-index="3"><span class="k">State of the Art</span><span class="v">CPFE estimates cycles to initiation from microstructure and defect geometry</span></div>
+              <div class="row bad fragment fade-up" data-fragment-index="4"><span class="k">Problem</span><span class="v">CPFE is too expensive, taking hours to days per solve</span></div>
+              <div class="row solution fragment fade-up" data-fragment-index="5"><span class="k">Solution</span><span class="v">A Bayesian surrogate predicts cycles-to-initiation from cheap linear-elastic FE</span></div>
+            </div>
+            <div class="fig"><img src="figs/init.png" alt="Schematic of microstructurally small Stage I crack growth along grain boundaries transitioning to long Stage II crack growth"/></div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 4: APPROACH -->
+    <section data-background-color="#EAEDEF" data-sec="2">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow">THE APPROACH<span class="rule"></span></div>
+        <h2 class="h-title">End-to-End Certification-by-Analysis Framework</h2>
+        <div class="approach-cards">
+          <div class="approach-card fragment" data-fragment-index="0" style="--c:var(--obj1)">
+            <span class="tag">OBJECTIVE 1</span>
+            <span class="name">Long-Crack Surrogate</span>
+            <span class="desc">Symbolic regression discovers new closed-form SIF equations for complex geometries.</span>
+          </div>
+          <div class="approach-card fragment" data-fragment-index="1" style="--c:var(--obj2)">
+            <span class="tag">OBJECTIVE 2</span>
+            <span class="name">Crack Initiation Surrogate</span>
+            <span class="desc">A Bayesian surrogate predicts cycles-to-initiation directly from microstructure.</span>
+          </div>
+          <div class="approach-card fragment" data-fragment-index="2" style="--c:var(--obj3)">
+            <span class="tag">OBJECTIVE 3</span>
+            <span class="name">Multi-Scale Integration with UQ</span>
+            <span class="desc">Both surrogates combine into one probabilistic total-life prediction.</span>
+          </div>
+        </div>
+        <div class="goal-box fragment" data-fragment-index="3"><span class="label">GOAL</span><span class="text">AM part life prediction with UQ in under 12 hours, within 30% accuracy</span></div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+
+<!-- INCLUDE: objective1.html -->
+
+<!-- INCLUDE: objective2.html -->
+
+<!-- INCLUDE: objective3.html -->
+
+    <!-- 9b: TIMELINE -->
+    <section data-background-color="#EAEDEF" data-sec="6">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow">TIMELINE<span class="rule"></span></div>
+        <h2 class="h-title">Proposed Timeline</h2>
+        <div class="fig-card fill">
+          <img src="figs/gantt.png" alt="Gantt chart of the dissertation timeline from 2022 through 2027. Objective 1 is complete, running 2022 to 2024, covering finite element data generation, mechanics-based breakdown development, GPSR training, and writing for EFM 2024. Objective 2 is complete, running 2023 to 2026, covering feature engineering, generating elastic training data, developing the mechanics-based decomposition, training the GPSR model, and writing for International Journal of Fatigue 2026. Objective 3 is in progress through 2026 and 2027, covering the probabilistic framework, incorporating the Objective 1 and 2 models, and writing for expected publication in 2027. Dissertation writing runs alongside. Milestones: Objective 1 complete in 2024, Objective 2 complete and proposal defense in late 2026, dissertation defense in 2027."/>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 10: SUMMARY -->
+    <section data-background-color="#EAEDEF" data-sec="6">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow">SUMMARY<span class="rule"></span></div>
+        <h2 class="h-title">Overview</h2>
+        <div class="summary-grid">
+          <div class="summary-card fragment" data-fragment-index="0" style="--c:var(--obj1)">
+            <span class="num">OBJ. 01 &middot; PUBLISHED</span>
+            <span class="t">New SIF equations</span>
+            <span class="d">Bingo automatically created handbook-style equations that outperform current handbook solutions in both accuracy and equation complexity.</span>
+            <div class="summary-pub">
+              <span class="pub-j">Engineering Fracture Mechanics (2024)</span>
+              <span class="pub-doi">DOI: 10.1016/j.engfracmech.2024.110432</span>
+            </div>
+          </div>
+          <div class="summary-card fragment" data-fragment-index="1" style="--c:var(--obj2)">
+            <span class="num">OBJ. 02 &middot; IN REVIEW</span>
+            <span class="t">Initiation surrogate</span>
+            <span class="d">We demonstrated that a linear-elastic FE-computed superfeature can predict the distribution of fatigue crack initiation for CT-scanned defects.</span>
+            <div class="summary-pub">
+              <span class="pub-j">International Journal of Fatigue</span>
+              <span class="pub-doi">In Review (2026)</span>
+            </div>
+          </div>
+          <div class="summary-card fragment" data-fragment-index="2" style="--c:var(--obj3)">
+            <span class="num">OBJ. 03 &middot; IN PROGRESS</span>
+            <span class="t">One probabilistic pipeline</span>
+            <span class="d">Both surrogates combine into a validated, uncertainty-aware prediction of total part life.</span>
+            <div class="summary-pub">
+              <span class="pub-j">Additive Manufacturing</span>
+              <span class="pub-doi">Planned (2026)</span>
+            </div>
+          </div>
+        </div>
+        <p class="summary-close fragment" data-fragment-index="3">Overall, this work allows mechanics-based surrogate models to replace expensive finite element simulations, allowing for rapid uncertainty quantification of fatigue life for additively manufactured parts.</p>
+        <div class="slide-num"></div>
+      </div>
+    </section>

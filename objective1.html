@@ -1,0 +1,486 @@
+<!-- 5b: OBJECTIVE 1 BACKGROUND -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; BACKGROUND<span class="rule"></span></div>
+        <h2 class="h-title">Stress Intensity Factor</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj1)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">The stress intensity factor (K) measures the driving force of a crack</li>
+              <li class="fragment" data-fragment-index="1">K is a function of the applied loading, the crack geometry, and the part geometry</li>
+              <li class="fragment" data-fragment-index="2">K is typically calculated using boundary correction factors (f<sub>w</sub>)</li>
+              <li class="fragment" data-fragment-index="3">the geometry correction is difficult to derive for complex part geometries</li>
+            </ul>
+          </div>
+          <div class="obj-right">
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 320 460" role="img" aria-label="Diagram of a finite-width plate under uniaxial tension sigma, with a central through-crack of length 2a and plate width w, illustrating the geometry that the stress intensity factor K depends on">
+                <defs>
+                  <marker id="sifarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+
+                <rect x="80" y="70" width="160" height="300" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.5"/>
+
+                <g stroke="var(--text)" stroke-width="1.4" fill="none" marker-end="url(#sifarrow)">
+                  <line x1="100" y1="70" x2="100" y2="30"/>
+                  <line x1="130" y1="70" x2="130" y2="30"/>
+                  <line x1="160" y1="70" x2="160" y2="30"/>
+                  <line x1="190" y1="70" x2="190" y2="30"/>
+                  <line x1="220" y1="70" x2="220" y2="30"/>
+                </g>
+                <text x="160" y="18" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="18" fill="var(--text)">&sigma;</text>
+
+                <g stroke="var(--text)" stroke-width="1.4" fill="none" marker-end="url(#sifarrow)">
+                  <line x1="100" y1="370" x2="100" y2="410"/>
+                  <line x1="130" y1="370" x2="130" y2="410"/>
+                  <line x1="160" y1="370" x2="160" y2="410"/>
+                  <line x1="190" y1="370" x2="190" y2="410"/>
+                  <line x1="220" y1="370" x2="220" y2="410"/>
+                </g>
+                <text x="160" y="432" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="18" fill="var(--text)">&sigma;</text>
+
+                <g stroke="var(--text-dim)" stroke-width="1.1">
+                  <line x1="80" y1="95" x2="80" y2="105"/>
+                  <line x1="240" y1="95" x2="240" y2="105"/>
+                  <line x1="80" y1="100" x2="240" y2="100"/>
+                </g>
+                <text x="160" y="92" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">w</text>
+
+                <ellipse cx="160" cy="220" rx="42" ry="3.5" fill="var(--rule-soft)" stroke="var(--obj1)" stroke-width="1.3"/>
+
+                <g stroke="var(--obj1)" stroke-width="1.1">
+                  <line x1="118" y1="238" x2="118" y2="248"/>
+                  <line x1="202" y1="238" x2="202" y2="248"/>
+                  <line x1="118" y1="244" x2="202" y2="244"/>
+                </g>
+                <text x="160" y="262" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--obj1)">2a</text>
+              </svg>
+            </div>
+            <div class="eq-row" style="justify-content:center; font-size:20px;">
+              <span class="eq-base">K&nbsp;=&nbsp;&sigma;&radic;(&pi;a)</span>
+              <span class="eq-term fw">&nbsp;&times;&nbsp;f<sub>w</sub></span>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 5: OBJECTIVE 1 -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; BACKGROUND<span class="rule"></span></div>
+        <h2 class="h-title">LEFM Crack Growth</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj1)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">LEFM allows for cycles to failure to be computed</li>
+              <li class="fragment" data-fragment-index="1">A Paris law relates the crack growth rate with K</li>
+              <li class="fragment" data-fragment-index="2">We can integrate the Paris law to determine the number of cycles to failure</li>
+            </ul>
+          </div>
+          <div class="obj-right">
+            <div class="fig-card fill"><img src="figs/paris.png" alt="Paris' law fatigue crack growth curve of log da/dN versus log delta K, showing Regime A, B, and C behavior, with da/dN = C delta K to the m fit through the linear Regime B"/></div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- OBJECTIVE 1 SYMBOLIC REGRESSION -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; SHARED METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Symbolic Regression via Genetic Programming</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj1)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">An initial population of candidate equations, each a tree of operators and variables, is seeded from the known mechanics</li>
+              <li class="fragment" data-fragment-index="1">Custom fitness functions score every candidate against the data and the physics</li>
+              <li class="fragment" data-fragment-index="2">The fittest are selected, then mutated and crossed over, repeating for many generations</li>
+              <li class="fragment" data-fragment-index="3">Bingo, a NASA and Utah open-source code, outputs closed-form equations which are interpretable and defensible, the way handbook solutions are</li>
+            </ul>
+            <div class="obj-footer">Randall et al., <b>ACM</b>, 2022 &middot; github.com/nasa/bingo</div>
+          </div>
+          <div class="obj-right">
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 560 560" role="img" aria-label="Diagram of the Bingo genetic-programming loop: an initial population, seeded with mechanics-informed guesses, is repeatedly evaluated against a custom fitness function, selected, and evolved across generations, producing a population of potential closed-form solutions ranked by accuracy and complexity">
+                <defs>
+                  <marker id="gparrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+
+                <g class="fragment" data-fragment-index="0">
+                  <rect x="100" y="20" width="300" height="56" fill="var(--surface-2)" stroke="var(--rule)"/>
+                  <text x="250" y="53" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Initial population</text>
+                  <g style="color:var(--obj1)" stroke="currentColor" stroke-width="1.3" fill="none">
+                    <line x1="402" y1="48" x2="452" y2="28"/>
+                  </g>
+                  <text x="448" y="20" font-family="var(--font-mono)" font-size="14" fill="var(--obj1)">SEEDED FROM</text>
+                  <text x="448" y="40" font-family="var(--font-mono)" font-size="14" fill="var(--obj1)">MECHANICS</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="1">
+                  <g stroke="var(--text-dim)" stroke-width="1.4" fill="none" marker-end="url(#gparrow)">
+                    <line x1="250" y1="76" x2="250" y2="134"/>
+                  </g>
+
+                  <rect x="100" y="138" width="300" height="56" fill="var(--surface-2)" stroke="var(--obj1)" stroke-width="1.5"/>
+                  <text x="250" y="171" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Evaluate fitness</text>
+
+                  <g stroke="var(--text-dim)" stroke-width="1.4" fill="none" marker-end="url(#gparrow)">
+                    <line x1="250" y1="194" x2="250" y2="228"/>
+                  </g>
+                  <text x="268" y="216" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">select fittest</text>
+
+                  <rect x="100" y="230" width="300" height="56" fill="var(--surface-2)" stroke="var(--rule)"/>
+                  <text x="250" y="263" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Select</text>
+
+                  <g style="color:var(--obj1)" stroke="currentColor" stroke-width="1.2" fill="none" stroke-dasharray="3 3">
+                    <line x1="20" y1="258" x2="98" y2="258"/>
+                  </g>
+                  <text x="8" y="232" font-family="var(--font-mono)" font-size="14" fill="var(--obj1)">CUSTOM</text>
+                  <text x="8" y="252" font-family="var(--font-mono)" font-size="14" fill="var(--obj1)">FITNESS FN</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="2">
+                  <g stroke="var(--text-dim)" stroke-width="1.4" fill="none" marker-end="url(#gparrow)">
+                    <line x1="250" y1="286" x2="250" y2="320"/>
+                  </g>
+                  <text x="268" y="308" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">mutate &amp; crossover</text>
+
+                  <rect x="100" y="322" width="300" height="56" fill="var(--surface-2)" stroke="var(--rule)"/>
+                  <text x="250" y="355" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Evolve</text>
+
+                  <g style="color:var(--obj1)" stroke="currentColor" stroke-width="1.3" fill="none">
+                    <path d="M402,350 C 462,350 462,166 402,166" marker-end="url(#gparrow)"/>
+                  </g>
+                  <text x="410" y="150" font-family="var(--font-mono)" font-size="14" fill="var(--obj1)">REPEAT</text>
+
+                  <g stroke="var(--text-dim)" stroke-width="1.4" fill="none" marker-end="url(#gparrow)">
+                    <line x1="250" y1="378" x2="250" y2="468"/>
+                  </g>
+                  <text x="268" y="428" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">after N generations</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="3">
+                  <rect x="70" y="470" width="360" height="66" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+                  <text x="250" y="494" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="21" fill="var(--text)">Potential solutions</text>
+                  <text x="250" y="524" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">Pareto front &middot; accuracy vs. complexity</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+<!-- 6: OBJECTIVE 1 METHOD -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Mechanics-Based Decomposition</h2>
+        <div class="decomp-wrap">
+          <div class="term-labels">
+            <span class="term-chip ellipse">Embedded ellipse &middot; known</span>
+            <span class="term-chip fw fragment" data-fragment-index="1">Finite width</span>
+            <span class="term-chip m fragment" data-fragment-index="2">Aspect ratio</span>
+            <span class="term-chip g fragment" data-fragment-index="3">Free surface</span>
+          </div>
+          <div class="decomp-diagram">
+            <svg viewBox="0 -100 1100 380" role="img" aria-label="Four-panel diagram: an embedded elliptical crack in an infinite body, then a finite-width plate isolating the f-w correction at a single point, then the same plate isolating the M aspect-ratio correction, then the full crack front isolating the g free-surface correction, each labeled above with its term of K = sigma times square root of pi l over Q, times f-w, times M, times g">
+              <defs>
+                <marker id="declarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+
+              <foreignObject x="10" y="-90" width="220" height="85">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--term-ellipse);">K = \sigma\sqrt{\dfrac{\pi l}{Q}}</div>
+              </foreignObject>
+              <foreignObject class="fragment" data-fragment-index="1" x="290" y="-90" width="220" height="85">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--obj1);">\times\, f_w(c/b,\ a/t)</div>
+              </foreignObject>
+              <foreignObject class="fragment" data-fragment-index="2" x="570" y="-90" width="220" height="85">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--term-m);">\times\, M(a/c,\ a/t)</div>
+              </foreignObject>
+              <foreignObject class="fragment" data-fragment-index="3" x="825" y="-90" width="270" height="85">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:24px; white-space:nowrap; color:var(--term-g);">\times\, g(a/c,\ a/t,\ \phi)</div>
+              </foreignObject>
+
+              <g class="fragment" data-fragment-index="3" style="color:var(--text-dim)">
+                <rect x="280" y="15" width="795" height="248" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/>
+                <text x="677" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="1" fill="currentColor">BOUNDARY CORRECTION TERM = f&#119908; &middot; M &middot; g</text>
+              </g>
+
+              <g style="color:var(--term-ellipse)">
+                <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
+                <ellipse cx="120" cy="110" rx="55" ry="17" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
+                <text x="120" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Embedded ellipse</text>
+                <text x="120" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">infinite body</text>
+              </g>
+
+              <g class="fragment" data-fragment-index="1" style="color:var(--obj1)">
+                <line x1="220" y1="110" x2="298" y2="110" stroke="currentColor" stroke-width="1.6" marker-end="url(#declarrow)"/>
+                <rect x="305" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
+                <path d="M365,50 A35,32 0 0,0 435,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="400" cy="82" r="4.5" fill="currentColor"/>
+                <text x="400" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Finite width</text>
+                <text x="400" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">a/c=1 &middot; &#966;=&#960;/2</text>
+              </g>
+
+              <g class="fragment" data-fragment-index="2" style="color:var(--term-m)">
+                <line x1="500" y1="110" x2="578" y2="110" stroke="currentColor" stroke-width="1.6" marker-end="url(#declarrow)"/>
+                <rect x="585" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
+                <path d="M635,50 A45,26 0 0,0 725,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="680" cy="76" r="4.5" fill="currentColor"/>
+                <text x="680" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Aspect ratio</text>
+                <text x="680" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">a/c varies &middot; &#966;=&#960;/2</text>
+              </g>
+
+              <g class="fragment" data-fragment-index="3" style="color:var(--term-g)">
+                <line x1="780" y1="110" x2="858" y2="110" stroke="currentColor" stroke-width="1.6" marker-end="url(#declarrow)"/>
+                <rect x="865" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
+                <path d="M915,50 A45,26 0 0,0 1005,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="2.5"/>
+                <text x="960" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Free surface</text>
+                <text x="960" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">full crack front &middot; &#966;</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+<!-- 6b: OBJECTIVE 1 DEMO -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet demo-sheet" style="padding:8px 52px 6px; gap:4px;">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; DEMONSTRATION<span class="rule"></span></div>
+        <h2 class="h-title" style="font-size:20px">Live Mechanics-Based Decomposition Demonstration</h2>
+        <div class="demo-card">
+          <iframe id="kDemoFrame" title="Interactive K_I vs phi tool for the semi-elliptical surface crack model, showing the f_w, M, and g correction factors against FRANC3D finite-element data" src="figs/interactive_K.html"></iframe>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+<!-- 6c: OBJECTIVE 1 INTERPRETABILITY -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet" style="padding:18px 88px 46px;">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; INTERPRETABILITY<span class="rule"></span></div>
+        <h2 class="h-title">Interpretability Check</h2>
+        <div class="obj-body" style="grid-template-columns: 0.6fr 1.4fr; gap: 26px;">
+          <div class="obj-left" style="--c:var(--obj1)">
+            <ul class="obj-list">
+              <li>Bingo produces simple equations that make physical sense</li>
+              <li>Introducing the limits recovers the known embedded ellipse solution</li>
+              <li>This builds trust in the equations</li>
+            </ul>
+            <div class="obj-footer">USNCCM 2024</div>
+          </div>
+          <div class="obj-right">
+            <div class="interp-progress">
+              <span class="term-chip fw fragment" data-fragment-index="0" data-term="fw">f<sub>w</sub></span>
+              <span class="term-chip m fragment" data-fragment-index="3" data-term="m">M</span>
+              <span class="term-chip g fragment" data-fragment-index="6" data-term="g">g</span>
+            </div>
+            <div class="r-stack interp-stack">
+              <div class="interp-grid" data-term="fw">
+                <div class="interp-cards">
+                  <div class="interp-card" style="--c:var(--term-m)">
+                    <div class="src">Raju&ndash;Newman<span class="cx">complexity 8</span></div>
+                    <div class="eq-line ktx">f_w = \sqrt{\sec\!\left(\dfrac{\pi c}{2b}\sqrt{\dfrac{a}{t}}\right)}</div>
+                    <div class="eq-line fragment" data-fragment-index="1"><span class="cond">c/b, a/t &rarr; 0</span><span class="ktx">f_w = \sqrt{\sec\!\left(\dfrac{\pi (0)}{2}\sqrt{0}\right)} = \sqrt{\sec(0)}</span></div>
+                    <div class="eq-line result fragment" data-fragment-index="2"><span class="ktx">f_w = \sqrt{1} = 1</span></div>
+                  </div>
+                  <div class="interp-card" style="--c:var(--obj1)">
+                    <div class="src">Bingo<span class="cx">complexity 8</span></div>
+                    <div class="eq-line ktx">f_w = \sqrt{\sec\!\left(\dfrac{c}{b}\right)\sqrt[4]{\dfrac{a}{t}+\cos\!\left(\dfrac{a}{t}\right)}}</div>
+                    <div class="eq-line fragment" data-fragment-index="1"><span class="cond">c/b, a/t &rarr; 0</span><span class="ktx">f_w = \sqrt{\sec(0)\sqrt[4]{0+\cos(0)}}</span></div>
+                    <div class="eq-line result fragment" data-fragment-index="2"><span class="ktx">f_w = \sqrt{1\cdot\sqrt[4]{1}} = 1</span></div>
+                  </div>
+                </div>
+                <div class="interp-check">
+                  <div class="check-figure pop-in fragment" data-fragment-index="1">
+                    <svg viewBox="20 45 200 135" role="img" aria-label="Embedded elliptical crack in an infinite body">
+                      <g style="color:var(--term-ellipse)">
+                        <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
+                        <ellipse cx="120" cy="110" rx="55" ry="17" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
+                      </g>
+                    </svg>
+                    <div class="check-cond">c/b = 0 &middot; a/t = 0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="interp-grid" data-term="m">
+                <div class="interp-cards">
+                  <div class="interp-card" style="--c:var(--term-m)">
+                    <div class="src">Raju&ndash;Newman<span class="cx">complexity 32</span></div>
+                    <div class="eq-line ktx">M = M_1+M_2\!\left(\dfrac{a}{t}\right)^{2}+M_3\!\left(\dfrac{a}{t}\right)^{4}</div><div class="sub-defs ktx">\begin{aligned}M_1&=1.13-0.09\dfrac{a}{c}\\[2px]M_2&=-0.54+\dfrac{0.89}{0.2+a/c}\\[2px]M_3&=0.5-\dfrac{1}{0.65+a/c}+14\!\left(1-\dfrac{a}{c}\right)^{24}\end{aligned}</div>
+                    <div class="eq-line fragment" data-fragment-index="4"><span class="cond">a/c = 1, a/t &rarr; 0</span><span class="ktx">M = \underbrace{1.13-0.09(1)}_{M_1}+\,M_2(0)^2+M_3(0)^4</span></div>
+                    <div class="eq-line result fragment" data-fragment-index="5"><span class="ktx">M = 1.04+0+0 \approx 1</span></div>
+                  </div>
+                  <div class="interp-card" style="--c:var(--obj1)">
+                    <div class="src">Bingo<span class="cx">complexity 12</span></div>
+                    <div class="eq-line ktx">M = 1+0.06\!\left(\dfrac{a}{t}\right)^{2}\!\!\left(\dfrac{a}{c}-1\right)+0.28\dfrac{a}{t}\!\left(\dfrac{a}{c}-1\right)+0.0069\!\left(1-\dfrac{c}{a}\right)</div>
+                    <div class="eq-line fragment" data-fragment-index="4"><span class="cond">a/c = 1</span><span class="ktx">M = 1+0.06\!\left(\dfrac{a}{t}\right)^{2}\!(0)+0.28\dfrac{a}{t}(0)+0.0069(0)</span></div>
+                    <div class="eq-line result fragment" data-fragment-index="5"><span class="ktx">M = 1+0+0+0 = 1</span></div>
+                  </div>
+                </div>
+                <div class="interp-check">
+                  <div class="check-figure pop-in fragment" data-fragment-index="4">
+                    <svg viewBox="300 45 200 135" role="img" aria-label="Finite-width plate at a over c equals 1, phi equals pi over 2">
+                      <g style="color:var(--obj1)">
+                        <rect x="305" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
+                        <path d="M365,50 A35,32 0 0,0 435,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="400" cy="82" r="4.5" fill="currentColor"/>
+                      </g>
+                    </svg>
+                    <div class="check-cond">a/c = 1 &middot; &phi; = &pi;/2</div>
+                  </div>
+                </div>
+              </div>
+              <div class="interp-grid" data-term="g">
+                <div class="interp-cards">
+                  <div class="interp-card" style="--c:var(--term-m)">
+                    <div class="src">Raju&ndash;Newman<span class="cx">complexity 16</span></div>
+                    <div class="eq-line ktx">g = 1+\left[0.1+0.35\!\left(\dfrac{a}{t}\right)^{2}\right]\!(1-\sin\phi)^{2}</div>
+                    <div class="eq-line fragment" data-fragment-index="7"><span class="cond">&phi; = &pi;/2</span><span class="ktx">g = 1+\left[0.1+0.35\!\left(\dfrac{a}{t}\right)^{2}\right]\!(1-1)^{2}</span></div>
+                    <div class="eq-line result fragment" data-fragment-index="8"><span class="ktx">g = 1+0 = 1</span></div>
+                  </div>
+                  <div class="interp-card" style="--c:var(--obj1)">
+                    <div class="src">Bingo<span class="cx">complexity 17</span></div>
+                    <div class="eq-line ktx">g = 1+\dfrac{0.4\dfrac{a}{c}\left(1-\sin(\phi)^{a/t}\right)}{\left(\dfrac{a}{c}\right)^{2}-\dfrac{a}{t}+1}</div>
+                    <div class="eq-line fragment" data-fragment-index="7"><span class="cond">&phi; = &pi;/2</span><span class="ktx">g = 1+\dfrac{0.4\dfrac{a}{c}\left(1-1^{a/t}\right)}{\left(\dfrac{a}{c}\right)^{2}-\dfrac{a}{t}+1}</span></div>
+                    <div class="eq-line result fragment" data-fragment-index="8"><span class="ktx">g = 1+0 = 1</span></div>
+                  </div>
+                </div>
+                <div class="interp-check">
+                  <div class="check-figure pop-in fragment" data-fragment-index="7">
+                    <svg viewBox="580 45 200 135" role="img" aria-label="Aspect-ratio panel at phi equals pi over 2">
+                      <g style="color:var(--term-m)">
+                        <rect x="585" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
+                        <path d="M635,50 A45,26 0 0,0 725,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="680" cy="76" r="4.5" fill="currentColor"/>
+                      </g>
+                    </svg>
+                    <div class="check-cond">&phi; = &pi;/2</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 7: OBJECTIVE 1 RESULTS -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; RESULTS<span class="rule"></span></div>
+        <h2 class="h-title">Comparing with Handbook Solutions</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj1)">
+            <ul class="obj-list">
+              <li>Every model on the Pareto front is a trade-off between error and complexity</li>
+              <li>The Raju&ndash;Newman equation falls outside of the Pareto front</li>
+              <li>The Bingo equations win in both equation complexity and equation accuracy</li>
+            </ul>
+            <div class="data-table">
+              <div class="hd"><span>Model</span><span>Error (%)</span><span>Complexity</span></div>
+              <div class="row"><span class="m">Raju&ndash;Newman</span><span class="e">1.62%</span><span class="c">54</span></div>
+              <div class="row highlight fragment" data-fragment-index="2"><span class="m">Bingo &middot; balanced</span><span class="e">1.11%</span><span class="c">32</span></div>
+              <div class="row fragment" data-fragment-index="0"><span class="m">Bingo &middot; similar complexity</span><span class="e">0.81%</span><span class="c">55</span></div>
+              <div class="row highlight fragment" data-fragment-index="1"><span class="m">Bingo &middot; similar error</span><span class="e">1.56%</span><span class="c">25</span></div>
+            </div>
+            <div class="obj-footer"><b>Published</b> &middot; Engineering Fracture Mechanics, 2024 &middot; USNCCM 2024</div>
+          </div>
+          <div class="obj-right">
+            <div class="pareto-wrap">
+              <img src="figs/base_pareto.png" alt="Pareto front of fitness versus complexity for the combined stress intensity factor equation, with Raju-Newman marked as a green square"/>
+              <svg class="pareto-overlay" viewBox="0 0 1653 1102" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three selected Bingo models highlighted on the Pareto front: a similar-complexity model, a similar-error model, and a balanced model">
+                <defs>
+                  <marker id="paretoarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="var(--obj1)"/>
+                  </marker>
+                </defs>
+
+                <g class="fragment" data-fragment-index="0">
+                  <line x1="725" y1="514" x2="652" y2="568" stroke="var(--obj1)" stroke-width="5" marker-end="url(#paretoarrow)"/>
+                  <path d="M635,559 L657,602 L613,602 Z" fill="var(--obj1)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+                  <rect x="450" y="483" width="549" height="62" rx="8" fill="var(--surface)" stroke="var(--obj1)" stroke-width="2"/>
+                  <text x="725" y="524" text-anchor="middle" font-family="var(--font-mono)" font-weight="600" font-size="41" fill="var(--obj1)">SIMILAR COMPLEXITY</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="1">
+                  <line x1="439" y1="174" x2="378" y2="222" stroke="var(--obj1)" stroke-width="5" marker-end="url(#paretoarrow)"/>
+                  <path d="M349,219 L371,262 L327,262 Z" fill="var(--obj1)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+                  <rect x="244" y="143" width="389" height="62" rx="8" fill="var(--surface)" stroke="var(--obj1)" stroke-width="2"/>
+                  <text x="439" y="184" text-anchor="middle" font-family="var(--font-mono)" font-weight="600" font-size="41" fill="var(--obj1)">SIMILAR ERROR</text>
+                </g>
+
+                <g class="fragment" data-fragment-index="2">
+                  <line x1="506" y1="378" x2="446" y2="422" stroke="var(--obj1)" stroke-width="5" marker-end="url(#paretoarrow)"/>
+                  <rect x="397" y="429" width="38" height="38" fill="var(--obj1)" stroke="#fff" stroke-width="5"/>
+                  <rect x="378" y="347" width="257" height="62" rx="8" fill="var(--surface)" stroke="var(--obj1)" stroke-width="2"/>
+                  <text x="506" y="388" text-anchor="middle" font-family="var(--font-mono)" font-weight="600" font-size="41" fill="var(--obj1)">BALANCED</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- OBJECTIVE 1 PUBLICATIONS & PRESENTATIONS -->
+    <section data-background-color="#EAEDEF" data-sec="3">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj1">OBJECTIVE 1 &middot; PUBLICATIONS<span class="rule"></span></div>
+        <h2 class="h-title">Publications &amp; Presentations</h2>
+        <div class="pub-layout" style="--c:var(--obj1)">
+          <div class="pub-col">
+            <div class="pub-col-header">Publications</div>
+            <div class="pub-list-wrap">
+              <div class="pub-card">
+                <div class="pub-badge-row">
+                  <span class="pub-badge published">Published</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <div class="pub-title">Stress intensity factor models using mechanics-guided decomposition and symbolic regression</div>
+                <div class="pub-authors"><b>J. Merrell</b>, J. Emery, R. M. Kirby, J. Hochhalter</div>
+                <div class="pub-venue"><em>Engineering Fracture Mechanics</em> (2024)</div>
+              </div>
+            </div>
+          </div>
+          <div class="pub-col">
+            <div class="pub-col-header">Presentations</div>
+            <div class="pub-list-wrap">
+              <div class="pub-card">
+                <div class="pub-badge-row">
+                  <span class="pub-badge">Presentation</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <div class="pub-title">Automated Discovery of SIF Solutions via Mechanics-Guided Symbolic Regression</div>
+                <div class="pub-venue">17th U.S. National Congress on Computational Mechanics (USNCCM) &middot; Chicago, IL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+

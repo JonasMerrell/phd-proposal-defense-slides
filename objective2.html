@@ -1,0 +1,279 @@
+<!-- 8a: OBJECTIVE 2 BACKGROUND -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="obj-body" style="grid-template-columns: 0.72fr 1.28fr;">
+          <div class="obj-left" style="--c:var(--obj2); min-width:0;">
+            <div class="eyebrow obj2">OBJECTIVE 2 &middot; BACKGROUND<span class="rule"></span></div>
+            <h2 class="h-title">Fatigue Crack Initiation</h2>
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Initiation is driven by accumulated plastic strain energy density (<b>w<sup>p</sup></b>), localized at microstructure and defect hotspots</li>
+              <li class="fragment" data-fragment-index="1">CPFE computes <b>w<sup>p</sup></b> from microstructure and defect geometry</li>
+              <li class="fragment" data-fragment-index="2">Each SEVM is cycled at fixed strain until <b>&Delta;w<sup>p</sup></b> saturates at cycle <b>N<sub>s</sub></b>, where w<sup>p</sup> and N<sub>init</sub> are evaluated</li>
+              <li class="fragment" data-fragment-index="3">A single solve takes hours to days</li>
+            </ul>
+            <div class="fund-logo"><img src="figs/NSF_logo.png" alt="National Science Foundation logo"/></div>
+            <div class="obj-footer">Bandyopadhyay et al., <b>2020</b> &middot; Stopka &amp; Sangid, <b>JMPS</b>, 2023</div>
+          </div>
+          <div class="obj-right" style="gap:10px; min-width:0;">
+            <div class="fig-card fill" style="flex:1 1 auto;">
+              <img src="figs/wp_saturation.png" alt="Left: accumulated plastic strain energy density per cycle for 15 SEVMs at two applied strain levels, increasing roughly linearly with cycle count. Right: the per-cycle increment, delta w-p, which drops sharply after cycle 1 and flattens to a near-constant saturated value by cycle 2 to 3, remaining flat through cycle 12."/>
+            </div>
+            <div class="diagram-wrap" style="flex:0 0 auto; width:100%;">
+              <svg viewBox="0 0 620 90" style="width:100%; height:auto; display:block;" role="img" aria-label="Flow diagram: microstructure and defect geometry feed into a slow crystal plasticity finite element solve taking hours to days, producing an accumulated plastic strain energy density field, whose peak non-locally averaged value determines the cycles to crack initiation">
+                <defs>
+                  <marker id="cpfearrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+
+                <rect x="10" y="15" width="150" height="60" fill="var(--surface-2)" stroke="var(--rule)"/>
+                <text x="85" y="39" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Microstructure</text>
+                <text x="85" y="59" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">+ defect</text>
+
+                <g style="color:var(--obj2)" stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#cpfearrow)">
+                  <line x1="160" y1="45" x2="249" y2="45"/>
+                </g>
+                <text x="205" y="33" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--obj2)">CPFE</text>
+                <text x="205" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="11" letter-spacing=".04em" fill="var(--obj2)">HOURS&ndash;DAYS</text>
+
+                <rect x="255" y="15" width="130" height="60" fill="var(--surface-2)" stroke="var(--obj2)" stroke-width="1.5"/>
+                <text x="320" y="39" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Plastic strain</text>
+                <text x="320" y="59" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">energy field</text>
+
+                <g style="color:var(--text-dim)" stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#cpfearrow)">
+                  <line x1="385" y1="45" x2="474" y2="45"/>
+                </g>
+                <text x="430" y="33" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)">peak &amp; NLA</text>
+
+                <rect x="480" y="15" width="130" height="60" fill="var(--surface-2)" stroke="var(--rule)"/>
+                <text x="545" y="52" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="21" fill="var(--obj2)">N<tspan font-size="13" baseline-shift="sub">init</tspan></text>
+              </svg>
+            </div>
+            <div class="eq-row" style="font-size:16px; justify-content:center; flex:0 0 auto;">
+              <span class="ktx">N_{init} = \dfrac{w^p_{critical} - \bar w^p_{N_s}(x^*)}{\Delta \bar w^p_{N_s}(x^*)} + N_s</span>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 8b: OBJECTIVE 2 BACKGROUND / DATA -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj2">OBJECTIVE 2 &middot; BACKGROUND<span class="rule"></span></div>
+        <h2 class="h-title">CPFE Training Data</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj2)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">One pristine model and 4 defect versions: linear porosity, keyhole, and 2 lack of fusion defects</li>
+              <li class="fragment" data-fragment-index="1">EBSD and X-ray CT characterize microstructure and defect geometry</li>
+              <li class="fragment" data-fragment-index="2">SEVMs loaded under strain control at 0.62% and 0.75%</li>
+              <li class="fragment" data-fragment-index="3">15 statistically-equivalent virtual microstructures (SEVMs), each realized pristine <b>and</b> with all 4 defect types: <b>75 CPFE simulations</b> total</li>
+            </ul>
+            <div class="obj-footer">Stopka et al., <b>Int. J. Fatigue</b>, 2023 &middot; Stopka &amp; Sangid, <b>JMPS</b>, 2023</div>
+          </div>
+          <div class="obj-right">
+            <div class="demo-card">
+              <iframe title="Interactive 3D viewer of the inverse pole figure color microstructure, side by side across the five SEVM conditions" src="figs/SEM_319_IPF_color_side_by_side.html"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 8c: OBJECTIVE 2 METHOD / GNN LIMITS -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj2">OBJECTIVE 2 &middot; METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Machine Learning Bottleneck</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj2)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Graph neural networks (GNNs) are a natural fit for microstructures representing grains as nodes and boundaries as edges</li>
+              <li class="fragment" data-fragment-index="1">Prior GNN attempts on this problem plateau at R&sup2; &lt; 0.65, or need datasets we cannot afford to generate with CPFE</li>
+              <li class="fragment" data-fragment-index="2">Learning local fields from microstructure alone takes more than 9,000 training simulations</li>
+              <li class="fragment" data-fragment-index="3">For this work we only have 75 CPFE simulations, thus direct GNN learning is infeasible</li>
+              <li class="fragment" data-fragment-index="4">We need something that quantifies high-order variation within the microstructure</li>
+            </ul>
+            <div class="obj-footer">Sim et al., 2025 &middot; Loiodice et al., 2026 &middot; Merrell et al., 2025</div>
+          </div>
+          <div class="obj-right">
+            <div class="fig-card fill"><img src="figs/training_micros_full.png" alt="Line chart of achieved GNN test R squared for predicting elastic strain energy density versus number of training SEVMs, for four datasets isolating grain orientation, shape, and location effects; dataset 4 which varies all three has not converged even at 9000 training SEVMs"/></div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 8d: OBJECTIVE 2 METHOD / SUPERFEATURE -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj2">OBJECTIVE 2 &middot; METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Elastic Strain Energy as a Superfeature</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj2)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Instead of learning w<sup>p</sup> directly, we compute the elastic strain energy density U<sup>e</sup> from one linear-elastic FE solve</li>
+              <li class="fragment" data-fragment-index="2">U<sup>e</sup> and w<sup>p</sup> both have the same units and nearly identical hotspot locations</li>
+              <li class="fragment" data-fragment-index="3">Normalizing by the global polycrystal strain energy density gives a load-independent concentration factor &kappa;</li>
+              <li class="fragment" data-fragment-index="4">This collapses a high-dimensional microstructure into one explainable, mechanics-grounded scalar</li>
+            </ul>
+            <div class="eq-row fragment" data-fragment-index="1" style="font-size:20px; justify-content:center;">
+              <span class="ktx">U^e = \dfrac{1}{2}\,\sigma\varepsilon</span>
+            </div>
+          </div>
+          <div class="obj-right">
+            <div class="demo-card">
+              <iframe title="Interactive 3D viewer comparing plastic and elastic strain energy density fields side by side for the lack-of-fusion 1 defect SEVM" src="figs/SEM_319_LOF1_side_by_side.html"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 8e: OBJECTIVE 2 SHARED METHOD / BSR + CONSTRAINTS -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj2">OBJECTIVE 2 &middot; SHARED METHOD<span class="rule"></span></div>
+        <h2 class="h-title">Bayesian Symbolic Regression with Physics Constraints</h2>
+        <div class="obj-body">
+          <div class="obj-left" style="--c:var(--obj2)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">Builds on the Bingo GPSR loop (Objective 1), but treats model coefficients as distributions</li>
+              <li class="fragment" data-fragment-index="1">Sequential Monte Carlo (SMC) estimates the coefficient posterior; a Laplace-approximated normalized marginal log-likelihood (NMLL) is the fitness function</li>
+              <li class="fragment" data-fragment-index="2">Mechanics constraints are enforced as hard fitness penalties, discarding any equation that violates them</li>
+              <li class="fragment" data-fragment-index="6">Constraints shrink the search space, reject non-physical candidates, and cut the training-data demand</li>
+            </ul>
+            <div class="obj-footer">Bomarito et al., <b>2023</b> &middot; Leser et al., 2024</div>
+          </div>
+          <div class="obj-right" style="gap:14px; justify-content:center;">
+            <div class="dist-badge">
+              <svg viewBox="0 0 150 62" role="img" aria-label="Sketch of a normal distribution: a shaded bell curve over a horizontal axis with a dashed line at its mean, indicating that model coefficients are treated as probability distributions">
+                <path d="M6,54 C 30,54 34,50 46,38 C 56,27 62,9 75,9 C 88,9 94,27 104,38 C 116,50 120,54 144,54 Z" fill="var(--obj2)" opacity=".15"/>
+                <path d="M6,54 C 30,54 34,50 46,38 C 56,27 62,9 75,9 C 88,9 94,27 104,38 C 116,50 120,54 144,54" fill="none" stroke="var(--obj2)" stroke-width="1.8"/>
+                <line x1="75" y1="13" x2="75" y2="54" stroke="var(--obj2)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="2" y1="54" x2="148" y2="54" stroke="var(--rule)" stroke-width="1.2"/>
+              </svg>
+              <span>coefficient posterior</span>
+            </div>
+            <div class="interp-card fragment" data-fragment-index="3" style="--c:var(--obj2); flex:0 0 auto;">
+              <div class="src">Monotonicity</div>
+              <div class="eq-line ktx">\dfrac{\partial N_{init}}{\partial U} < 0</div>
+            </div>
+            <div class="interp-card fragment" data-fragment-index="4" style="--c:var(--obj2); flex:0 0 auto;">
+              <div class="src">Vanishing driving force</div>
+              <div class="eq-line ktx">\lim_{\bar U \to 0} N_{init}(U) = \infty</div>
+            </div>
+            <div class="interp-card fragment" data-fragment-index="5" style="--c:var(--obj2); flex:0 0 auto;">
+              <div class="src">Infinite driving force</div>
+              <div class="eq-line ktx">\lim_{\bar U \to \infty} N_{init}(U) = 0</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 8f: OBJECTIVE 2 RESULTS / MODEL FORMS -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj2">OBJECTIVE 2 &middot; RESULTS<span class="rule"></span></div>
+        <h2 class="h-title">BSR Equations</h2>
+        <div class="obj-body" style="grid-template-columns: 0.9fr 1.1fr;">
+          <div class="obj-left" style="--c:var(--obj2)">
+            <ul class="obj-list">
+              <li class="fragment" data-fragment-index="0">First-order: log-linear in U, simple but slightly biased</li>
+              <li class="fragment" data-fragment-index="1">Second-order: one added nonlinear term captures curvature and tightens the credible bands</li>
+              <li class="fragment" data-fragment-index="2">SMC calibration turns each equation into a distribution over N<sub>init</sub></li>
+            </ul>
+            <div class="eq-row fragment" data-fragment-index="0" style="font-size:16px;">
+              <span class="ktx">N_{init} = \dfrac{A_0}{\left(\bar\kappa(x^*)\,\frac12 E^{\mathrm{SEVM}}\varepsilon_0^2\right)^{A_1}}</span>
+            </div>
+            <div class="eq-row fragment" data-fragment-index="1" style="font-size:16px;">
+              <span class="ktx">N_{init} = \dfrac{B_0}{\left(\bar\kappa(x^*)\,\frac12 E^{\mathrm{SEVM}}\varepsilon_0^2\right)^{B_1}}\exp\!\left(\dfrac{B_2}{\bar\kappa(x^*)\,\frac12 E^{\mathrm{SEVM}}\varepsilon_0^2}\right)</span>
+            </div>
+          </div>
+          <div class="obj-right">
+            <div class="fig-card fill"><img src="figs/ciscatter_combined.png" alt="Two log-log scatter plots of elastic strain energy density versus cycles to initiation for all 75 SEVMs, with the first-order (a) and second-order (b) Bingo equations plotted as lines with 68 percent and 95 percent credible bands overlaid"/></div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- 8g: OBJECTIVE 2 DEMO / VALIDATION (COMPLETE) -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet demo-sheet" style="padding:8px 52px 6px; gap:4px;">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj2">OBJECTIVE 2 &middot; DEMONSTRATION<span class="rule"></span></div>
+        <div class="demo-card">
+          <iframe id="distplotFrame" title="Interactive N_init distribution demo: select a defect condition and sweep the applied global strain to compare the SMC Bingo predicted distribution against CPFE and experimental values, alongside the local stress-strain response and the microstructure field" src="figs/distplot_standalone.html"></iframe>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+
+    <!-- OBJECTIVE 2 PUBLICATIONS & PRESENTATIONS -->
+    <section data-background-color="#EAEDEF" data-sec="4">
+      <div class="sheet">
+        <span class="tick-bl"></span><span class="tick-br"></span>
+        <div class="eyebrow obj2">OBJECTIVE 2 &middot; PUBLICATIONS<span class="rule"></span></div>
+        <h2 class="h-title">Publications &amp; Presentations</h2>
+        <div class="pub-layout" style="--c:var(--obj2)">
+          <div class="pub-col">
+            <div class="pub-col-header">Publications</div>
+            <div class="pub-list-wrap">
+              <div class="pub-card">
+                <div class="pub-badge-row">
+                  <span class="pub-badge in-review">In Review</span>
+                  <span class="pub-year">2026</span>
+                </div>
+                <div class="pub-title">Developing microstructure-sensitive fatigue crack initiation models with sparse training data using scientific machine learning</div>
+                <div class="pub-authors"><b>J. Merrell</b>, D. Birky, K. S. Stopka, M. D. Sangid, J. Hochhalter</div>
+                <div class="pub-venue"><em>International Journal of Fatigue</em> (2026)</div>
+              </div>
+            </div>
+          </div>
+          <div class="pub-col">
+            <div class="pub-col-header">Presentations</div>
+            <div class="pub-list-wrap">
+              <div class="pub-card">
+                <div class="pub-badge-row">
+                  <span class="pub-badge">Presentation</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <div class="pub-title">Predicting Microstructure-Dependent Crack Initiation via Symbolic Regression</div>
+                <div class="pub-venue">TMS Annual Meeting &amp; Exhibition 2024 &middot; Orlando, FL</div>
+              </div>
+              <div class="pub-card">
+                <div class="pub-badge-row">
+                  <span class="pub-badge">Presentation</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <div class="pub-title">Predicting Accumulated Plastic Strain Energy Density in AM IN718 Using GNNs and Symbolic Regression</div>
+                <div class="pub-venue">18th U.S. National Congress on Computational Mechanics (USNCCM) 2025 &middot; Chicago, IL</div>
+              </div>
+              <div class="pub-card">
+                <div class="pub-badge-row">
+                  <span class="pub-badge">Presentation</span>
+                  <span class="pub-year">2026</span>
+                </div>
+                <div class="pub-title">Physics-Constrained Bayesian Symbolic Regression for Microstructural Fatigue</div>
+                <div class="pub-venue">TMS Annual Meeting &amp; Exhibition 2026 &middot; San Diego, CA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-num"></div>
+      </div>
+    </section>
+

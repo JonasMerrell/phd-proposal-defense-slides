@@ -1,0 +1,19 @@
+# Build outputs
+dist/
+
+# Large data files
+figs/new_test.csv
+*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
