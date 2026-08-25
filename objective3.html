@@ -153,65 +153,128 @@
           <div class="obj-right" style="gap:10px;">
             <div style="display:grid; grid-template-columns: 0.88fr 1.12fr; gap:10px; align-items:center; width:100%; min-height:0;">
               <div class="diagram-wrap" style="width:100%; height:100%;">
-                <svg id="plateWarpSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="Plate with a circular hole loaded in uniaxial tension, warping and elongating in sync with the global strain ramp">
-                  <defs>
-                    <marker id="plateArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
-                    </marker>
-                    <marker id="plateArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
-                    </marker>
-                  </defs>
+                <div class="r-stack" style="width:100%; height:100%;">
+                  <!-- State 1: Plate with circular hole under uniaxial tension -->
+                  <div class="fragment fade-out" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                    <svg id="plateWarpSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="Plate with a circular hole loaded in uniaxial tension, warping and elongating in sync with the global strain ramp">
+                      <defs>
+                        <marker id="plateArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+                        </marker>
+                        <marker id="plateArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+                        </marker>
+                      </defs>
 
-                  <!-- Top tension arrows -->
-                  <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#plateArrowUp)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    <line x1="75" y1="28" x2="75" y2="12"/>
-                    <line x1="110" y1="28" x2="110" y2="12"/>
-                    <line x1="145" y1="28" x2="145" y2="12"/>
-                  </g>
-                  <text x="110" y="8" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    &sigma;
-                  </text>
+                      <!-- Top tension arrows -->
+                      <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#plateArrowUp)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="75" y1="28" x2="75" y2="12"/>
+                        <line x1="110" y1="28" x2="110" y2="12"/>
+                        <line x1="145" y1="28" x2="145" y2="12"/>
+                      </g>
+                      <text x="110" y="8" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &sigma;
+                      </text>
 
-                  <!-- Warping plate with hole -->
-                  <path fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.6" fill-rule="evenodd">
-                    <animate attributeName="d"
-                      values="M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z M 110,62 A 18 18 0 1 0 110,98 A 18 18 0 1 0 110,62 Z;
-                              M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z M 110,56 A 14 24 0 1 0 110,104 A 14 24 0 1 0 110,56 Z;
-                              M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z M 110,56 A 14 24 0 1 0 110,104 A 14 24 0 1 0 110,56 Z;
-                              M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z M 110,62 A 18 18 0 1 0 110,98 A 18 18 0 1 0 110,62 Z"
-                      keyTimes="0;0.55;0.85;1"
-                      dur="4s"
-                      repeatCount="indefinite"
-                      calcMode="linear"/>
-                  </path>
+                      <!-- Warping plate with hole -->
+                      <path fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.6" fill-rule="evenodd">
+                        <animate attributeName="d"
+                          values="M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z M 110,62 A 18 18 0 1 0 110,98 A 18 18 0 1 0 110,62 Z;
+                                  M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z M 110,56 A 14 24 0 1 0 110,104 A 14 24 0 1 0 110,56 Z;
+                                  M 58,23 L 162,23 Q 158,80 162,137 L 58,137 Q 62,80 58,23 Z M 110,56 A 14 24 0 1 0 110,104 A 14 24 0 1 0 110,56 Z;
+                                  M 55,32 L 165,32 Q 165,80 165,128 L 55,128 Q 55,80 55,32 Z M 110,62 A 18 18 0 1 0 110,98 A 18 18 0 1 0 110,62 Z"
+                          keyTimes="0;0.55;0.85;1"
+                          dur="4s"
+                          repeatCount="indefinite"
+                          calcMode="linear"/>
+                      </path>
 
-                  <!-- Hotspot marker x* -->
-                  <g>
-                    <circle r="3.5" fill="var(--obj3)">
-                      <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    </circle>
-                    <text font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)" y="84">
-                      <animate attributeName="x" values="134;130;130;134" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      x*
-                    </text>
-                  </g>
+                      <!-- Hotspot marker x* -->
+                      <g>
+                        <circle r="3.5" fill="var(--obj3)">
+                          <animate attributeName="cx" values="128;124;124;128" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </circle>
+                        <text font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)" y="84">
+                          <animate attributeName="x" values="134;130;130;134" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          x*
+                        </text>
+                      </g>
 
-                  <!-- Bottom tension arrows -->
-                  <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#plateArrowDown)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    <line x1="75" y1="132" x2="75" y2="148"/>
-                    <line x1="110" y1="132" x2="110" y2="148"/>
-                    <line x1="145" y1="132" x2="145" y2="148"/>
-                  </g>
-                  <text x="110" y="160" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    &sigma;
-                  </text>
-                </svg>
+                      <!-- Bottom tension arrows -->
+                      <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#plateArrowDown)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="75" y1="132" x2="75" y2="148"/>
+                        <line x1="110" y1="132" x2="110" y2="148"/>
+                        <line x1="145" y1="132" x2="145" y2="148"/>
+                      </g>
+                      <text x="110" y="160" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &sigma;
+                      </text>
+                    </svg>
+                  </div>
+
+                  <!-- State 2: 2D Polycrystal with Triple Junction at x* -->
+                  <div class="fragment" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                    <svg id="polycrystalGlobalSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="2D depiction of a polycrystalline aggregate loaded under global tension, showing multiple grains and an internal triple junction marked at x*">
+                      <defs>
+                        <marker id="polyArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+                        </marker>
+                        <marker id="polyArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+                        </marker>
+                      </defs>
+
+                      <!-- Top global loading arrows -->
+                      <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#polyArrowUp)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="70" y1="26" x2="70" y2="10"/>
+                        <line x1="110" y1="26" x2="110" y2="10"/>
+                        <line x1="150" y1="26" x2="150" y2="10"/>
+                      </g>
+                      <text x="110" y="7" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &sigma;<tspan baseline-shift="sub" font-size="10">global</tspan>
+                      </text>
+
+                      <!-- Polycrystal grains block with deformation -->
+                      <g>
+                        <g>
+                          <animateTransform attributeName="transform" type="matrix" values="1 0 0 1 0 0; 0.96 0 0 1.07 4.4 -5.6; 0.96 0 0 1.07 4.4 -5.6; 1 0 0 1 0 0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          
+                          <!-- Grains -->
+                          <polygon points="45,28 105,28 110,75 45,62" fill="rgba(66, 165, 245, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
+                          <polygon points="105,28 175,28 175,68 110,75" fill="rgba(255, 183, 77, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
+                          <polygon points="45,62 110,75 112,118 78,132 45,132" fill="rgba(102, 187, 106, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
+                          <polygon points="110,75 175,68 175,132 112,118" fill="rgba(171, 71, 188, 0.22)" stroke="var(--rule)" stroke-width="1.2"/>
+                          <polygon points="45,102 78,132 45,132" fill="rgba(38, 198, 218, 0.28)" stroke="var(--rule)" stroke-width="1.2"/>
+                          <polygon points="112,118 175,132 112,132" fill="rgba(255, 112, 67, 0.22)" stroke="var(--rule)" stroke-width="1.2"/>
+
+                          <!-- Triple Junction Highlight at x* = (110, 75) -->
+                          <circle cx="110" cy="75" r="4.5" fill="var(--obj3)"/>
+                          <circle cx="110" cy="75" r="8" fill="none" stroke="var(--obj3)" stroke-width="1" stroke-dasharray="2 2"/>
+                          <text x="119" y="72" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)">x*</text>
+                        </g>
+                      </g>
+
+                      <!-- Bottom global loading arrows -->
+                      <g style="color:var(--accent);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#polyArrowDown)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="70" y1="134" x2="70" y2="150"/>
+                        <line x1="110" y1="134" x2="110" y2="150"/>
+                        <line x1="150" y1="134" x2="150" y2="150"/>
+                      </g>
+                      <text x="110" y="160" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" font-weight="600" fill="var(--accent)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &sigma;<tspan baseline-shift="sub" font-size="10">global</tspan>
+                      </text>
+                    </svg>
+                  </div>
+                </div>
               </div>
               <div class="diagram-wrap" style="width:100%; height:100%;">
                 <svg id="globalRampSvg" viewBox="0 0 460 160" role="img" aria-label="Animated stress-strain plot of the smooth global EVPSC response at the SEVM scale, ramping in sync with the local curve below from zero strain up to epsilon zero, with the shaded area filling in as it ramps">
@@ -246,106 +309,199 @@
 
             <div style="display:grid; grid-template-columns: 0.88fr 1.12fr; gap:10px; align-items:center; width:100%; min-height:0;">
               <div class="diagram-wrap" style="width:100%; height:100%;">
-                <svg id="localZoomSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="Zoomed-in view of the notch root material point x* under concentrated multiaxial loading, deforming and accumulating plastic strain in sync with the local crystal plasticity response">
-                  <defs>
-                    <marker id="localArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                      <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
-                    </marker>
-                    <marker id="localArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                      <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
-                    </marker>
-                  </defs>
+                <div class="r-stack" style="width:100%; height:100%;">
+                  <!-- State 1: Zoomed Notch Root at x* -->
+                  <div class="fragment fade-out" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                    <svg id="localZoomSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="Zoomed-in view of the notch root material point x* under concentrated multiaxial loading, deforming and accumulating plastic strain in sync with the local crystal plasticity response">
+                      <defs>
+                        <marker id="localArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                        </marker>
+                        <marker id="localArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                        </marker>
+                      </defs>
 
-                  <!-- Microstructure background grains -->
-                  <path d="M 45,15 Q 75,80 45,145 L 205,145 L 205,15 Z" fill="var(--surface-2)" stroke="none"/>
-                  
-                  <!-- Faint grain boundaries -->
-                  <g stroke="var(--rule)" stroke-width="1.2" fill="none">
-                    <line x1="140" y1="15" x2="135" y2="75"/>
-                    <line x1="135" y1="75" x2="145" y2="145"/>
-                    <line x1="135" y1="75" x2="205" y2="70"/>
-                    <line x1="75" y1="80" x2="135" y2="75"/>
-                  </g>
+                      <!-- Microstructure background grains -->
+                      <path d="M 45,15 Q 75,80 45,145 L 205,145 L 205,15 Z" fill="var(--surface-2)" stroke="none"/>
+                      
+                      <!-- Faint grain boundaries -->
+                      <g stroke="var(--rule)" stroke-width="1.2" fill="none">
+                        <line x1="140" y1="15" x2="135" y2="75"/>
+                        <line x1="135" y1="75" x2="145" y2="145"/>
+                        <line x1="135" y1="75" x2="205" y2="70"/>
+                        <line x1="75" y1="80" x2="135" y2="75"/>
+                      </g>
 
-                  <!-- Deforming notch root boundary -->
-                  <path fill="none" stroke="var(--rule)" stroke-width="2">
-                    <animate attributeName="d"
-                      values="M 45,15 Q 75,80 45,145;
-                              M 40,6 Q 84,80 40,154;
-                              M 40,6 Q 84,80 40,154;
-                              M 45,15 Q 75,80 45,145"
-                      keyTimes="0;0.55;0.85;1"
-                      dur="4s"
-                      repeatCount="indefinite"
-                      calcMode="linear"/>
-                  </path>
+                      <!-- Deforming notch root boundary -->
+                      <path fill="none" stroke="var(--rule)" stroke-width="2">
+                        <animate attributeName="d"
+                          values="M 45,15 Q 75,80 45,145;
+                                  M 40,6 Q 84,80 40,154;
+                                  M 40,6 Q 84,80 40,154;
+                                  M 45,15 Q 75,80 45,145"
+                          keyTimes="0;0.55;0.85;1"
+                          dur="4s"
+                          repeatCount="indefinite"
+                          calcMode="linear"/>
+                      </path>
 
-                  <!-- Material Point RVE / Crystal at x* -->
-                  <path fill="var(--obj3)" stroke="var(--obj3)" stroke-width="1.5">
-                    <animate attributeName="d"
-                      values="M 75,64 L 122,64 L 122,96 L 75,96 Z;
-                              M 84,54 L 120,56 L 120,104 L 84,106 Z;
-                              M 84,54 L 120,56 L 120,104 L 84,106 Z;
-                              M 75,64 L 122,64 L 122,96 L 75,96 Z"
-                      keyTimes="0;0.55;0.85;1"
-                      dur="4s"
-                      repeatCount="indefinite"
-                      calcMode="linear"/>
-                    <animate attributeName="opacity"
-                      values="0.12; 0.45; 0.45; 0.12"
-                      keyTimes="0;0.55;0.85;1"
-                      dur="4s"
-                      repeatCount="indefinite"
-                      calcMode="linear"/>
-                  </path>
+                      <!-- Material Point RVE / Crystal at x* -->
+                      <path fill="var(--obj3)" stroke="var(--obj3)" stroke-width="1.5">
+                        <animate attributeName="d"
+                          values="M 75,64 L 122,64 L 122,96 L 75,96 Z;
+                                  M 84,54 L 120,56 L 120,104 L 84,106 Z;
+                                  M 84,54 L 120,56 L 120,104 L 84,106 Z;
+                                  M 75,64 L 122,64 L 122,96 L 75,96 Z"
+                          keyTimes="0;0.55;0.85;1"
+                          dur="4s"
+                          repeatCount="indefinite"
+                          calcMode="linear"/>
+                        <animate attributeName="opacity"
+                          values="0.12; 0.45; 0.45; 0.12"
+                          keyTimes="0;0.55;0.85;1"
+                          dur="4s"
+                          repeatCount="indefinite"
+                          calcMode="linear"/>
+                      </path>
 
-                  <!-- Slip planes / crystal orientation lines inside RVE -->
-                  <g stroke="var(--obj3)" stroke-width="1.2" opacity="0.8">
-                    <line x1="82" y1="92" x2="114" y2="68">
-                      <animate attributeName="x1" values="82;88;88;82" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
-                      <animate attributeName="y1" values="92;100;100;92" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
-                      <animate attributeName="y2" values="68;60;60;68" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
-                    </line>
-                    <line x1="86" y1="78" x2="108" y2="62">
-                      <animate attributeName="x1" values="86;92;92;86" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
-                      <animate attributeName="y1" values="78;82;82;78" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
-                      <animate attributeName="y2" values="62;56;56;62" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
-                    </line>
-                  </g>
+                      <!-- Slip planes / crystal orientation lines inside RVE -->
+                      <g stroke="var(--obj3)" stroke-width="1.2" opacity="0.8">
+                        <line x1="82" y1="92" x2="114" y2="68">
+                          <animate attributeName="x1" values="82;88;88;82" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                          <animate attributeName="y1" values="92;100;100;92" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                          <animate attributeName="y2" values="68;60;60;68" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="86" y1="78" x2="108" y2="62">
+                          <animate attributeName="x1" values="86;92;92;86" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                          <animate attributeName="y1" values="78;82;82;78" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                          <animate attributeName="y2" values="62;56;56;62" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite"/>
+                        </line>
+                      </g>
 
-                  <!-- Local loading tension arrows pulling on the material point -->
-                  <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#localArrowUp)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,-8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    <line x1="102" y1="58" x2="102" y2="40"/>
-                    <line x1="155" y1="58" x2="155" y2="40"/>
-                  </g>
-                  <text x="102" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,-8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    &epsiv;*
-                  </text>
+                      <!-- Local loading tension arrows pulling on the material point -->
+                      <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#localArrowUp)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,-8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="102" y1="58" x2="102" y2="40"/>
+                        <line x1="155" y1="58" x2="155" y2="40"/>
+                      </g>
+                      <text x="102" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,-8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &epsiv;*
+                      </text>
 
-                  <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#localArrowDown)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,8; 0,8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    <line x1="102" y1="102" x2="102" y2="120"/>
-                    <line x1="155" y1="102" x2="155" y2="120"/>
-                  </g>
-                  <text x="102" y="132" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)">
-                    <animateTransform attributeName="transform" type="translate" values="0,0; 0,8; 0,8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    &sigma;<tspan baseline-shift="sub" font-size="9">loc</tspan>
-                  </text>
+                      <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#localArrowDown)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,8; 0,8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="102" y1="102" x2="102" y2="120"/>
+                        <line x1="155" y1="102" x2="155" y2="120"/>
+                      </g>
+                      <text x="102" y="132" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--obj3)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,8; 0,8; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &sigma;<tspan baseline-shift="sub" font-size="9">loc</tspan>
+                      </text>
 
-                  <!-- Hotspot marker x* -->
-                  <g>
-                    <circle r="4" fill="var(--obj3)">
-                      <animate attributeName="cx" values="75;84;84;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                    </circle>
-                    <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)" y="84">
-                      <animate attributeName="x" values="55;62;62;55" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      x*
-                    </text>
-                  </g>
-                </svg>
+                      <!-- Hotspot marker x* -->
+                      <g>
+                        <circle r="4" fill="var(--obj3)">
+                          <animate attributeName="cx" values="75;84;84;75" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="cy" values="80;80;80;80" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </circle>
+                        <text font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--obj3)" y="84">
+                          <animate attributeName="x" values="55;62;62;55" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          x*
+                        </text>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- State 2: Zoomed-in Triple Junction at x* -->
+                  <div class="fragment" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                    <svg id="tripleJunctionZoomSvg" viewBox="0 0 220 160" style="width:100%; height:auto; max-height:148px;" role="img" aria-label="Zoomed-in view of the triple junction at x* showing three distinct crystal grains meeting, their slip planes, and localized multiaxial plastic dissipation">
+                      <defs>
+                        <marker id="tripleArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                        </marker>
+                        <marker id="tripleArrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                        </marker>
+                        <marker id="tripleArrowRight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                        </marker>
+                        <marker id="tripleArrowLeft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="var(--obj3)"/>
+                        </marker>
+                      </defs>
+
+                      <!-- Grains meeting at center (110, 80) -->
+                      <g>
+                        <!-- Grain A (Top) -->
+                        <polygon points="110,80 32,22 32,10 188,10 188,28" fill="rgba(66, 165, 245, 0.22)"/>
+                        <!-- Grain B (Right) -->
+                        <polygon points="110,80 188,28 188,150 118,150" fill="rgba(255, 183, 77, 0.22)"/>
+                        <!-- Grain C (Bottom-Left) -->
+                        <polygon points="110,80 118,150 32,150 32,22" fill="rgba(102, 187, 106, 0.22)"/>
+
+                        <!-- Slip planes inside Grain A (angle ~35deg) -->
+                        <g stroke="rgba(66, 165, 245, 0.8)" stroke-width="1.1" stroke-dasharray="3 3">
+                          <line x1="50" y1="20" x2="80" y2="40"/>
+                          <line x1="85" y1="16" x2="135" y2="50"/>
+                          <line x1="140" y1="18" x2="175" y2="42"/>
+                        </g>
+
+                        <!-- Slip planes inside Grain B (angle ~120deg) -->
+                        <g stroke="rgba(255, 183, 77, 0.85)" stroke-width="1.1" stroke-dasharray="3 3">
+                          <line x1="130" y1="75" x2="165" y2="135"/>
+                          <line x1="150" y1="60" x2="182" y2="115"/>
+                          <line x1="120" y1="105" x2="145" y2="148"/>
+                        </g>
+
+                        <!-- Slip planes inside Grain C (angle ~75deg) -->
+                        <g stroke="rgba(102, 187, 106, 0.85)" stroke-width="1.1" stroke-dasharray="3 3">
+                          <line x1="45" y1="85" x2="85" y2="95"/>
+                          <line x1="50" y1="115" x2="95" y2="128"/>
+                          <line x1="45" y1="50" x2="75" y2="60"/>
+                        </g>
+
+                        <!-- Grain Boundaries radiating from (110, 80) -->
+                        <line x1="110" y1="80" x2="32" y2="22" stroke="var(--rule)" stroke-width="2.4"/>
+                        <line x1="110" y1="80" x2="188" y2="28" stroke="var(--rule)" stroke-width="2.4"/>
+                        <line x1="110" y1="80" x2="118" y2="150" stroke="var(--rule)" stroke-width="2.4"/>
+
+                        <!-- Plastic strain / dissipation hotspot at Triple Junction x* -->
+                        <circle cx="110" cy="80" r="18" fill="var(--obj3)">
+                          <animate attributeName="opacity" values="0.12;0.52;0.52;0.12" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          <animate attributeName="r" values="14;22;22;14" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        </circle>
+                        <circle cx="110" cy="80" r="4.5" fill="var(--obj3)"/>
+                        <text x="118" y="74" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--obj3)">x*</text>
+                      </g>
+
+                      <!-- Multiaxial loading arrows on local triple junction -->
+                      <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="85" y1="26" x2="85" y2="10" marker-end="url(#tripleArrowUp)"/>
+                        <line x1="140" y1="26" x2="140" y2="10" marker-end="url(#tripleArrowUp)"/>
+                        <line x1="90" y1="12" x2="135" y2="12" marker-end="url(#tripleArrowRight)"/>
+                      </g>
+                      <text x="110" y="7" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj3)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,-7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &sigma;<tspan baseline-shift="sub" font-size="9">22</tspan>, &tau;<tspan baseline-shift="sub" font-size="9">12</tspan>
+                      </text>
+
+                      <!-- Bottom tension arrows -->
+                      <g style="color:var(--obj3);" stroke="currentColor" stroke-width="1.5" fill="none">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        <line x1="85" y1="134" x2="85" y2="150" marker-end="url(#tripleArrowDown)"/>
+                        <line x1="140" y1="134" x2="140" y2="150" marker-end="url(#tripleArrowDown)"/>
+                        <line x1="135" y1="148" x2="90" y2="148" marker-end="url(#tripleArrowLeft)"/>
+                      </g>
+                      <text x="110" y="160" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj3)">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,7; 0,7; 0,0" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                        &sigma;<tspan baseline-shift="sub" font-size="9">loc</tspan>(x*)
+                      </text>
+                    </svg>
+                  </div>
+                </div>
               </div>
 
               <div class="diagram-wrap" style="width:100%; height:100%;">
@@ -453,7 +609,7 @@
       <script>
         (function(){
           function resetSvgs(){
-            ['#globalRampSvg', '#plateWarpSvg', '#localZoomSvg', '#localPlotA svg', '#localPlotB svg'].forEach(function(sel){
+            ['#globalRampSvg', '#plateWarpSvg', '#polycrystalGlobalSvg', '#localZoomSvg', '#tripleJunctionZoomSvg', '#localPlotA svg', '#localPlotB svg'].forEach(function(sel){
               var svg = document.querySelector(sel);
               if (svg && svg.setCurrentTime) svg.setCurrentTime(0);
             });
