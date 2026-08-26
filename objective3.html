@@ -395,7 +395,6 @@
 
                       <line x1="155" y1="26" x2="155" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
                       <text x="155" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
-                      <text x="100" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
 
                       <defs>
                         <clipPath id="globalRampClipB">
@@ -410,6 +409,10 @@
 
                       <!-- Shaded global plasticity area -->
                       <path d="M 50,140 L 100,70 C 112,48 135,28 155,26 L 155,140 Z" fill="var(--text-dim)" opacity=".22" stroke="none" clip-path="url(#globalRampClipB)"/>
+
+                      <!-- Clear UT,Global label with pointer arrow into shaded area -->
+                      <text x="185" y="90" text-anchor="start" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
+                      <path d="M 180,86 L 138,95" stroke="var(--text-dim)" stroke-width="1" fill="none" marker-end="url(#dimArrow)"/>
 
                       <!-- Solid global ramp line ramping past yield -->
                       <path pathLength="100" d="M 50,140 L 100,70 C 112,48 135,28 155,26" stroke="var(--text-dim)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
