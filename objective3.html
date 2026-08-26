@@ -340,45 +340,95 @@
                 </div>
               </div>
               <div class="diagram-wrap" style="width:100%; height:100%; min-height:0;">
-                <svg id="globalRampSvg" viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the global response, ramping to 75% of yield in the linear elastic regime, with the shaded triangular area filling in as it ramps">
-                  <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
-                    <line x1="50" y1="12" x2="50" y2="140"/>
-                    <line x1="50" y1="140" x2="430" y2="140"/>
-                  </g>
-                  <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
-                  <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+                <div class="r-stack" style="width:100%; height:100%; min-height:0;">
+                  <!-- State 1: Global curve ramping to 75% of yield (Plate with hole) -->
+                  <div id="globalPlotA" class="fragment fade-out" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; min-height:0;">
+                    <svg id="globalRampSvgA" viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the global response for the plate with hole, ramping to 75% of yield in the linear elastic regime">
+                      <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
+                        <line x1="50" y1="12" x2="50" y2="140"/>
+                        <line x1="50" y1="140" x2="430" y2="140"/>
+                      </g>
+                      <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                      <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
 
-                  <!-- Faint full material curve -->
-                  <path d="M 50,140 L 100,70 C 112,48 135,28 170,25 C 185,24 195,23.5 210,23" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity="0.7"/>
+                      <!-- Faint full material curve -->
+                      <path d="M 50,140 L 100,70 C 112,48 135,28 170,25 C 185,24 195,23.5 210,23" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity="0.7"/>
 
-                  <line x1="87.5" y1="87.5" x2="87.5" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
-                  <text x="87.5" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
-                  <text x="122" y="116" text-anchor="start" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
-                  <path d="M 118,112 L 86,118" stroke="var(--text-dim)" stroke-width="1" fill="none" marker-end="url(#dimArrow)"/>
+                      <line x1="87.5" y1="87.5" x2="87.5" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
+                      <text x="87.5" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
+                      <text x="122" y="116" text-anchor="start" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
+                      <path d="M 118,112 L 86,118" stroke="var(--text-dim)" stroke-width="1" fill="none" marker-end="url(#dimArrow)"/>
 
-                  <defs>
-                    <clipPath id="globalRampClip">
-                      <rect id="globalRampClipRect" x="50" y="12" width="0" height="128">
-                        <animate attributeName="width" values="0; 37.5; 37.5; 0" keyTimes="0; 0.55; 0.85; 1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                      </rect>
-                    </clipPath>
-                  </defs>
+                      <defs>
+                        <clipPath id="globalRampClipA">
+                          <rect id="globalRampClipRectA" x="50" y="12" width="0" height="128">
+                            <animate attributeName="width" values="0; 37.5; 37.5; 0" keyTimes="0; 0.55; 0.85; 1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          </rect>
+                        </clipPath>
+                      </defs>
 
-                  <!-- Shaded linear elastic area -->
-                  <path d="M 50,140 L 87.5,87.5 L 87.5,140 Z" fill="var(--text-dim)" opacity=".22" stroke="none" clip-path="url(#globalRampClip)"/>
+                      <!-- Shaded linear elastic area -->
+                      <path d="M 50,140 L 87.5,87.5 L 87.5,140 Z" fill="var(--text-dim)" opacity=".22" stroke="none" clip-path="url(#globalRampClipA)"/>
 
-                  <!-- Solid linear ramp line (ramps to 75% of yield) -->
-                  <path pathLength="100" d="M 50,140 L 87.5,87.5" stroke="var(--text-dim)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
-                    <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                  </path>
-                  <circle r="4.5" fill="var(--text-dim)">
-                    <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M 50,140 L 87.5,87.5"/>
-                  </circle>
-                </svg>
+                      <!-- Solid linear ramp line (ramps to 75% of yield) -->
+                      <path pathLength="100" d="M 50,140 L 87.5,87.5" stroke="var(--text-dim)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+                        <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </path>
+                      <circle r="4.5" fill="var(--text-dim)">
+                        <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M 50,140 L 87.5,87.5"/>
+                      </circle>
+                    </svg>
+                  </div>
+
+                  <!-- State 2: Global EVPSC curve ramping past yield (Polycrystal microstructure) -->
+                  <div id="globalPlotB" class="fragment" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; min-height:0;">
+                    <svg id="globalRampSvgB" viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the homogenized EVPSC polycrystal response, ramping past yield into the plastic regime to epsilon zero">
+                      <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
+                        <line x1="50" y1="12" x2="50" y2="140"/>
+                        <line x1="50" y1="140" x2="430" y2="140"/>
+                      </g>
+                      <text x="34" y="24" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                      <text x="438" y="150" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+
+                      <!-- Faint full material curve -->
+                      <path d="M 50,140 L 100,70 C 112,48 135,28 170,25 C 185,24 195,23.5 210,23" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity="0.7"/>
+
+                      <line x1="155" y1="26" x2="155" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
+                      <text x="155" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
+                      <text x="100" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
+
+                      <defs>
+                        <clipPath id="globalRampClipB">
+                          <rect id="globalRampClipRectB" x="50" y="12" width="0" height="128">
+                            <animate attributeName="width" values="0; 105; 105; 0" keyTimes="0; 0.55; 0.85; 1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          </rect>
+                        </clipPath>
+                      </defs>
+
+                      <!-- Shaded global plasticity area -->
+                      <path d="M 50,140 L 100,70 C 112,48 135,28 155,26 L 155,140 Z" fill="var(--text-dim)" opacity=".22" stroke="none" clip-path="url(#globalRampClipB)"/>
+
+                      <!-- Solid global ramp line ramping past yield -->
+                      <path pathLength="100" d="M 50,140 L 100,70 C 112,48 135,28 155,26" stroke="var(--text-dim)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+                        <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                      </path>
+                      <circle r="4.5" fill="var(--text-dim)">
+                        <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.85;1" calcMode="linear" path="M 50,140 L 100,70 C 112,48 135,28 155,26"/>
+                      </circle>
+                    </svg>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div style="text-align:center; font-family:var(--font-mono); font-size:16px; font-weight:700; letter-spacing:.04em; color:var(--obj2); flex:0 0 auto; line-height:1.2;">&darr;&nbsp;&times;&nbsp;&kappa;(x*) = 9&nbsp; <span style="font-size:13px; font-weight:600; opacity:0.85;">(Plate with hole: K<sub>t</sub> = 3 &rarr; &kappa; = K<sub>t</sub><sup>2</sup> = 9)</span></div>
+            <div class="r-stack" style="flex:0 0 auto; line-height:1.2; width:100%;">
+              <div class="fragment fade-out" data-fragment-index="0" style="text-align:center; font-family:var(--font-mono); font-size:16px; font-weight:700; letter-spacing:.04em; color:var(--obj2);">
+                &darr;&nbsp;&times;&nbsp;&kappa;(x*) = 9&nbsp; <span style="font-size:13px; font-weight:600; opacity:0.85;">(Plate with hole: K<sub>t</sub> = 3 &rarr; &kappa; = K<sub>t</sub><sup>2</sup> = 9)</span>
+              </div>
+              <div class="fragment" data-fragment-index="0" style="text-align:center; font-family:var(--font-mono); font-size:16px; font-weight:700; letter-spacing:.04em; color:var(--obj2);">
+                &darr;&nbsp;&times;&nbsp;&kappa;(x*)
+              </div>
+            </div>
 
             <div style="display:grid; grid-template-columns: 250px 1fr; gap:14px; align-items:center; justify-items:center; width:100%; flex:1 1 0; min-height:0;">
               <div class="diagram-wrap" style="width:100%; height:100%; min-height:0;">
