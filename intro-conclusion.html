@@ -523,68 +523,68 @@
         <span class="tick-bl"></span><span class="tick-br"></span>
         <div class="eyebrow">THE FRAMEWORK<span class="rule"></span></div>
         <h2 class="h-title">Multi-Scale Fatigue &amp; Certification-by-Analysis</h2>
-        <div class="compare-grid" style="grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px;">
+        <div class="compare-grid" style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px;">
           <!-- Card 1: Long Crack Growth (Obj 1) -->
-          <div class="compare-card" style="--c:var(--obj1); padding: 14px;">
-            <div class="compare-text">
-              <span class="tag" style="font-size:13px; margin-bottom:6px;">Objective 1: Long-crack growth</span>
-              <div class="row good" style="margin-bottom:6px; padding:6px 8px;">
-                <span class="k" style="font-size:12px;">State of the Art</span>
-                <span class="v" style="font-size:13px;">Handbooks: fast, defensible SIFs<br>FEA (FRANC3D): accurate for any geometry</span>
+          <div class="compare-card" style="--c:var(--obj1); padding: 16px 18px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <div class="compare-text" style="gap: 10px;">
+              <span class="tag" style="font-size:16px; font-weight:700; margin-bottom:4px; letter-spacing:0.5px;">Objective 1: Long-crack growth</span>
+              <div class="row good" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">State of the Art</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">Handbooks: fast, defensible SIFs<br>FEA (FRANC3D): accurate for complex shapes</span>
               </div>
-              <div class="row bad" style="margin-bottom:6px; padding:6px 8px;">
-                <span class="k" style="font-size:12px;">Problem</span>
-                <span class="v" style="font-size:13px;">Handbooks fail on complex geometries<br>FEA too slow for certification-scale UQ</span>
+              <div class="row bad" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">Problem</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">Handbooks fail on complex geometries<br>FEA too slow for certification-scale UQ</span>
               </div>
-              <div class="row solution" style="padding:6px 8px;">
-                <span class="k" style="font-size:12px;">Solution</span>
-                <span class="v" style="font-size:13px;">Symbolic regression discovers closed-form equations, more accurate and less complex than handbooks</span>
+              <div class="row solution" style="padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">Solution</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">Symbolic regression discovers closed-form equations, more accurate and less complex than handbooks</span>
               </div>
             </div>
           </div>
 
           <!-- Card 2: Initiation (Obj 2) -->
-          <div class="compare-card" style="--c:var(--obj2); padding: 14px;">
-            <div class="compare-text">
-              <span class="tag" style="font-size:13px; margin-bottom:6px;">Objective 2: Crack initiation</span>
-              <div class="row good" style="margin-bottom:6px; padding:6px 8px;">
-                <span class="k" style="font-size:12px;">State of the Art</span>
-                <span class="v" style="font-size:13px;">CPFE estimates cycles to initiation from microstructure and defect geometry</span>
+          <div class="compare-card" style="--c:var(--obj2); padding: 16px 18px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <div class="compare-text" style="gap: 10px;">
+              <span class="tag" style="font-size:16px; font-weight:700; margin-bottom:4px; letter-spacing:0.5px;">Objective 2: Crack initiation</span>
+              <div class="row good" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">State of the Art</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">CPFE estimates cycles to initiation from microstructure and defect geometry</span>
               </div>
-              <div class="row bad" style="margin-bottom:6px; padding:6px 8px;">
-                <span class="k" style="font-size:12px;">Problem</span>
-                <span class="v" style="font-size:13px;">CPFE is too expensive, taking hours to days per solve</span>
+              <div class="row bad" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">Problem</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">CPFE is too expensive, taking hours to days per solve</span>
               </div>
-              <div class="row solution" style="padding:6px 8px;">
-                <span class="k" style="font-size:12px;">Solution</span>
-                <span class="v" style="font-size:13px;">A Bayesian surrogate predicts cycles-to-initiation from cheap linear-elastic FE</span>
+              <div class="row solution" style="padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">Solution</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">A Bayesian surrogate predicts cycles-to-initiation from cheap linear-elastic FE</span>
               </div>
             </div>
           </div>
 
           <!-- Card 3: Multi-Scale Integration (Obj 3) -->
-          <div class="compare-card" style="--c:var(--obj3); padding: 14px;">
-            <div class="compare-text">
-              <span class="tag" style="font-size:13px; margin-bottom:6px;">Objective 3: Multi-scale UQ</span>
-              <div class="row good" style="margin-bottom:6px; padding:6px 8px;">
-                <span class="k" style="font-size:12px;">State of the Art</span>
-                <span class="v" style="font-size:13px;">Coupled physics (<span class="ktx">N_f = N_{\text{init}} + N_{\text{LEFM}}</span>) with Monte Carlo</span>
+          <div class="compare-card" style="--c:var(--obj3); padding: 16px 18px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <div class="compare-text" style="gap: 10px;">
+              <span class="tag" style="font-size:16px; font-weight:700; margin-bottom:4px; letter-spacing:0.5px;">Objective 3: Multi-scale UQ</span>
+              <div class="row good" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">State of the Art</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">Certification by experiment</span>
               </div>
-              <div class="row bad" style="margin-bottom:6px; padding:6px 8px;">
-                <span class="k" style="font-size:12px;">Problem</span>
-                <span class="v" style="font-size:13px;">Propagating defect &amp; texture priors requires millions of expensive solves</span>
+              <div class="row bad" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">Problem</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">Very expensive and time-consuming</span>
               </div>
-              <div class="row solution" style="padding:6px 8px;">
-                <span class="k" style="font-size:12px;">Solution</span>
-                <span class="v" style="font-size:13px;">Active-learning composition of GP surrogates trained at runtime</span>
+              <div class="row solution" style="padding:8px 10px; border-radius:6px;">
+                <span class="k" style="font-size:14px; font-weight:700;">Solution</span>
+                <span class="v" style="font-size:17.5px; line-height:1.36;">Mechanics-based surrogate models allow for rapid life predictions</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="goal-box" style="margin-top: 14px; padding: 10px 18px;">
-          <span class="label" style="font-size:14px; padding:3px 10px;">CERTIFICATION GOAL</span>
-          <span class="text" style="font-size:17px;">AM part life prediction with full uncertainty quantification in &le; 12 hours, within 30% of experiment</span>
+        <div class="goal-box" style="margin-top: 16px; padding: 12px 22px; border-radius: 8px;">
+          <span class="label" style="font-size:16px; font-weight:800; padding:4px 12px;">CERTIFICATION GOAL</span>
+          <span class="text" style="font-size:20px; font-weight:600;">AM part life prediction with full uncertainty quantification in &le; 12 hours, within 30% of experiment</span>
         </div>
         <div class="slide-num"></div>
       </div>
