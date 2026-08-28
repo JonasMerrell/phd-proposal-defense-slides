@@ -693,99 +693,89 @@
         <span class="tick-bl"></span><span class="tick-br"></span>
         <div class="eyebrow obj3">OBJECTIVE 3 &middot; UNIFIED FRAMEWORK<span class="rule"></span></div>
         <h2 class="h-title">End-to-End Multi-Scale Life &amp; Active-Learning UQ</h2>
-        <div class="obj-body" style="grid-template-columns: 0.95fr 1.05fr; gap: 20px; align-items: center;">
-          <div class="obj-left" style="--c:var(--obj3); display:flex; flex-direction:column; justify-content:space-between;">
-            <ul class="obj-list" style="gap: 12px;">
-              <li style="font-size: 17.5px; line-height: 1.38; padding-left: 20px;"><b>1. Hotspot Identification:</b> Part-scale FE and defect mapping screen candidate locations; fast elastic FE evaluates crops in parallel &rarr; <span class="ktx">\kappa(x^*)</span></li>
-              <li style="font-size: 17.5px; line-height: 1.38; padding-left: 20px;"><b>2. Multi-Scale Life:</b> Single-crystal CP predicts <span class="ktx">N_{\text{init}}</span>; Objective 1 SIF surrogate predicts crack growth <span class="ktx">N_{\text{LEFM}}</span> &rarr; <span class="ktx">N_f = N_{\text{init}} + N_{\text{LEFM}}</span></li>
-              <li style="font-size: 17.5px; line-height: 1.38; padding-left: 20px;"><b>3. Runtime GP Composition:</b> A <em>composition of GP surrogates</em> is trained at runtime (developed with CS PhD student <b>Zak Bastiani</b>)</li>
-              <li style="font-size: 17.5px; line-height: 1.38; padding-left: 20px;"><b>4. Streamlined UQ:</b> Active learning queries expensive physics only where uncertainty is high, enabling millions of evaluations for full <span class="ktx">N_f</span> posteriors</li>
-            </ul>
-            <div class="obj-footer" style="padding-top:10px; font-size:13.5px;">UQ active-learning framework developed with CS PhD student <b>Zak Bastiani</b></div>
+        <div class="obj-body" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; gap: 8px;">
+          <div class="diagram-wrap" style="width:100%; max-width:680px; display:flex; justify-content:center;">
+            <svg viewBox="0 0 540 520" style="width:100%; max-height:485px; height:auto; display:block;" role="img" aria-label="Comprehensive flowchart of the multi-scale life and active-learning UQ pipeline: candidate initiation sites, parallel elastic FE, single-crystal CP, SIF crack growth, and runtime GP surrogate composition yielding total part life posterior">
+              <defs>
+                <marker id="flowArrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+
+              <!-- Stage 1: Part-scale Screening -->
+              <g class="fragment" data-fragment-index="0">
+                <rect x="20" y="12" width="230" height="42" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
+                <text x="135" y="38" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Part-Scale FE</text>
+
+                <rect x="290" y="12" width="230" height="42" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
+                <text x="405" y="38" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Defect Population</text>
+
+                <g fill="none" stroke="var(--text-dim)" stroke-width="1.5">
+                  <line x1="135" y1="54" x2="250" y2="82"/>
+                  <line x1="405" y1="54" x2="290" y2="82"/>
+                  <line x1="270" y1="82" x2="270" y2="98" marker-end="url(#flowArrow3)"/>
+                </g>
+
+                <rect x="100" y="102" width="340" height="42" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.5"/>
+                <text x="270" y="128" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="16" fill="var(--text)">Candidate Initiation Sites (Parallel &kappa; solves)</text>
+              </g>
+
+              <!-- Stage 2: Initiation & Crack Growth Physics Pipeline -->
+              <g class="fragment" data-fragment-index="1">
+                <g fill="none" stroke="var(--obj2)" stroke-width="1.5" marker-end="url(#flowArrow3)" style="color:var(--obj2)">
+                  <line x1="270" y1="144" x2="270" y2="176"/>
+                </g>
+
+                <!-- Left Box: Single Crystal Initiation -->
+                <rect x="30" y="180" width="220" height="60" fill="var(--surface-2)" stroke="var(--obj2)" stroke-width="1.5"/>
+                <text x="140" y="204" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj2)">OBJECTIVE 2</text>
+                <text x="140" y="226" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="15" fill="var(--text)">Initiation: <tspan font-family="var(--font-mono)" fill="var(--obj2)">N<tspan baseline-shift="sub" font-size="11">init</tspan>(x*)</tspan></text>
+
+                <!-- Right Box: SIF Long Crack Growth -->
+                <rect x="290" y="180" width="220" height="60" fill="var(--surface-2)" stroke="var(--obj1)" stroke-width="1.5"/>
+                <text x="400" y="204" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj1)">OBJECTIVE 1</text>
+                <text x="400" y="226" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="15" fill="var(--text)">Growth: <tspan font-family="var(--font-mono)" fill="var(--obj1)">N<tspan baseline-shift="sub" font-size="11">LEFM</tspan></tspan></text>
+
+                <!-- Convergence to deterministic total life -->
+                <g fill="none" stroke="var(--accent)" stroke-width="1.5">
+                  <line x1="140" y1="240" x2="245" y2="270"/>
+                  <line x1="400" y1="240" x2="295" y2="270"/>
+                  <line x1="270" y1="270" x2="270" y2="288" marker-end="url(#flowArrow3)" style="color:var(--accent);"/>
+                </g>
+
+                <rect x="90" y="292" width="360" height="42" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
+                <text x="270" y="318" text-anchor="middle" font-family="var(--font-mono)" font-weight="700" font-size="16" fill="var(--accent)">N<tspan baseline-shift="sub" font-size="12">f</tspan> = N<tspan baseline-shift="sub" font-size="12">init</tspan>(x*) + N<tspan baseline-shift="sub" font-size="12">LEFM</tspan></text>
+              </g>
+
+              <!-- Stage 3: Runtime GP Composition & Active Learning -->
+              <g class="fragment" data-fragment-index="2">
+                <g fill="none" stroke="var(--obj3)" stroke-width="1.5" marker-end="url(#flowArrow3)" style="color:var(--obj3)">
+                  <line x1="270" y1="334" x2="270" y2="368"/>
+                </g>
+
+                <rect x="50" y="372" width="440" height="52" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="2"/>
+                <text x="270" y="394" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="16" fill="var(--text)">Runtime Composition of GP Surrogates</text>
+                <text x="270" y="413" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--obj3)">Hierarchical active learning (Bastiani &amp; Merrell)</text>
+              </g>
+
+              <!-- Active Learning feedback loop -->
+              <g class="fragment" data-fragment-index="3" style="color:var(--obj3)">
+                <path d="M 490,398 C 530,398 530,210 512,210" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#flowArrow3)"/>
+                <text x="526" y="300" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--obj3)" transform="rotate(90 526 300)">ACTIVE SAMPLING</text>
+              </g>
+
+              <!-- Stage 4: Millions of Cheap Evaluations to Full Posterior -->
+              <g class="fragment" data-fragment-index="3">
+                <g fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#flowArrow3)" style="color:var(--accent)">
+                  <line x1="270" y1="424" x2="270" y2="456"/>
+                </g>
+
+                <rect x="40" y="460" width="460" height="48" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
+                <text x="270" y="490" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="19" fill="var(--accent)">Full Posterior of Total Part Life N<tspan baseline-shift="sub" font-size="13">f</tspan> (&le; 12 h)</text>
+              </g>
+            </svg>
           </div>
-          <div class="obj-right" style="display:flex; justify-content:center; align-items:center; width:100%;">
-            <div class="diagram-wrap" style="width:100%; padding:10px;">
-              <svg viewBox="0 0 540 520" style="width:100%; height:auto;" role="img" aria-label="Comprehensive flowchart of the multi-scale life and active-learning UQ pipeline: candidate initiation sites, parallel elastic FE, single-crystal CP, SIF crack growth, and runtime GP surrogate composition yielding total part life posterior">
-                <defs>
-                  <marker id="flowArrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-                  </marker>
-                </defs>
-
-                <!-- Stage 1: Part-scale Screening -->
-                <g class="fragment" data-fragment-index="0">
-                  <rect x="20" y="12" width="230" height="42" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
-                  <text x="135" y="38" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Part-Scale FE</text>
-
-                  <rect x="290" y="12" width="230" height="42" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
-                  <text x="405" y="38" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Defect Population</text>
-
-                  <g fill="none" stroke="var(--text-dim)" stroke-width="1.5">
-                    <line x1="135" y1="54" x2="250" y2="82"/>
-                    <line x1="405" y1="54" x2="290" y2="82"/>
-                    <line x1="270" y1="82" x2="270" y2="98" marker-end="url(#flowArrow3)"/>
-                  </g>
-
-                  <rect x="100" y="102" width="340" height="42" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.5"/>
-                  <text x="270" y="128" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="16" fill="var(--text)">Candidate Initiation Sites (Parallel &kappa; solves)</text>
-                </g>
-
-                <!-- Stage 2: Initiation & Crack Growth Physics Pipeline -->
-                <g class="fragment" data-fragment-index="1">
-                  <g fill="none" stroke="var(--obj2)" stroke-width="1.5" marker-end="url(#flowArrow3)" style="color:var(--obj2)">
-                    <line x1="270" y1="144" x2="270" y2="176"/>
-                  </g>
-
-                  <!-- Left Box: Single Crystal Initiation -->
-                  <rect x="30" y="180" width="220" height="60" fill="var(--surface-2)" stroke="var(--obj2)" stroke-width="1.5"/>
-                  <text x="140" y="204" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj2)">OBJECTIVE 2</text>
-                  <text x="140" y="226" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="15" fill="var(--text)">Initiation: <tspan font-family="var(--font-mono)" fill="var(--obj2)">N<tspan baseline-shift="sub" font-size="11">init</tspan>(x*)</tspan></text>
-
-                  <!-- Right Box: SIF Long Crack Growth -->
-                  <rect x="290" y="180" width="220" height="60" fill="var(--surface-2)" stroke="var(--obj1)" stroke-width="1.5"/>
-                  <text x="400" y="204" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj1)">OBJECTIVE 1</text>
-                  <text x="400" y="226" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="15" fill="var(--text)">Growth: <tspan font-family="var(--font-mono)" fill="var(--obj1)">N<tspan baseline-shift="sub" font-size="11">LEFM</tspan></tspan></text>
-
-                  <!-- Convergence to deterministic total life -->
-                  <g fill="none" stroke="var(--accent)" stroke-width="1.5">
-                    <line x1="140" y1="240" x2="245" y2="270"/>
-                    <line x1="400" y1="240" x2="295" y2="270"/>
-                    <line x1="270" y1="270" x2="270" y2="288" marker-end="url(#flowArrow3)" style="color:var(--accent);"/>
-                  </g>
-
-                  <rect x="90" y="292" width="360" height="42" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
-                  <text x="270" y="318" text-anchor="middle" font-family="var(--font-mono)" font-weight="700" font-size="16" fill="var(--accent)">N<tspan baseline-shift="sub" font-size="12">f</tspan> = N<tspan baseline-shift="sub" font-size="12">init</tspan>(x*) + N<tspan baseline-shift="sub" font-size="12">LEFM</tspan></text>
-                </g>
-
-                <!-- Stage 3: Runtime GP Composition & Active Learning -->
-                <g class="fragment" data-fragment-index="2">
-                  <g fill="none" stroke="var(--obj3)" stroke-width="1.5" marker-end="url(#flowArrow3)" style="color:var(--obj3)">
-                    <line x1="270" y1="334" x2="270" y2="368"/>
-                  </g>
-
-                  <rect x="50" y="372" width="440" height="52" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="2"/>
-                  <text x="270" y="394" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="16" fill="var(--text)">Runtime Composition of GP Surrogates</text>
-                  <text x="270" y="413" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--obj3)">Hierarchical active learning (Bastiani &amp; Merrell)</text>
-                </g>
-
-                <!-- Active Learning feedback loop -->
-                <g class="fragment" data-fragment-index="3" style="color:var(--obj3)">
-                  <path d="M 490,398 C 530,398 530,210 512,210" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#flowArrow3)"/>
-                  <text x="526" y="300" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--obj3)" transform="rotate(90 526 300)">ACTIVE SAMPLING</text>
-                </g>
-
-                <!-- Stage 4: Millions of Cheap Evaluations to Full Posterior -->
-                <g class="fragment" data-fragment-index="3">
-                  <g fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#flowArrow3)" style="color:var(--accent)">
-                    <line x1="270" y1="424" x2="270" y2="456"/>
-                  </g>
-
-                  <rect x="40" y="460" width="460" height="48" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
-                  <text x="270" y="490" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="19" fill="var(--accent)">Full Posterior of Total Part Life N<tspan baseline-shift="sub" font-size="13">f</tspan> (&le; 12 h)</text>
-                </g>
-              </svg>
-            </div>
-          </div>
+          <div class="obj-footer" style="padding-top:4px; font-size:13.5px; text-align:center;">UQ active-learning framework developed with CS PhD student <b>Zak Bastiani</b></div>
         </div>
         <div class="slide-num"></div>
       </div>
