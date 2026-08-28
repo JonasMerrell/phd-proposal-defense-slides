@@ -238,9 +238,9 @@
         <div class="decomp-wrap">
           <div class="term-labels">
             <span class="term-chip ellipse">Embedded ellipse &middot; known</span>
-            <span class="term-chip fw fragment" data-fragment-index="1">Finite width</span>
-            <span class="term-chip m fragment" data-fragment-index="2">Aspect ratio</span>
-            <span class="term-chip g fragment" data-fragment-index="3">Free surface</span>
+            <span class="term-chip fw fragment" data-fragment-index="2">Finite width</span>
+            <span class="term-chip m fragment" data-fragment-index="3">Aspect ratio</span>
+            <span class="term-chip g fragment" data-fragment-index="4">Free surface</span>
           </div>
           <div class="decomp-diagram">
             <svg viewBox="0 -100 1100 380" role="img" aria-label="Four-panel diagram: an embedded elliptical crack in an infinite body, then a finite-width plate isolating the f-w correction at a single point, then the same plate isolating the M aspect-ratio correction, then the full crack front isolating the g free-surface correction, each labeled above with its term of K = sigma times square root of pi l over Q, times f-w, times M, times g">
@@ -248,22 +248,56 @@
                 <marker id="declarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                   <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
                 </marker>
+                <style>
+                  .panel1-ellipse-layer {
+                    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+                    transform-origin: 120px 110px;
+                  }
+                  .panel1-semicircle-layer {
+                    opacity: 0;
+                    transform: scale(0.94);
+                    transform-origin: 120px 88px;
+                    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+                    pointer-events: none;
+                  }
+                  .panel1-semicircle-layer.visible,
+                  .panel1-group.active .panel1-semicircle-layer {
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                    transform: scale(1) !important;
+                    pointer-events: auto;
+                  }
+                  .panel1-group:has(.panel1-semicircle-layer.visible) .panel1-ellipse-layer,
+                  .panel1-group.active .panel1-ellipse-layer {
+                    opacity: 0;
+                    transform: scale(1.06);
+                    pointer-events: none;
+                  }
+                  @keyframes purpleGlowPulse2D {
+                    0%, 100% { transform: scale(1); opacity: 0.85; }
+                    50% { transform: scale(1.6); opacity: 0.2; }
+                  }
+                  .purple-glow-2d {
+                    transform-origin: 120px 88px;
+                    animation: purpleGlowPulse2D 2s infinite ease-in-out;
+                  }
+                </style>
               </defs>
 
               <foreignObject x="10" y="-90" width="220" height="85">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--term-ellipse);">K = \sigma\sqrt{\dfrac{\pi l}{Q}}</div>
               </foreignObject>
-              <foreignObject class="fragment" data-fragment-index="1" x="290" y="-90" width="220" height="85">
+              <foreignObject class="fragment" data-fragment-index="2" x="290" y="-90" width="220" height="85">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--obj1);">\times\, f_w(c/b,\ a/t)</div>
               </foreignObject>
-              <foreignObject class="fragment" data-fragment-index="2" x="570" y="-90" width="220" height="85">
+              <foreignObject class="fragment" data-fragment-index="3" x="570" y="-90" width="220" height="85">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--term-m);">\times\, M(a/c,\ a/t)</div>
               </foreignObject>
-              <foreignObject class="fragment" data-fragment-index="3" x="825" y="-90" width="270" height="85">
+              <foreignObject class="fragment" data-fragment-index="4" x="825" y="-90" width="270" height="85">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="ktx" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:24px; white-space:nowrap; color:var(--term-g);">\times\, g(a/c,\ a/t,\ \phi)</div>
               </foreignObject>
 
-              <g class="fragment" data-fragment-index="3" style="color:var(--text-dim)">
+              <g class="fragment" data-fragment-index="4" style="color:var(--text-dim)">
                 <rect x="280" y="15" width="795" height="248" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/>
                 <text x="677" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="1" fill="currentColor">BOUNDARY CORRECTION TERM = f&#119908; &middot; M &middot; g</text>
               </g>
@@ -428,47 +462,18 @@
                 </g>
               </g>
 
-              <!-- ==================== 2D PANEL 1: EMBEDDED ELLIPSE -> SEMI-CIRCLE CRACK ANIMATION ==================== -->
-              <g style="color:var(--term-ellipse)">
-                <defs>
-                  <style>
-                    @keyframes morphPanel1Ellipse {
-                      0%, 38% { opacity: 1; pointer-events: auto; }
-                      48%, 88% { opacity: 0; pointer-events: none; }
-                      98%, 100% { opacity: 1; pointer-events: auto; }
-                    }
-                    @keyframes morphPanel1Semicircle {
-                      0%, 38% { opacity: 0; pointer-events: none; }
-                      48%, 88% { opacity: 1; pointer-events: auto; }
-                      98%, 100% { opacity: 0; pointer-events: none; }
-                    }
-                    @keyframes glowPulse2D {
-                      0%, 100% { transform: scale(1); opacity: 0.85; }
-                      50% { transform: scale(1.6); opacity: 0.2; }
-                    }
-                    .anim-panel1-ellipse {
-                      animation: morphPanel1Ellipse 7s infinite ease-in-out;
-                    }
-                    .anim-panel1-semicircle {
-                      animation: morphPanel1Semicircle 7s infinite ease-in-out;
-                    }
-                    .purple-glow-2d {
-                      transform-origin: 120px 88px;
-                      animation: glowPulse2D 2s infinite ease-in-out;
-                    }
-                  </style>
-                </defs>
-
-                <!-- State 1: 2D Embedded Ellipse in Infinite Body -->
-                <g class="anim-panel1-ellipse">
+              <!-- ==================== 2D PANEL 1: EMBEDDED ELLIPSE -> SEMI-CIRCLE CRACK (CLICK / FRAGMENT DRIVEN) ==================== -->
+              <g class="panel1-group" style="color:var(--term-ellipse); cursor:pointer;" onclick="this.classList.toggle('active')">
+                <!-- State 1: 2D Embedded Ellipse in Infinite Body (Initial State) -->
+                <g class="panel1-ellipse-layer">
                   <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
                   <ellipse cx="120" cy="110" rx="55" ry="17" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
                   <text x="120" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Embedded ellipse</text>
                   <text x="120" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">infinite 3D body</text>
                 </g>
 
-                <!-- State 2: 2D Semi-Circular Crack in Infinite Plate with Purple Dot at Deepest Point -->
-                <g class="anim-panel1-semicircle">
+                <!-- State 2: 2D Semi-Circular Crack in Infinite Plate with Purple Dot (Animates in on Fragment 1 Click) -->
+                <g class="fragment panel1-semicircle-layer" data-fragment-index="1">
                   <!-- Plate boundary with top solid free surface line -->
                   <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
                   <line x1="25" y1="50" x2="215" y2="50" stroke="currentColor" stroke-width="2.4"/>
@@ -485,7 +490,7 @@
                 </g>
               </g>
 
-              <g class="fragment" data-fragment-index="1" style="color:var(--obj1)">
+              <g class="fragment" data-fragment-index="2" style="color:var(--obj1)">
                 <line x1="220" y1="110" x2="298" y2="110" stroke="currentColor" stroke-width="1.6" marker-end="url(#declarrow)"/>
                 <rect x="305" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
                 <path d="M365,50 A35,32 0 0,0 435,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
@@ -494,7 +499,7 @@
                 <text x="400" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">a/c=1 &middot; &#966;=&#960;/2</text>
               </g>
 
-              <g class="fragment" data-fragment-index="2" style="color:var(--term-m)">
+              <g class="fragment" data-fragment-index="3" style="color:var(--term-m)">
                 <line x1="500" y1="110" x2="578" y2="110" stroke="currentColor" stroke-width="1.6" marker-end="url(#declarrow)"/>
                 <rect x="585" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
                 <path d="M635,50 A45,26 0 0,0 725,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
@@ -503,7 +508,7 @@
                 <text x="680" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">a/c varies &middot; &#966;=&#960;/2</text>
               </g>
 
-              <g class="fragment" data-fragment-index="3" style="color:var(--term-g)">
+              <g class="fragment" data-fragment-index="4" style="color:var(--term-g)">
                 <line x1="780" y1="110" x2="858" y2="110" stroke="currentColor" stroke-width="1.6" marker-end="url(#declarrow)"/>
                 <rect x="865" y="50" width="190" height="120" fill="var(--surface-2)" stroke="var(--rule)"/>
                 <path d="M915,50 A45,26 0 0,0 1005,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="2.5"/>
