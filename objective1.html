@@ -334,7 +334,7 @@
                   <text x="0" y="-140" text-anchor="middle" font-family="var(--font-body)" font-size="22" font-weight="700" fill="var(--obj1)">Finite Plate Surface Crack</text>
                   <text x="0" y="-118" text-anchor="middle" font-family="var(--font-mono)" font-size="13.5" font-weight="600" fill="var(--text-dim)">Real Geometry &middot; Finite Width (2b) &amp; Thickness (t)</text>
 
-                  <!-- Top tension arrows -->
+                  <!-- Top tension arrows (Mode I vertical loading sigma) -->
                   <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#declarrow)">
                     <line x1="-80" y1="-65" x2="-80" y2="-95"/>
                     <line x1="-25" y1="-65" x2="-25" y2="-95"/>
@@ -344,46 +344,64 @@
                   <text x="0" y="-100" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="18" font-weight="700" fill="var(--text)">&sigma;</text>
 
                   <!-- 3D Finite Solid Block -->
-                  <!-- Top face -->
-                  <polygon points="-110,-38 25,-75 120,-36 -15,0" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
-                  <!-- Back side / thickness edge -->
-                  <polygon points="25,-75 120,-36 120,34 25,-6" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
-                  <!-- Front face -->
-                  <polygon points="-110,-38 -15,0 -15,70 -110,32" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
-                  <!-- Right side -->
-                  <polygon points="-15,0 120,-36 120,34 -15,70" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
-
+                  <!-- Top face (y = -40 to -80) -->
+                  <polygon points="-110,-40 -10,0 100,-40 0,-80" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+                  
                   <!-- Thickness Dimension (t) on Top Face -->
                   <g stroke="#475569" stroke-width="1.4">
-                    <line x1="29" y1="-78" x2="124" y2="-39"/>
-                    <line x1="25" y1="-82" x2="33" y2="-74"/>
-                    <line x1="120" y1="-43" x2="128" y2="-35"/>
+                    <line x1="3" y1="-83" x2="103" y2="-43"/>
+                    <line x1="0" y1="-87" x2="8" y2="-79"/>
+                    <line x1="99" y1="-47" x2="107" y2="-39"/>
                   </g>
-                  <text x="86" y="-62" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">t</text>
+                  <text x="68" y="-68" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">t</text>
+
+                  <!-- Right side face -->
+                  <polygon points="-10,0 100,-40 100,30 -10,70" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+
+                  <!-- Back/Bottom ghosted outline -->
+                  <polygon points="-110,30 -110,-40 0,-80 100,-40 100,30 0,70" fill="#f8fafc" fill-opacity="0.3" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+
+                  <!-- Horizontal Mid-Plane (Crack Plane normal to loading sigma) -->
+                  <polygon points="-110,-5 -10,35 100,-5 0,-45" fill="rgba(220,38,38,0.06)" stroke="rgba(220,38,38,0.3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+                  <!-- Semi-Elliptical Surface Crack on the horizontal mid-plane (Normal to sigma) -->
+                  <path d="M -85,5 Q -40,-16 -15,0 Q -10,12 -35,25 Z" fill="rgba(220, 38, 38, 0.45)" stroke="#dc2626" stroke-width="2.4"/>
+
+                  <!-- Front face lower section (below crack plane) -->
+                  <polygon points="-110,-5 -10,35 -10,70 -110,30" fill="#f8fafc" fill-opacity="0.88" stroke="#334155" stroke-width="1.6"/>
+                  
+                  <!-- Front face upper section (above crack plane) -->
+                  <polygon points="-110,-40 -10,0 -10,34 -35,24 -85,4 -110,-6" fill="#f8fafc" fill-opacity="0.88" stroke="#334155" stroke-width="1.6"/>
+
+                  <!-- Crack mouth opening on front face (length 2c) -->
+                  <line x1="-85" y1="4" x2="-35" y2="24" stroke="#dc2626" stroke-width="2.6"/>
+                  <circle cx="-85" cy="4" r="2.8" fill="#dc2626"/>
+                  <circle cx="-35" cy="24" r="2.8" fill="#dc2626"/>
+
+                  <!-- 2c dimension line -->
+                  <g stroke="#dc2626" stroke-width="1.3">
+                    <line x1="-90" y1="10" x2="-40" y2="30"/>
+                    <line x1="-93" y1="7" x2="-87" y2="13"/>
+                    <line x1="-43" y1="27" x2="-37" y2="33"/>
+                  </g>
+                  <text x="-68" y="27" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="#dc2626">2c</text>
+
+                  <!-- Depth a dimension line (from front mouth center to deepest point) -->
+                  <line x1="-60" y1="14" x2="-15" y2="0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <circle cx="-15" cy="0" r="3" fill="#dc2626"/>
+                  <text x="-30" y="3" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="#dc2626">depth a</text>
+
+                  <!-- Parametric angle phi indication along horizontal crack front -->
+                  <path d="M -70,2 Q -50,-8 -25,-3" fill="none" stroke="var(--term-g)" stroke-width="2" stroke-dasharray="2 2"/>
+                  <text x="-45" y="-12" font-family="var(--font-body)" font-style="italic" font-size="13" font-weight="700" fill="var(--term-g)">&phi;</text>
 
                   <!-- Width Dimension (2b) on Front Face -->
                   <g stroke="#475569" stroke-width="1.4">
-                    <line x1="-110" y1="38" x2="-15" y2="76"/>
+                    <line x1="-110" y1="38" x2="-10" y2="78"/>
                     <line x1="-114" y1="34" x2="-106" y2="42"/>
-                    <line x1="-19" y1="72" x2="-11" y2="80"/>
+                    <line x1="-14" y1="74" x2="-6" y2="82"/>
                   </g>
-                  <text x="-70" y="66" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">2b</text>
-
-                  <!-- 3D Semi-Elliptical Surface Crack on Top Front Edge -->
-                  <!-- Crack mouth on top face (half ellipse) -->
-                  <path d="M -85,-29 Q -62,-19 -39,-8" fill="none" stroke="var(--term-ellipse)" stroke-width="1.8" stroke-dasharray="3 2"/>
-                  <!-- Crack shape penetrating down the front surface -->
-                  <path d="M -85,-29 Q -80,14 -62,22 Q -44,14 -39,-8 Z" fill="rgba(220, 38, 38, 0.40)" stroke="#dc2626" stroke-width="2.4"/>
-
-                  <!-- Crack depth a & surface length 2c labels -->
-                  <circle cx="-62" cy="22" r="3" fill="#dc2626"/>
-                  <text x="-62" y="38" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="#dc2626">depth a</text>
-                  
-                  <text x="-90" y="-14" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="#dc2626">2c</text>
-
-                  <!-- Parametric angle phi indication along crack front -->
-                  <path d="M -48,0 Q -53,10 -59,16" fill="none" stroke="var(--term-g)" stroke-width="2" stroke-dasharray="2 2"/>
-                  <text x="-43" y="11" font-family="var(--font-body)" font-style="italic" font-size="13" font-weight="700" fill="var(--term-g)">&phi;</text>
+                  <text x="-65" y="68" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">2b</text>
 
                   <!-- Bottom tension arrows -->
                   <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#declarrow)">
