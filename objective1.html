@@ -268,6 +268,143 @@
                 <text x="677" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="1" fill="currentColor">BOUNDARY CORRECTION TERM = f&#119908; &middot; M &middot; g</text>
               </g>
 
+              <!-- 3D Previews (Visible on initial slide entry / Fragment 0, fades out when Fragment 1 appears) -->
+              <g class="fragment fade-out" data-fragment-index="1">
+                <!-- Background Container Card spanning the empty right space -->
+                <rect x="260" y="20" width="815" height="245" rx="8" fill="var(--surface-1)" stroke="var(--rule)" stroke-width="1.2"/>
+                
+                <!-- Header Label above the 3D comparisons -->
+                <rect x="280" y="32" width="775" height="24" rx="4" fill="var(--surface-2)"/>
+                <text x="667" y="48" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)" letter-spacing="0.8">
+                  3D GEOMETRY COMPARISON &middot; IDEALIZED EIGENSOLUTION vs. FINITE BOUNDARIES
+                </text>
+
+                <!-- ==================== LEFT 3D FIGURE: EMBEDDED ELLIPSE IN INFINITE BODY ==================== -->
+                <g transform="translate(285, 65)">
+                  <!-- Subcard background -->
+                  <rect x="0" y="0" width="365" height="188" rx="6" fill="#ffffff" stroke="var(--term-ellipse)" stroke-width="1.4"/>
+                  <text x="182.5" y="20" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--term-ellipse)">1. Embedded Elliptical Crack</text>
+                  <text x="182.5" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)">Infinite 3D Body &middot; Exact Analytical SIF</text>
+
+                  <!-- 3D Infinite Block (Dashed translucent walls representing infinite boundaries) -->
+                  <g transform="translate(182.5, 110)">
+                    <!-- Top tension arrows -->
+                    <g stroke="#475569" stroke-width="1.3" fill="none" marker-end="url(#declarrow)">
+                      <line x1="-55" y1="-50" x2="-55" y2="-68"/>
+                      <line x1="0" y1="-50" x2="0" y2="-68"/>
+                      <line x1="55" y1="-50" x2="55" y2="-68"/>
+                    </g>
+                    <text x="0" y="-72" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" fill="var(--text)">&sigma;</text>
+
+                    <!-- Infinite/translucent block outline (dashed) -->
+                    <polygon points="-70,-28 20,-55 85,-23 -5,4" fill="#f1f5f9" fill-opacity="0.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+                    <polygon points="-70,-28 -5,4 -5,50 -70,18" fill="#e2e8f0" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+                    <polygon points="-5,4 85,-23 85,23 -5,50" fill="#cbd5e1" fill-opacity="0.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+
+                    <!-- Horizontal Mid-Crack Plane (Translucent blue) -->
+                    <polygon points="-60,-9 15,-32 70,-9 -5,14" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.3)" stroke-width="1" stroke-dasharray="2 2"/>
+
+                    <!-- Embedded 3D Elliptical Crack -->
+                    <ellipse cx="5" cy="-7" rx="42" ry="15" fill="rgba(37, 99, 235, 0.28)" stroke="var(--term-ellipse)" stroke-width="2" transform="rotate(-12, 5, -7)"/>
+                    
+                    <!-- Major axis 2c -->
+                    <line x1="-32" y1="0" x2="42" y2="-14" stroke="var(--term-ellipse)" stroke-width="1.3" stroke-dasharray="2 2"/>
+                    <circle cx="-32" cy="0" r="2.2" fill="var(--term-ellipse)"/>
+                    <circle cx="42" cy="-14" r="2.2" fill="var(--term-ellipse)"/>
+                    <text x="14" y="-16" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--term-ellipse)">2c</text>
+
+                    <!-- Minor axis 2a -->
+                    <line x1="2" y1="-21" x2="8" y2="7" stroke="var(--term-ellipse)" stroke-width="1.3" stroke-dasharray="2 2"/>
+                    <circle cx="2" cy="-21" r="2" fill="var(--term-ellipse)"/>
+                    <circle cx="8" cy="7" r="2" fill="var(--term-ellipse)"/>
+                    <text x="13" y="5" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--term-ellipse)">2a</text>
+
+                    <!-- Bottom tension arrows -->
+                    <g stroke="#475569" stroke-width="1.3" fill="none" marker-end="url(#declarrow)">
+                      <line x1="-55" y1="42" x2="-55" y2="60"/>
+                      <line x1="0" y1="42" x2="0" y2="60"/>
+                      <line x1="55" y1="42" x2="55" y2="60"/>
+                    </g>
+                    <text x="0" y="73" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" fill="var(--text)">&sigma;</text>
+                  </g>
+                </g>
+
+                <!-- Transition Arrow between the 3D models -->
+                <g transform="translate(665, 155)" stroke="var(--accent)" stroke-width="2" fill="none">
+                  <path d="M -10,0 L 10,0" marker-end="url(#declarrow)"/>
+                  <text x="0" y="-10" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">+ BOUNDARIES</text>
+                </g>
+
+                <!-- ==================== RIGHT 3D FIGURE: SURFACE CRACK IN FINITE PLATE ==================== -->
+                <g transform="translate(685, 65)">
+                  <!-- Subcard background -->
+                  <rect x="0" y="0" width="365" height="188" rx="6" fill="#ffffff" stroke="var(--obj1)" stroke-width="1.4"/>
+                  <text x="182.5" y="20" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--obj1)">2. Finite Plate Surface Crack</text>
+                  <text x="182.5" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)">Real Geometry &middot; Finite Width (2b) &amp; Thickness (t)</text>
+
+                  <!-- 3D Finite Plate with Surface Crack -->
+                  <g transform="translate(182.5, 110)">
+                    <!-- Top tension arrows -->
+                    <g stroke="#475569" stroke-width="1.3" fill="none" marker-end="url(#declarrow)">
+                      <line x1="-55" y1="-50" x2="-55" y2="-68"/>
+                      <line x1="0" y1="-50" x2="0" y2="-68"/>
+                      <line x1="55" y1="-50" x2="55" y2="-68"/>
+                    </g>
+                    <text x="0" y="-72" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" fill="var(--text)">&sigma;</text>
+
+                    <!-- 3D Finite Solid Block -->
+                    <!-- Top face -->
+                    <polygon points="-75,-27 15,-52 80,-25 -10,0" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>
+                    <!-- Back side / thickness edge -->
+                    <polygon points="15,-52 80,-25 80,22 15,-5" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+                    <!-- Front face -->
+                    <polygon points="-75,-27 -10,0 -10,48 -75,21" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
+                    <!-- Right side -->
+                    <polygon points="-10,0 80,-25 80,22 -10,48" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>
+
+                    <!-- Thickness Dimension (t) on Top Face -->
+                    <g stroke="#64748b" stroke-width="1.1">
+                      <line x1="18" y1="-54" x2="83" y2="-27"/>
+                      <line x1="15" y1="-57" x2="21" y2="-51"/>
+                      <line x1="80" y1="-30" x2="86" y2="-24"/>
+                    </g>
+                    <text x="56" y="-43" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#475569">t</text>
+
+                    <!-- Width Dimension (2b) on Front Face -->
+                    <g stroke="#64748b" stroke-width="1.1">
+                      <line x1="-75" y1="26" x2="-10" y2="53"/>
+                      <line x1="-78" y1="23" x2="-72" y2="29"/>
+                      <line x1="-13" y1="50" x2="-7" y2="56"/>
+                    </g>
+                    <text x="-48" y="45" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#475569">2b</text>
+
+                    <!-- 3D Semi-Elliptical Surface Crack on Top Front Edge -->
+                    <!-- Crack mouth on top face (half ellipse) -->
+                    <path d="M -58,-21 Q -42,-14 -26,-6" fill="none" stroke="var(--term-ellipse)" stroke-width="1.4" stroke-dasharray="2 2"/>
+                    <!-- Crack shape penetrating down the front surface -->
+                    <path d="M -58,-21 Q -54,9 -42,15 Q -30,9 -26,-6 Z" fill="rgba(220, 38, 38, 0.35)" stroke="#dc2626" stroke-width="1.8"/>
+
+                    <!-- Crack depth a & surface length 2c labels -->
+                    <circle cx="-42" cy="15" r="2.2" fill="#dc2626"/>
+                    <text x="-42" y="27" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#dc2626">depth a</text>
+                    
+                    <text x="-62" y="-10" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#dc2626">2c</text>
+
+                    <!-- Parametric angle phi indication along crack front -->
+                    <path d="M -32,-1 Q -36,7 -40,11" fill="none" stroke="var(--term-g)" stroke-width="1.6" stroke-dasharray="1.5 1.5"/>
+                    <text x="-29" y="8" font-family="var(--font-body)" font-style="italic" font-size="11" font-weight="700" fill="var(--term-g)">&phi;</text>
+
+                    <!-- Bottom tension arrows -->
+                    <g stroke="#475569" stroke-width="1.3" fill="none" marker-end="url(#declarrow)">
+                      <line x1="-55" y1="42" x2="-55" y2="60"/>
+                      <line x1="0" y1="42" x2="0" y2="60"/>
+                      <line x1="55" y1="42" x2="55" y2="60"/>
+                    </g>
+                    <text x="0" y="73" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="14" fill="var(--text)">&sigma;</text>
+                  </g>
+                </g>
+              </g>
+
               <g style="color:var(--term-ellipse)">
                 <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
                 <ellipse cx="120" cy="110" rx="55" ry="17" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
