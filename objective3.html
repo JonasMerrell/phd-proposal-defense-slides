@@ -693,9 +693,9 @@
         <span class="tick-bl"></span><span class="tick-br"></span>
         <div class="eyebrow obj3">OBJECTIVE 3 &middot; UNIFIED FRAMEWORK<span class="rule"></span></div>
         <h2 class="h-title">End-to-End Multi-Scale Life &amp; Active-Learning UQ</h2>
-        <div class="obj-body" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; gap: 10px;">
-          <div class="diagram-wrap" style="width:100%; max-width:1120px; display:flex; justify-content:center;">
-            <svg viewBox="0 0 1140 360" style="width:100%; height:auto; display:block;" role="img" aria-label="Comprehensive left-to-right flowchart of the multi-scale life and active-learning UQ pipeline: hotspot identification, multi-scale physics, runtime GP surrogate composition, and full part life posterior">
+        <div class="obj-body" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; gap: 6px;">
+          <div class="diagram-wrap" style="width:100%; max-width:1160px; display:flex; justify-content:center;">
+            <svg viewBox="0 0 1180 375" style="width:100%; height:auto; display:block;" role="img" aria-label="Complete multi-scale life and active learning flowchart: part geometry, microstructure, defects, part FE global stress, candidate locations, kappa field, Glinka energy matching, Wp, N_init, SIF surrogate N_LEFM, runtime GP composition, and full total part life posterior">
               <defs>
                 <marker id="flowArrowH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                   <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -714,84 +714,155 @@
                 </marker>
               </defs>
 
-              <!-- Stage 1: Part-Scale Hotspots & Parallel Elastic Solves -->
+              <!-- ==================== COLUMN 1: INPUTS (Fragment 0) ==================== -->
               <g class="fragment" data-fragment-index="0">
-                <rect x="20" y="65" width="220" height="48" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
-                <text x="130" y="95" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Part-Scale FE</text>
+                <text x="92" y="40" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--text-dim)" letter-spacing="0.8">1. INPUTS</text>
 
-                <rect x="20" y="138" width="220" height="48" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
-                <text x="130" y="168" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="16" fill="var(--text)">Defect Population</text>
+                <!-- Part Geometry -->
+                <rect x="20" y="52" width="145" height="42" rx="4" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
+                <text x="92" y="78" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="14" fill="var(--text)">Part Geometry</text>
 
-                <g fill="none" stroke="var(--text-dim)" stroke-width="1.5" style="color:var(--text-dim)">
-                  <line x1="80" y1="113" x2="105" y2="222"/>
-                  <line x1="180" y1="186" x2="155" y2="222" marker-end="url(#flowArrowH)"/>
-                </g>
+                <!-- Defect Info -->
+                <rect x="20" y="134" width="145" height="42" rx="4" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
+                <text x="92" y="160" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="14" fill="var(--text)">Defect Population</text>
 
-                <rect x="20" y="226" width="220" height="58" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.6"/>
-                <text x="130" y="250" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="15" fill="var(--text)">Candidate Hotspots</text>
-                <text x="130" y="269" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--obj3)">Parallel &kappa;(x*) solves</text>
+                <!-- Microstructure Info -->
+                <rect x="20" y="270" width="145" height="42" rx="4" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
+                <text x="92" y="296" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="13.5" fill="var(--text)">Microstructure Info</text>
               </g>
 
-              <!-- Stage 2: Multi-Scale Physics Pipeline -->
+              <!-- ==================== COLUMN 2: SCREENING & HOTSPOTS (Fragment 0) ==================== -->
+              <g class="fragment" data-fragment-index="0">
+                <text x="282" y="40" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--text-dim)" letter-spacing="0.8">2. SCREENING</text>
+
+                <!-- Part-scale FE -->
+                <line x1="165" y1="73" x2="193" y2="73" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#flowArrowH)"/>
+                <rect x="195" y="52" width="175" height="42" rx="4" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.4"/>
+                <text x="282" y="78" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="14" fill="var(--text)">Part-Scale FE</text>
+
+                <!-- Global Stress badge on vertical connecting arrow -->
+                <line x1="282" y1="94" x2="282" y2="130" stroke="var(--obj3)" stroke-width="1.5" marker-end="url(#flowArrowObj3)"/>
+                <rect x="233" y="103" width="98" height="18" rx="3" fill="var(--surface-1)" stroke="var(--obj3)" stroke-width="1"/>
+                <text x="282" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--obj3)">Global Stress &sigma;</text>
+
+                <!-- Candidate Locations -->
+                <line x1="165" y1="155" x2="193" y2="155" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#flowArrowH)"/>
+                <rect x="195" y="132" width="175" height="50" rx="4" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="1.6"/>
+                <text x="282" y="153" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="13.5" fill="var(--text)">Candidate Locations</text>
+                <text x="282" y="171" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--obj3)">Screened Hotspots (x*)</text>
+              </g>
+
+              <!-- ==================== COLUMN 3: MULTI-SCALE PHYSICS SURROGATES (Fragment 1) ==================== -->
               <g class="fragment" data-fragment-index="1">
-                <path d="M 240,255 C 265,255 265,99 292,99" fill="none" stroke="var(--obj2)" stroke-width="1.6" marker-end="url(#flowArrowObj2)"/>
-                <path d="M 240,255 C 265,255 265,197 292,197" fill="none" stroke="var(--obj1)" stroke-width="1.6" marker-end="url(#flowArrowObj1)"/>
+                <text x=\"567\" y=\"40\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--text-dim)\" letter-spacing=\"0.8\">3. PHYSICS SURROGATES</text>
 
-                <rect x="295" y="65" width="240" height="68" fill="var(--surface-2)" stroke="var(--obj2)" stroke-width="1.6"/>
-                <text x="415" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj2)">OBJECTIVE 2</text>
-                <text x="415" y="108" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="15" fill="var(--text)">Initiation: <tspan font-family="var(--font-mono)" fill="var(--obj2)">N<tspan baseline-shift="sub" font-size="11">init</tspan>(x*)</tspan></text>
-                <text x="415" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)">Single-crystal CP surrogate</text>
+                <!-- Connecting arrows into Objective 2 -->
+                <path d=\"M 370,157 C 390,157 390,96 408,96\" fill=\"none\" stroke=\"var(--obj2)\" stroke-width=\"1.6\" marker-end=\"url(#flowArrowObj2)\"/>
+                <path d=\"M 165,291 C 390,291 390,128 408,128\" fill=\"none\" stroke=\"var(--obj2)\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\" marker-end=\"url(#flowArrowObj2)\"/>
 
-                <rect x="295" y="163" width="240" height="68" fill="var(--surface-2)" stroke="var(--obj1)" stroke-width="1.6"/>
-                <text x="415" y="186" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj1)">OBJECTIVE 1</text>
-                <text x="415" y="206" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="15" fill="var(--text)">Growth: <tspan font-family="var(--font-mono)" fill="var(--obj1)">N<tspan baseline-shift="sub" font-size="11">LEFM</tspan></tspan></text>
-                <text x="415" y="222" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-dim)">SIF closed-form surrogate</text>
+                <!-- OBJECTIVE 2 CARD: Initiation -->
+                <rect x=\"410\" y=\"52\" width=\"315\" height=\"126\" rx=\"5\" fill=\"var(--surface-2)\" stroke=\"var(--obj2)\" stroke-width=\"1.6\"/>
+                <text x=\"425\" y=\"70\" font-family=\"var(--font-mono)\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--obj2)\">OBJECTIVE 2 &middot; INITIATION</text>
 
-                <g fill="none" stroke="var(--accent)" stroke-width="1.5">
-                  <line x1="415" y1="133" x2="415" y2="147"/>
-                  <line x1="415" y1="231" x2="415" y2="247"/>
-                </g>
-                <rect x="295" y="251" width="240" height="48" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
-                <text x="415" y="281" text-anchor="middle" font-family="var(--font-mono)" font-weight="700" font-size="15.5" fill="var(--accent)">N<tspan baseline-shift="sub" font-size="11">f</tspan> = N<tspan baseline-shift="sub" font-size="11">init</tspan>(x*) + N<tspan baseline-shift="sub" font-size="11">LEFM</tspan></text>
+                <!-- Step A: Fast FE kappa field -->
+                <rect x=\"422\" y=\"79\" width=\"80\" height=\"44\" rx=\"3\" fill=\"var(--surface-1)\" stroke=\"var(--obj2)\" stroke-width=\"1\"/>
+                <text x=\"462\" y=\"98\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-weight=\"600\" font-size=\"12\" fill=\"var(--text)\">&kappa;(x*) Field</text>
+                <text x=\"462\" y=\"113\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"9.5\" fill=\"var(--text-dim)\">Fast Elastic FE</text>
+
+                <line x1=\"502\" y1=\"101\" x2=\"518\" y2=\"101\" stroke=\"var(--obj2)\" stroke-width=\"1.4\" marker-end=\"url(#flowArrowObj2)\"/>
+
+                <!-- Step B: Glinka Energy Matching -> Wp -->
+                <rect x=\"520\" y=\"79\" width=\"98\" height=\"44\" rx=\"3\" fill=\"var(--surface-1)\" stroke=\"var(--obj2)\" stroke-width=\"1\"/>
+                <text x=\"569\" y=\"97\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-weight=\"600\" font-size=\"11.5\" fill=\"var(--text)\">Glinka Matching</text>
+                <text x=\"569\" y=\"113\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-weight=\"700\" font-size=\"10.5\" fill=\"var(--obj2)\">&rarr; W<tspan baseline-shift=\"super\" font-size=\"8\">p</tspan> (Energy)</text>
+
+                <line x1=\"618\" y1=\"101\" x2=\"632\" y2=\"101\" stroke=\"var(--obj2)\" stroke-width=\"1.4\" marker-end=\"url(#flowArrowObj2)\"/>
+
+                <!-- Step C: N_init -->
+                <rect x=\"634\" y=\"79\" width=\"80\" height=\"44\" rx=\"3\" fill=\"rgba(13,148,136,0.12)\" stroke=\"var(--obj2)\" stroke-width=\"1.5\"/>
+                <text x=\"674\" y=\"99\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-weight=\"700\" font-size=\"13.5\" fill=\"var(--obj2)\">N<tspan baseline-shift=\"sub\" font-size=\"10\">init</tspan>(x*)</text>
+                <text x=\"674\" y=\"114\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"9\" fill=\"var(--text-dim)\">BSR Model</text>
+
+                <text x=\"567\" y=\"150\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10\" fill=\"var(--text-dim)\">&kappa; notch field &rarr; Glinka energy W<tspan baseline-shift=\"super\" font-size=\"8\">p</tspan> &rarr; N<tspan baseline-shift=\"sub\" font-size=\"8\">init</tspan></text>
+                <text x=\"567\" y=\"166\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"9.5\" fill=\"var(--obj2)\">Microstructure &amp; defect orientation informed</text>
+
+                <!-- OBJECTIVE 1 CARD: Growth -->
+                <!-- Connecting arrow from Defect/Stress into Obj 1 -->
+                <path d=\"M 370,157 C 390,157 390,242 408,242\" fill=\"none\" stroke=\"var(--obj1)\" stroke-width=\"1.6\" marker-end=\"url(#flowArrowObj1)\"/>
+
+                <rect x=\"410\" y=\"195\" width=\"315\" height=\"118\" rx=\"5\" fill=\"var(--surface-2)\" stroke=\"var(--obj1)\" stroke-width=\"1.6\"/>
+                <text x=\"425\" y=\"213\" font-family=\"var(--font-mono)\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--obj1)\">OBJECTIVE 1 &middot; CRACK GROWTH</text>
+
+                <!-- Step A: SIF Surrogate -->
+                <rect x=\"425\" y=\"225\" width=\"125\" height=\"44\" rx=\"3\" fill=\"var(--surface-1)\" stroke=\"var(--obj1)\" stroke-width=\"1\"/>
+                <text x=\"487\" y=\"244\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-weight=\"600\" font-size=\"12\" fill=\"var(--text)\">SIF Surrogate</text>
+                <text x=\"487\" y=\"259\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10\" fill=\"var(--obj1)\">&Delta;K(a, c, &sigma;)</text>
+
+                <line x1=\"550\" y1=\"247\" x2=\"578\" y2=\"247\" stroke=\"var(--obj1)\" stroke-width=\"1.4\" marker-end=\"url(#flowArrowObj1)\"/>
+
+                <!-- Step B: N_LEFM -->
+                <rect x=\"580\" y=\"225\" width=\"134\" height=\"44\" rx=\"3\" fill=\"rgba(2,132,199,0.12)\" stroke=\"var(--obj1)\" stroke-width=\"1.5\"/>
+                <text x=\"647\" y=\"245\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-weight=\"700\" font-size=\"13.5\" fill=\"var(--obj1)\">N<tspan baseline-shift=\"sub\" font-size=\"10\">LEFM</tspan></text>
+                <text x=\"647\" y=\"259\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"9.5\" fill=\"var(--text-dim)\">Paris / NASGRO Law</text>
+
+                <text x=\"567\" y=\"293\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10\" fill=\"var(--text-dim)\">Closed-form SIFs &rarr; rapid cycle integration</text>
               </g>
 
-              <!-- Stage 3: Runtime GP Composition -->
+              <!-- ==================== COLUMN 4: RUNTIME GP COMPOSITION (Fragment 2) ==================== -->
               <g class="fragment" data-fragment-index="2">
-                <g fill="none" stroke="var(--obj3)" stroke-width="1.8">
-                  <path d="M 535,275 C 565,275 565,185 587,185" marker-end="url(#flowArrowObj3)"/>
-                </g>
+                <text x=\"852\" y=\"40\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--text-dim)\" letter-spacing=\"0.8\">4. RUNTIME GP &amp; UQ</text>
 
-                <rect x="590" y="100" width="240" height="165" fill="var(--surface-2)" stroke="var(--obj3)" stroke-width="2.2"/>
-                <text x="710" y="127" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj3)" letter-spacing="0.5">RUNTIME GP COMPOSITION</text>
-                <text x="710" y="153" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="16.5" fill="var(--text)">Surrogate Composition</text>
-                <text x="710" y="175" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="var(--text-dim)">Trained at runtime</text>
-                <line x1="620" y1="191" x2="800" y2="191" stroke="var(--rule)" stroke-dasharray="3 3"/>
-                <text x="710" y="217" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--obj3)">Hierarchical active learning</text>
-                <text x="710" y="239" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="var(--obj3)">(Bastiani &amp; Merrell)</text>
+                <!-- Converging physics arrows into GP -->
+                <path d=\"M 725,101 C 742,101 742,150 758,150\" fill=\"none\" stroke=\"var(--obj2)\" stroke-width=\"1.5\" marker-end=\"url(#flowArrowObj2)\"/>
+                <path d=\"M 725,247 C 742,247 742,200 758,200\" fill=\"none\" stroke=\"var(--obj1)\" stroke-width=\"1.5\" marker-end=\"url(#flowArrowObj1)\"/>
+
+                <rect x=\"760\" y=\"52\" width=\"185\" height=\"261\" rx=\"6\" fill=\"var(--surface-2)\" stroke=\"var(--obj3)\" stroke-width=\"2.2\"/>
+                <text x=\"852\" y=\"77\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--obj3)\" letter-spacing=\"0.5\">RUNTIME GP MODELS</text>
+                <text x=\"852\" y=\"101\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-weight=\"700\" font-size=\"15\" fill=\"var(--text)\">Surrogate</text>
+                <text x=\"852\" y=\"119\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-weight=\"700\" font-size=\"15\" fill=\"var(--text)\">Composition</text>
+                <text x=\"852\" y=\"141\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-size=\"12\" fill=\"var(--text-dim)\">Trained at runtime over</text>
+                <text x=\"852\" y=\"157\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-size=\"12\" fill=\"var(--text-dim)\">fast physics surrogates</text>
+
+                <line x1=\"780\" y1=\"175\" x2=\"925\" y2=\"175\" stroke=\"var(--rule)\" stroke-dasharray=\"3 3\"/>
+
+                <text x=\"852\" y=\"201\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--obj3)\">Hierarchical Active</text>
+                <text x=\"852\" y=\"217\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--obj3)\">Learning Framework</text>
+                <text x=\"852\" y=\"245\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"12\" font-weight=\"700\" fill=\"var(--obj3)\">(Bastiani &amp; Merrell)</text>
               </g>
 
-              <!-- Active Learning Feedback Loop -->
+              <!-- Active Learning Feedback Loop (Fragment 3) -->
               <g class="fragment" data-fragment-index="3" style="color:var(--obj3)">
-                <path d="M 710,100 C 710,25 415,25 415,61" fill="none" stroke="var(--obj3)" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#flowArrowObj3)"/>
-                <rect x="475" y="12" width="170" height="24" rx="4" fill="var(--surface-1)" stroke="var(--obj3)" stroke-width="1"/>
-                <text x="560" y="28" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="800" fill="var(--obj3)">ACTIVE SAMPLING</text>
+                <path d=\"M 852,52 C 852,12 567,12 567,44\" fill=\"none\" stroke=\"var(--obj3)\" stroke-width=\"1.8\" stroke-dasharray=\"4 4\" marker-end=\"url(#flowArrowObj3)\"/>
+                <rect x=\"475\" y=\"2\" width=\"184\" height=\"20\" rx=\"3\" fill=\"var(--surface-1)\" stroke=\"var(--obj3)\" stroke-width=\"1\"/>
+                <text x=\"567\" y=\"16\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"9.5\" font-weight=\"800\" fill=\"var(--obj3)\">ACTIVE SAMPLING (High Uncertainty)</text>
               </g>
 
-              <!-- Stage 4: Millions of Evaluations to Full Posterior -->
+              <!-- ==================== COLUMN 5: FINAL OUTPUT (Fragment 3) ==================== -->
               <g class="fragment" data-fragment-index="3">
-                <line x1="830" y1="182" x2="882" y2="182" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#flowArrowAccent)"/>
+                <text x=\"1070\" y=\"40\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--accent)\" letter-spacing=\"0.8\">5. FINAL OUTPUT</text>
 
-                <rect x="885" y="100" width="230" height="165" rx="8" fill="rgba(37,99,235,0.06)" stroke="var(--accent)" stroke-width="2.5"/>
-                <text x="1000" y="127" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="0.5">CERTIFICATION OUTCOME</text>
-                <text x="1000" y="155" text-anchor="middle" font-family="var(--font-body)" font-weight="800" font-size="18" fill="var(--accent)">Total Part Life N<tspan baseline-shift="sub" font-size="12">f</tspan></text>
-                <text x="1000" y="181" text-anchor="middle" font-family="var(--font-mono)" font-weight="700" font-size="15" fill="var(--text)">Full Posterior Distribution</text>
-                <line x1="915" y1="197" x2="1085" y2="197" stroke="var(--rule)" stroke-dasharray="3 3"/>
-                <text x="1000" y="221" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--text-dim)">&le; 12 h runtime</text>
-                <text x="1000" y="243" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-dim)">Millions of evaluations</text>
+                <!-- Arrow from GP to Final Output -->
+                <line x1=\"945\" y1=\"175\" x2=\"978\" y2=\"175\" stroke=\"var(--accent)\" stroke-width=\"2.4\" marker-end=\"url(#flowArrowAccent)\"/>
+
+                <rect x=\"980\" y=\"52\" width=\"180\" height=\"261\" rx=\"8\" fill=\"rgba(37,99,235,0.06)\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/>
+                <text x=\"1070\" y=\"77\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--accent)\" letter-spacing=\"0.5\">TOTAL PART LIFE</text>
+
+                <!-- Formula Box -->
+                <rect x=\"992\" y=\"93\" width=\"156\" height=\"38\" rx=\"4\" fill=\"var(--surface-1)\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>
+                <text x=\"1070\" y=\"118\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-weight=\"800\" font-size=\"13.5\" fill=\"var(--accent)\">N<tspan baseline-shift=\"sub\" font-size=\"9.5\">f</tspan> = N<tspan baseline-shift=\"sub\" font-size=\"9.5\">init</tspan> + N<tspan baseline-shift=\"sub\" font-size=\"9.5\">LEFM</tspan></text>
+
+                <text x=\"1070\" y=\"156\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-weight=\"700\" font-size=\"14\" fill=\"var(--text)\">Full Posterior</text>
+                <text x=\"1070\" y=\"174\" text-anchor=\"middle\" font-family=\"var(--font-body)\" font-weight=\"700\" font-size=\"14\" fill=\"var(--text)\">Distribution</text>
+
+                <line x1=\"1000\" y1=\"194\" x2=\"1140\" y2=\"194\" stroke=\"var(--rule)\" stroke-dasharray=\"3 3\"/>
+
+                <text x=\"1070\" y=\"220\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">&le; 12 h runtime</text>
+                <text x=\"1070\" y=\"242\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"11\" fill=\"var(--text-dim)\">10&sup6; evaluations</text>
+                <text x=\"1070\" y=\"260\" text-anchor=\"middle\" font-family=\"var(--font-mono)\" font-size=\"10\" fill=\"var(--text-dim)\">Full Risk Quantification</text>
               </g>
             </svg>
           </div>
-          <div class="obj-footer" style="padding-top:6px; font-size:13.5px; text-align:center;">UQ active-learning framework developed with CS PhD student <b>Zak Bastiani</b></div>
+          <div class="obj-footer" style="padding-top:4px; font-size:13.5px; text-align:center;">UQ active-learning framework developed with CS PhD student <b>Zak Bastiani</b></div>
         </div>
         <div class="slide-num"></div>
       </div>
