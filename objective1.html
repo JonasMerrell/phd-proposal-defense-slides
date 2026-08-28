@@ -270,39 +270,13 @@
 
               <!-- 3D Previews (Visible on initial slide entry / Fragment 0, fades out when Fragment 1 appears) -->
               <g class="fragment fade-out" data-fragment-index="1">
-                <!-- Scoped Animation Styles for Embedded Ellipse -> Semi-Circle Morph -->
-                <defs>
-                  <style>
-                    @keyframes morphToSemicircle {
-                      0%, 38% { opacity: 1; pointer-events: auto; }
-                      48%, 88% { opacity: 0; pointer-events: none; }
-                      98%, 100% { opacity: 1; pointer-events: auto; }
-                    }
-                    @keyframes morphFromSemicircle {
-                      0%, 38% { opacity: 0; pointer-events: none; }
-                      48%, 88% { opacity: 1; pointer-events: auto; }
-                      98%, 100% { opacity: 0; pointer-events: none; }
-                    }
-                    @keyframes purpleGlowPulse {
-                      0%, 100% { transform: scale(1); opacity: 0.85; }
-                      50% { transform: scale(1.6); opacity: 0.2; }
-                    }
-                    .morph-embedded {
-                      animation: morphToSemicircle 8s infinite ease-in-out;
-                    }
-                    .morph-semicircle {
-                      animation: morphFromSemicircle 8s infinite ease-in-out;
-                    }
-                    .purple-glow-pulse {
-                      transform-origin: 9px -14px;
-                      animation: purpleGlowPulse 2s infinite ease-in-out;
-                    }
-                  </style>
-                </defs>
-
-                <!-- ==================== LEFT 3D FIGURE: ANIMATING EMBEDDED ELLIPSE -> SEMI-CIRCLE CRACK ==================== -->
+                <!-- ==================== LEFT 3D FIGURE: EMBEDDED ELLIPSE IN INFINITE BODY ==================== -->
                 <g transform="translate(450, 130)">
-                  <!-- Shared Top Tension Arrows -->
+                  <!-- Title above model -->
+                  <text x="0" y="-142" text-anchor="middle" font-family="var(--font-body)" font-size="21" font-weight="700" fill="var(--term-ellipse)">Embedded Elliptical Crack</text>
+                  <text x="0" y="-122" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--text-dim)">Infinite 3D Body &middot; Exact Baseline</text>
+
+                  <!-- Top tension arrows -->
                   <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#declarrow)">
                     <line x1="-80" y1="-65" x2="-80" y2="-90"/>
                     <line x1="-25" y1="-65" x2="-25" y2="-90"/>
@@ -311,7 +285,30 @@
                   </g>
                   <text x="0" y="-96" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="17" font-weight="700" fill="var(--text)">&sigma;</text>
 
-                  <!-- Shared Bottom Tension Arrows -->
+                  <!-- 3D Infinite Block (Dashed translucent walls representing infinite solid) -->
+                  <polygon points="-105,-38 30,-75 125,-32 -10,5" fill="#f8fafc" fill-opacity="0.75" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+                  <polygon points="-105,-38 -10,5 -10,75 -105,32" fill="#f1f5f9" fill-opacity="0.65" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+                  <polygon points="-10,5 125,-32 125,38 -10,75" fill="#e2e8f0" fill-opacity="0.55" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+
+                  <!-- Horizontal Mid-Crack Plane (Translucent blue) -->
+                  <polygon points="-90,-12 20,-45 105,-12 -10,20" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.35)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+                  <!-- Embedded 3D Elliptical Crack -->
+                  <ellipse cx="6" cy="-10" rx="60" ry="22" fill="rgba(107, 95, 176, 0.35)" stroke="var(--term-ellipse)" stroke-width="2.6" transform="rotate(-12, 6, -10)"/>
+                  
+                  <!-- Major axis 2c -->
+                  <line x1="-48" y1="0" x2="60" y2="-20" stroke="var(--term-ellipse)" stroke-width="1.8" stroke-dasharray="3 2"/>
+                  <circle cx="-48" cy="0" r="3.2" fill="var(--term-ellipse)"/>
+                  <circle cx="60" cy="-20" r="3.2" fill="var(--term-ellipse)"/>
+                  <text x="20" y="-24" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--term-ellipse)">2c</text>
+
+                  <!-- Minor axis 2a -->
+                  <line x1="2" y1="-30" x2="10" y2="10" stroke="var(--term-ellipse)" stroke-width="1.8" stroke-dasharray="3 2"/>
+                  <circle cx="2" cy="-30" r="3" fill="var(--term-ellipse)"/>
+                  <circle cx="10" cy="10" r="3" fill="var(--term-ellipse)"/>
+                  <text x="18" y="8" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--term-ellipse)">2a</text>
+
+                  <!-- Bottom tension arrows -->
                   <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#declarrow)">
                     <line x1="-80" y1="55" x2="-80" y2="80"/>
                     <line x1="-25" y1="55" x2="-25" y2="80"/>
@@ -320,73 +317,8 @@
                   </g>
                   <text x="0" y="98" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="17" font-weight="700" fill="var(--text)">&sigma;</text>
 
-                  <!-- ---------------- STATE 1: EMBEDDED FULL ELLIPTICAL CRACK ---------------- -->
-                  <g class="morph-embedded">
-                    <!-- Title & Subtitle -->
-                    <text x="0" y="-142" text-anchor="middle" font-family="var(--font-body)" font-size="21" font-weight="700" fill="var(--term-ellipse)">Embedded Elliptical Crack</text>
-                    <text x="0" y="-122" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--text-dim)">Infinite 3D Body &middot; Exact Baseline</text>
-
-                    <!-- 3D Infinite Solid Block (Dashed translucent walls) -->
-                    <polygon points="-105,-38 30,-75 125,-32 -10,5" fill="#f8fafc" fill-opacity="0.75" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
-                    <polygon points="-105,-38 -10,5 -10,75 -105,32" fill="#f1f5f9" fill-opacity="0.65" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
-                    <polygon points="-10,5 125,-32 125,38 -10,75" fill="#e2e8f0" fill-opacity="0.55" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
-
-                    <!-- Horizontal Mid-Crack Plane (Translucent blue) -->
-                    <polygon points="-90,-12 20,-45 105,-12 -10,20" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.35)" stroke-width="1.2" stroke-dasharray="3 3"/>
-
-                    <!-- Embedded 3D Elliptical Crack -->
-                    <ellipse cx="6" cy="-10" rx="60" ry="22" fill="rgba(107, 95, 176, 0.35)" stroke="var(--term-ellipse)" stroke-width="2.6" transform="rotate(-12, 6, -10)"/>
-                    
-                    <!-- Major axis 2c -->
-                    <line x1="-48" y1="0" x2="60" y2="-20" stroke="var(--term-ellipse)" stroke-width="1.8" stroke-dasharray="3 2"/>
-                    <circle cx="-48" cy="0" r="3.2" fill="var(--term-ellipse)"/>
-                    <circle cx="60" cy="-20" r="3.2" fill="var(--term-ellipse)"/>
-                    <text x="20" y="-24" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--term-ellipse)">2c</text>
-
-                    <!-- Minor axis 2a -->
-                    <line x1="2" y1="-30" x2="10" y2="10" stroke="var(--term-ellipse)" stroke-width="1.8" stroke-dasharray="3 2"/>
-                    <circle cx="2" cy="-30" r="3" fill="var(--term-ellipse)"/>
-                    <circle cx="10" cy="10" r="3" fill="var(--term-ellipse)"/>
-                    <text x="18" y="8" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--term-ellipse)">2a</text>
-
-                    <!-- Bottom SIF Label -->
-                    <text x="0" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--term-ellipse)">K = &sigma;&radic;(&pi;l / Q)</text>
-                  </g>
-
-                  <!-- ---------------- STATE 2: SEMI-CIRCULAR CRACK IN INFINITE PLATE (PURPLE DOT AT DEEPEST POINT) ---------------- -->
-                  <g class="morph-semicircle">
-                    <!-- Title & Subtitle -->
-                    <text x="0" y="-142" text-anchor="middle" font-family="var(--font-body)" font-size="21" font-weight="700" fill="var(--term-ellipse)">Semi-Circular Surface Crack</text>
-                    <text x="0" y="-122" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--term-ellipse)">Infinite Plate &middot; a/c = 1 Baseline</text>
-
-                    <!-- 3D Infinite Plate Body with Front Free Surface -->
-                    <polygon points="-75,-25 30,-75 125,-32 20,18" fill="#f8fafc" fill-opacity="0.75" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
-                    <polygon points="-75,-25 20,18 20,78 -75,35" fill="rgba(241, 245, 249, 0.85)" stroke="#64748b" stroke-width="1.5"/>
-                    <polygon points="20,18 125,-32 125,38 20,78" fill="#e2e8f0" fill-opacity="0.55" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
-
-                    <!-- Horizontal Mid-Crack Plane -->
-                    <polygon points="-65,-5 20,-45 105,-12 20,28" fill="rgba(107, 95, 176, 0.08)" stroke="rgba(107, 95, 176, 0.3)" stroke-width="1.2" stroke-dasharray="3 3"/>
-
-                    <!-- 3D Semi-Circular Surface Crack (a = c) -->
-                    <path d="M -50,1 Q -35,-18 9,-14 Q 28,-6 10,19 Z" fill="rgba(107, 95, 176, 0.48)" stroke="#6B5FB0" stroke-width="2.6"/>
-
-                    <!-- Crack Mouth along Front Surface (a = c) -->
-                    <line x1="-50" y1="1" x2="10" y2="19" stroke="#6B5FB0" stroke-width="2.6"/>
-                    <circle cx="-50" cy="1" r="2.8" fill="#6B5FB0"/>
-                    <circle cx="10" cy="19" r="2.8" fill="#6B5FB0"/>
-                    <text x="-20" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="#6B5FB0">crack mouth (a = c)</text>
-
-                    <!-- PURPLE DOT AT DEEPEST POINT (phi = pi/2) -->
-                    <circle class="purple-glow-pulse" cx="9" cy="-14" r="9" fill="none" stroke="#6B5FB0" stroke-width="2"/>
-                    <circle cx="9" cy="-14" r="5.5" fill="#6B5FB0" stroke="#ffffff" stroke-width="1.8"/>
-
-                    <!-- Leader Line and Label for Deepest Point -->
-                    <polyline points="9,-14 38,-30 65,-30" stroke="#6B5FB0" stroke-width="1.3" stroke-dasharray="2 2" fill="none"/>
-                    <text x="68" y="-27" font-family="var(--font-mono)" font-size="12" font-weight="800" fill="#6B5FB0">&phi; = &pi;/2 (deepest point)</text>
-
-                    <!-- Bottom SIF Label -->
-                    <text x="0" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--term-ellipse)">K = &sigma;&radic;(&pi;l / Q) &middot; f&#119908;(0, 0)</text>
-                  </g>
+                  <!-- Bottom SIF Label -->
+                  <text x="0" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--term-ellipse)">K = &sigma;&radic;(&pi;l / Q)</text>
                 </g>
 
                 <!-- Transition Arrow between the 3D models -->
@@ -496,11 +428,61 @@
                 </g>
               </g>
 
+              <!-- ==================== 2D PANEL 1: EMBEDDED ELLIPSE -> SEMI-CIRCLE CRACK ANIMATION ==================== -->
               <g style="color:var(--term-ellipse)">
-                <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
-                <ellipse cx="120" cy="110" rx="55" ry="17" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
-                <text x="120" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Embedded ellipse</text>
-                <text x="120" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">infinite 3D body</text>
+                <defs>
+                  <style>
+                    @keyframes morphPanel1Ellipse {
+                      0%, 38% { opacity: 1; pointer-events: auto; }
+                      48%, 88% { opacity: 0; pointer-events: none; }
+                      98%, 100% { opacity: 1; pointer-events: auto; }
+                    }
+                    @keyframes morphPanel1Semicircle {
+                      0%, 38% { opacity: 0; pointer-events: none; }
+                      48%, 88% { opacity: 1; pointer-events: auto; }
+                      98%, 100% { opacity: 0; pointer-events: none; }
+                    }
+                    @keyframes glowPulse2D {
+                      0%, 100% { transform: scale(1); opacity: 0.85; }
+                      50% { transform: scale(1.6); opacity: 0.2; }
+                    }
+                    .anim-panel1-ellipse {
+                      animation: morphPanel1Ellipse 7s infinite ease-in-out;
+                    }
+                    .anim-panel1-semicircle {
+                      animation: morphPanel1Semicircle 7s infinite ease-in-out;
+                    }
+                    .purple-glow-2d {
+                      transform-origin: 120px 88px;
+                      animation: glowPulse2D 2s infinite ease-in-out;
+                    }
+                  </style>
+                </defs>
+
+                <!-- State 1: 2D Embedded Ellipse in Infinite Body -->
+                <g class="anim-panel1-ellipse">
+                  <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
+                  <ellipse cx="120" cy="110" rx="55" ry="17" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.5"/>
+                  <text x="120" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Embedded ellipse</text>
+                  <text x="120" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">infinite 3D body</text>
+                </g>
+
+                <!-- State 2: 2D Semi-Circular Crack in Infinite Plate with Purple Dot at Deepest Point -->
+                <g class="anim-panel1-semicircle">
+                  <!-- Plate boundary with top solid free surface line -->
+                  <rect x="25" y="50" width="190" height="120" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"/>
+                  <line x1="25" y1="50" x2="215" y2="50" stroke="currentColor" stroke-width="2.4"/>
+                  
+                  <!-- Semi-circular crack (a = c) penetrating from top free surface -->
+                  <path d="M 82,50 A 38,38 0 0,0 158,50 Z" fill="var(--rule-soft)" stroke="currentColor" stroke-width="1.8"/>
+                  
+                  <!-- Purple dot at deepest point (phi = pi/2) with glow pulse -->
+                  <circle class="purple-glow-2d" cx="120" cy="88" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="120" cy="88" r="5" fill="currentColor"/>
+                  
+                  <text x="120" y="230" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="18" fill="currentColor">Semi-circle crack</text>
+                  <text x="120" y="251" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-dim)">infinite plate &middot; a/c = 1</text>
+                </g>
               </g>
 
               <g class="fragment" data-fragment-index="1" style="color:var(--obj1)">
