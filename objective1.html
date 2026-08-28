@@ -331,90 +331,93 @@
                 <!-- ==================== RIGHT 3D FIGURE: SURFACE CRACK IN FINITE PLATE ==================== -->
                 <g transform="translate(890, 120)">
                   <!-- Title above model -->
-                  <text x="0" y="-132" text-anchor="middle" font-family="var(--font-body)" font-size="21" font-weight="700" fill="var(--obj1)">Finite Plate Surface Crack</text>
-                  <text x="0" y="-112" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--text-dim)">Real Geometry &middot; Thin Plate (t) &amp; Width (2b)</text>
+                  <text x="0" y="-134" text-anchor="middle" font-family="var(--font-body)" font-size="21" font-weight="700" fill="var(--obj1)">Finite Plate Surface Crack</text>
+                  <text x="0" y="-114" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--text-dim)">Real Geometry &middot; Thin Plate (t) &amp; Width (2b)</text>
 
-                  <!-- Top tension arrows (Mode I vertical loading sigma) -->
+                  <!-- Top tension arrows (Accurately positioned along Top Face Centerline) -->
                   <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#declarrow)">
-                    <line x1="-75" y1="-75" x2="-75" y2="-98"/>
-                    <line x1="-25" y1="-60" x2="-25" y2="-83"/>
-                    <line x1="25" y1="-55" x2="25" y2="-78"/>
+                    <line x1="-45" y1="-70" x2="-45" y2="-96"/>
+                    <line x1="-20" y1="-62" x2="-20" y2="-88"/>
+                    <line x1="5" y1="-54" x2="5" y2="-80"/>
+                    <line x1="30" y1="-47" x2="30" y2="-73"/>
                   </g>
-                  <text x="-25" y="-89" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="17" font-weight="700" fill="var(--text)">&sigma;</text>
+                  <text x="-7.5" y="-96" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="17" font-weight="700" fill="var(--text)">&sigma;</text>
 
                   <!-- 3D Tall, Thin, Fully Transparent Plate -->
                   <!-- Internal back edges (dashed) -->
                   <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" fill="none">
-                    <line x1="-40" y1="-102" x2="-40" y2="28"/>
-                    <line x1="-40" y1="28" x2="-90" y2="50"/>
-                    <line x1="-40" y1="28" x2="70" y2="63"/>
+                    <line x1="-40" y1="-83" x2="-40" y2="37"/>
+                    <line x1="-40" y1="37" x2="-80" y2="55"/>
+                    <line x1="-40" y1="37" x2="60" y2="67"/>
                   </g>
 
                   <!-- Back and Bottom Faces (Translucent Glass Tint) -->
-                  <polygon points="-40,-102 70,-67 70,63 -40,28" fill="rgba(226, 232, 240, 0.25)"/>
-                  <polygon points="-90,50 20,85 70,63 -40,28" fill="rgba(203, 213, 225, 0.25)"/>
+                  <polygon points="-40,-83 60,-53 60,67 -40,37" fill="rgba(226, 232, 240, 0.25)"/>
+                  <polygon points="-80,55 20,85 60,67 -40,37" fill="rgba(203, 213, 225, 0.25)"/>
 
                   <!-- Horizontal Mid-Plane (Ghosted crack plane normal to sigma) -->
-                  <polygon points="-90,-15 20,20 70,-2 -40,-37" fill="rgba(220, 38, 38, 0.05)" stroke="rgba(220, 38, 38, 0.25)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <polygon points="-80,-5 20,25 60,7 -40,-23" fill="rgba(220, 38, 38, 0.05)" stroke="rgba(220, 38, 38, 0.25)" stroke-width="1" stroke-dasharray="3 3"/>
 
                   <!-- Semi-Elliptical Surface Crack on the horizontal mid-plane -->
-                  <path d="M -65,-7 Q -40,-24 -3,-11.5 Q 8,-3 -5,12 Z" fill="rgba(220, 38, 38, 0.55)" stroke="#dc2626" stroke-width="2.4"/>
+                  <path d="M -60,1 Q -38,-13 -11,-2.3 Q 4,5 -10,16 Z" fill="rgba(220, 38, 38, 0.55)" stroke="#dc2626" stroke-width="2.4"/>
 
                   <!-- Crack mouth line on front face -->
-                  <line x1="-65" y1="-7" x2="-5" y2="12" stroke="#dc2626" stroke-width="2.6"/>
-                  <circle cx="-65" cy="-7" r="2.8" fill="#dc2626"/>
-                  <circle cx="-5" cy="12" r="2.8" fill="#dc2626"/>
+                  <line x1="-60" y1="1" x2="-10" y2="16" stroke="#dc2626" stroke-width="2.6"/>
+                  <circle cx="-60" cy="1" r="2.8" fill="#dc2626"/>
+                  <circle cx="-10" cy="16" r="2.8" fill="#dc2626"/>
 
-                  <!-- 2c dimension line along front face -->
-                  <g stroke="#dc2626" stroke-width="1.3">
-                    <line x1="-69" y1="-2" x2="-9" y2="17"/>
-                    <line x1="-72" y1="-5" x2="-66" y2="1"/>
-                    <line x1="-12" y1="14" x2="-6" y2="20"/>
+                  <!-- 2c (Surface Length) Leader Line & Label (Positioned clearly to the left) -->
+                  <g stroke="#dc2626" stroke-width="1.2" fill="none">
+                    <polyline points="-35,8.5 -65,22 -82,22"/>
                   </g>
-                  <text x="-45" y="15" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="#dc2626">2c</text>
+                  <circle cx="-35" cy="8.5" r="2.5" fill="#dc2626"/>
+                  <text x="-86" y="26" text-anchor="end" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="#dc2626">2c</text>
 
-                  <!-- Depth a dimension line -->
-                  <line x1="-35" y1="2.5" x2="-3" y2="-11.5" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="2 2"/>
-                  <circle cx="-3" cy="-11.5" r="2.8" fill="#dc2626"/>
-                  <text x="-8" y="-8" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="#dc2626">depth a</text>
+                  <!-- Depth a Leader Line & Label (Positioned clearly to the right) -->
+                  <g stroke="#dc2626" stroke-width="1.2" fill="none">
+                    <polyline points="-11,-2.3 40,-2.3 68,-2.3"/>
+                  </g>
+                  <circle cx="-11" cy="-2.3" r="2.8" fill="#dc2626"/>
+                  <text x="72" y="2" text-anchor="start" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="#dc2626">depth a</text>
 
                   <!-- Parametric angle phi indication along horizontal crack front -->
-                  <path d="M -52,-11 Q -36,-18 -15,-13" fill="none" stroke="var(--term-g)" stroke-width="2" stroke-dasharray="2 2"/>
-                  <text x="-38" y="-22" font-family="var(--font-body)" font-style="italic" font-size="13" font-weight="700" fill="var(--term-g)">&phi;</text>
+                  <path d="M -48,-3 Q -35,-8 -20,-5" fill="none" stroke="var(--term-g)" stroke-width="2" stroke-dasharray="2 2"/>
+                  <text x="-34" y="-12" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="13" font-weight="700" fill="var(--term-g)">&phi;</text>
 
                   <!-- Transparent Front and Right Solid Outer Faces -->
                   <!-- Top Face -->
-                  <polygon points="-90,-80 20,-45 70,-67 -40,-102" fill="rgba(241, 245, 249, 0.45)" stroke="#334155" stroke-width="1.5"/>
+                  <polygon points="-80,-65 20,-35 60,-53 -40,-83" fill="rgba(241, 245, 249, 0.45)" stroke="#334155" stroke-width="1.5"/>
                   
                   <!-- Front Face (Transparent) -->
-                  <polygon points="-90,-80 20,-45 20,85 -90,50" fill="rgba(248, 250, 252, 0.35)" stroke="#334155" stroke-width="1.5"/>
+                  <polygon points="-80,-65 20,-35 20,85 -80,55" fill="rgba(248, 250, 252, 0.35)" stroke="#334155" stroke-width="1.5"/>
 
                   <!-- Right Face (Transparent) -->
-                  <polygon points="20,-45 70,-67 70,63 20,85" fill="rgba(226, 232, 240, 0.40)" stroke="#334155" stroke-width="1.5"/>
+                  <polygon points="20,-35 60,-53 60,67 20,85" fill="rgba(226, 232, 240, 0.40)" stroke="#334155" stroke-width="1.5"/>
 
-                  <!-- Thickness Dimension (t) on Top Face -->
+                  <!-- Thickness Dimension (t) on Top-Right Edge -->
                   <g stroke="#475569" stroke-width="1.4">
-                    <line x1="-36" y1="-105" x2="74" y2="-70"/>
-                    <line x1="-39" y1="-109" x2="-33" y2="-101"/>
-                    <line x1="71" y1="-74" x2="77" y2="-66"/>
+                    <line x1="24" y1="-31" x2="64" y2="-49"/>
+                    <line x1="21" y1="-35" x2="27" y2="-27"/>
+                    <line x1="61" y1="-53" x2="67" y2="-45"/>
                   </g>
-                  <text x="24" y="-92" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">t</text>
+                  <text x="54" y="-33" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">t</text>
 
-                  <!-- Width Dimension (2b) on Front Face -->
+                  <!-- Width Dimension (2b) below Front Face -->
                   <g stroke="#475569" stroke-width="1.4">
-                    <line x1="-90" y1="57" x2="20" y2="92"/>
-                    <line x1="-94" y1="53" x2="-86" y2="61"/>
-                    <line x1="16" y1="88" x2="24" y2="96"/>
+                    <line x1="-80" y1="65" x2="20" y2="95"/>
+                    <line x1="-84" y1="61" x2="-76" y2="69"/>
+                    <line x1="16" y1="91" x2="24" y2="99"/>
                   </g>
-                  <text x="-38" y="82" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">2b</text>
+                  <text x="-30" y="90" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">2b</text>
 
-                  <!-- Bottom tension arrows -->
+                  <!-- Bottom tension arrows (Accurately positioned along Bottom Face Centerline) -->
                   <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#declarrow)">
-                    <line x1="-75" y1="55" x2="-75" y2="80"/>
-                    <line x1="-25" y1="71" x2="-25" y2="96"/>
-                    <line x1="25" y1="75" x2="25" y2="100"/>
+                    <line x1="-45" y1="50" x2="-45" y2="76"/>
+                    <line x1="-20" y1="58" x2="-20" y2="84"/>
+                    <line x1="5" y1="66" x2="5" y2="92"/>
+                    <line x1="30" y1="73" x2="30" y2="99"/>
                   </g>
-                  <text x="-25" y="112" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="17" font-weight="700" fill="var(--text)">&sigma;</text>
+                  <text x="-7.5" y="112" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="17" font-weight="700" fill="var(--text)">&sigma;</text>
 
                   <!-- Bottom SIF Label -->
                   <text x="0" y="138" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--obj1)">K = &sigma;&radic;(&pi;l / Q) &times; [ f&#119908; &middot; M &middot; g ]</text>
