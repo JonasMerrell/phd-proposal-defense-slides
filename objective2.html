@@ -449,10 +449,10 @@
               <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Second-order: one added nonlinear term captures curvature and tightens credible bands</li>
               <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">SMC calibration turns each equation into a distribution over <span class="ktx">N_{\text{init}}</span></li>
             </ul>
-            <div class="eq-row" style="font-size:15px; margin-top:6px;">
+            <div class="eq-row fragment" data-fragment-index="1" style="font-size:15px; margin-top:6px;">
               <span class="ktx">N_{init} = \dfrac{A_0}{\left(\kappa(x^*)\,\frac12 E^{\mathrm{Global}}\varepsilon_0^2\right)^{A_1}}</span>
             </div>
-            <div class="eq-row" style="font-size:15px; margin-top:6px;">
+            <div class="eq-row fragment" data-fragment-index="2" style="font-size:15px; margin-top:6px;">
               <span class="ktx">N_{init} = \dfrac{B_0}{\left(\kappa(x^*)\,\frac12 E^{\mathrm{Global}}\varepsilon_0^2\right)^{B_1}}\exp\!\left(\dfrac{B_2}{\kappa(x^*)\,\frac12 E^{\mathrm{Global}}\varepsilon_0^2}\right)</span>
             </div>
             <div class="obj-footer" style="padding-top:6px; font-size:13px;">Merrell et al., <b>IJF</b> (2026)</div>
@@ -470,7 +470,7 @@
                 </defs>
 
                 <!-- ==================== PLOT (A): FIRST ORDER ==================== -->
-                <g id="plotA" class="fragment" data-fragment-index="0">
+                <g id="plotA" class="fragment" data-fragment-index="1">
     <line x1="44" y1="215" x2="254" y2="215" stroke="var(--rule)" stroke-width="1.2"/>
     <line x1="44" y1="40" x2="44" y2="215" stroke="var(--rule)" stroke-width="1.2"/>
     <line x1="62.3" y1="40" x2="62.3" y2="215" stroke="var(--rule)" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.7"/>
@@ -580,7 +580,7 @@
                 </g>
 
                 <!-- ==================== PLOT (B): SECOND ORDER ==================== -->
-                <g id="plotB" class="fragment" data-fragment-index="1">
+                <g id="plotB" class="fragment" data-fragment-index="2">
     <line x1="314" y1="215" x2="524" y2="215" stroke="var(--rule)" stroke-width="1.2"/>
     <line x1="314" y1="40" x2="314" y2="215" stroke="var(--rule)" stroke-width="1.2"/>
     <line x1="332.3" y1="40" x2="332.3" y2="215" stroke="var(--rule)" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.7"/>
@@ -690,7 +690,7 @@
                 </g>
 
                 <!-- ==================== UNIFIED CLEAN LEGEND (2 ROWS) ==================== -->
-                <g class="fragment" data-fragment-index="0">
+                <g class="fragment" data-fragment-index="1">
                   <!-- Row 1: Loading conditions -->
                   <g transform="translate(100, 255)">
                     <circle cx="0" cy="0" r="3.3" fill="none" stroke="#1e293b" stroke-width="1.4"/>
