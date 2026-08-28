@@ -102,9 +102,9 @@
           <div class="obj-right" style="display:flex; justify-content:center; align-items:center; width:100%;">
             <div class="diagram-wrap" style="width:100%; padding:8px 12px; background:var(--surface-1); border-radius:8px; border:1.5px solid var(--rule); min-height:430px; display:flex; align-items:center; justify-content:center;">
               <div class="r-stack" style="width:100%;">
-                <!-- FRAME 1: Grid of round bar dogbone parts -> Cross sections -> N_init distribution -->
+                <!-- FRAME 1: Grid of round bar dogbone parts -> IPF Cross sections -> N_init distribution -->
                 <div class="fragment fade-out" data-fragment-index="2" style="width:100%; display:flex; justify-content:center;">
-                  <svg viewBox="0 0 660 410" style="width:100%; height:auto;" role="img" aria-label="Frame 1: Grid of identical nominal round bar dogbone coupons with cross-sections revealing lack-of-fusion voids, gas porosity, and grain textures leading to a wide distribution of cycles to crack initiation">
+                  <svg viewBox="0 0 660 410" style="width:100%; height:auto;" role="img" aria-label="Frame 1: Grid of identical nominal round bar dogbone coupons with IPF cross-sections revealing lack-of-fusion voids, gas porosity, and distinct grain textures leading to initiation life scatter">
                     <defs>
                       <linearGradient id="cylShade" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stop-color="#94a3b8"/>
@@ -113,17 +113,13 @@
                         <stop offset="85%" stop-color="#94a3b8"/>
                         <stop offset="100%" stop-color="#64748b"/>
                       </linearGradient>
-                      <linearGradient id="cylCutA" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#fee2e2"/>
-                        <stop offset="100%" stop-color="#fef2f2"/>
-                      </linearGradient>
-                      <linearGradient id="cylCutB" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#ffedd5"/>
-                        <stop offset="100%" stop-color="#fff7ed"/>
-                      </linearGradient>
-                      <linearGradient id="cylCutC" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#dbeafe"/>
-                        <stop offset="100%" stop-color="#eff6ff"/>
+                      <clipPath id="dogboneClip">
+                        <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z"/>
+                      </clipPath>
+                      <linearGradient id="ipfGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#ef4444"/>
+                        <stop offset="60%" stop-color="#eab308"/>
+                        <stop offset="100%" stop-color="#22c55e"/>
                       </linearGradient>
                       <marker id="f1Arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                         <path d="M0,1.5 L8,5 L0,8.5 z" fill="#475569"/>
@@ -133,51 +129,64 @@
                       </marker>
                     </defs>
 
-                    <!-- Top Banner: Identical Nominal Parts -->
+                    <!-- Top Banner: Identical Nominal Parts & IPF Color Key -->
                     <g class="fragment" data-fragment-index="0">
-                      <rect x="20" y="8" width="620" height="30" rx="5" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.3"/>
-                      <text x="330" y="28" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--text)">NOMINAL LPBF BUILD &middot; IDENTICAL ROUND BAR DOGBONE COUPONS</text>
+                      <rect x="20" y="8" width="620" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.3"/>
+                      <text x="250" y="29" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--text)">NOMINAL LPBF BUILD &middot; IDENTICAL ROUND BAR COUPONS</text>
+                      
+                      <!-- Miniature IPF Triangle Legend -->
+                      <g transform="translate(540, 8)" class="fragment" data-fragment-index="1">
+                        <polygon points="25,4 45,28 5,28" fill="url(#ipfGrad)" stroke="#475569" stroke-width="0.8"/>
+                        <text x="25" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="7" font-weight="700" fill="#ef4444">001</text>
+                        <text x="2" y="30" text-anchor="end" font-family="var(--font-mono)" font-size="7" font-weight="700" fill="#22c55e">101</text>
+                        <text x="48" y="30" text-anchor="start" font-family="var(--font-mono)" font-size="7" font-weight="700" fill="#3b82f6">111</text>
+                      </g>
                     </g>
 
-                    <!-- 3 Round Bar Dogbone Parts with Cross-Section Cutaways -->
-                    <!-- Part A: Lack of Fusion in Round Bar -->
+                    <!-- 3 Round Bar Dogbone Parts with IPF Cross-Section Cutaways -->
+                    <!-- Part A: Columnar <001> Red/Orange Texture + Lack of Fusion -->
                     <g class="fragment" data-fragment-index="0" transform="translate(20, 46)">
                       <rect x="0" y="0" width="195" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
                       <rect x="8" y="6" width="179" height="22" rx="3" fill="#e2e8f0"/>
-                      <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="#0f172a">Coupon A: Lack of Fusion</text>
+                      <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="#0f172a">Coupon A: Columnar &lt;001&gt;</text>
 
                       <!-- Round Bar Dogbone Contour (Full View) -->
                       <g class="fragment fade-out" data-fragment-index="1">
-                        <!-- Top Grip -->
                         <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z" fill="url(#cylShade)" stroke="#475569" stroke-width="1.2"/>
                         <ellipse cx="97.5" cy="34" rx="25.5" ry="3.5" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
                         <text x="97.5" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="#475569">&Oslash; round bar</text>
                       </g>
 
-                      <!-- Cutaway Cross Section View -->
+                      <!-- Cutaway IPF Microstructure View -->
                       <g class="fragment" data-fragment-index="1">
-                        <!-- Longitudinal Half-cut Dogbone -->
-                        <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z" fill="url(#cylCutA)" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 2"/>
+                        <!-- Clipped Columnar <001> Red/Orange/Pink Grains -->
+                        <g clip-path="url(#dogboneClip)" stroke="#1e293b" stroke-width="0.8">
+                          <polygon points="68,30 84,30 82,140 68,140" fill="#ef4444"/>
+                          <polygon points="84,30 94,30 92,75 82,140" fill="#f87171"/>
+                          <polygon points="94,30 106,30 103,140 92,75" fill="#ea580c"/>
+                          <polygon points="106,30 116,30 114,80 103,140" fill="#f43f5e"/>
+                          <polygon points="116,30 128,30 128,140 114,80" fill="#fb7185"/>
+                          <polygon points="82,80 103,80 103,140 82,140" fill="#e11d48"/>
+                          <polygon points="84,40 114,42 110,68 84,66" fill="#f97316"/>
+                        </g>
+
+                        <!-- Outer Dogbone Border -->
+                        <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 2"/>
                         <ellipse cx="97.5" cy="34" rx="25.5" ry="3.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
 
-                        <!-- Columnar grain lines in gauge core -->
-                        <line x1="89" y1="66" x2="87" y2="104" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3 2"/>
-                        <line x1="97.5" y1="66" x2="97.5" y2="104" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3 2"/>
-                        <line x1="106" y1="66" x2="108" y2="104" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3 2"/>
-
                         <!-- Sharp LOF void at gauge center -->
-                        <path d="M 88,84 C 92,78 100,81 106,79 C 109,79 108,86 104,88 C 98,89 92,88 88,84 Z" fill="#dc2626"/>
-                        <circle cx="97.5" cy="85" r="7" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2 2"/>
-                        <text x="97.5" y="72" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#dc2626">LOF Defect</text>
+                        <path d="M 90,83 C 93,79 101,82 105,80 C 107,80 106,85 103,87 C 98,88 93,87 90,83 Z" fill="#0f172a" stroke="#ffffff" stroke-width="0.8"/>
+                        <circle cx="97.5" cy="84" r="7" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        <text x="97.5" y="74" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#ffffff">LOF Defect</text>
                         <text x="97.5" y="147" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#dc2626">N<tspan baseline-shift="sub" font-size="7.5">init</tspan> &approx; 2&times;10⁴</text>
                       </g>
                     </g>
 
-                    <!-- Part B: Gas Porosity in Round Bar -->
+                    <!-- Part B: Random Equiaxed Multi-IPF Texture + Gas Porosity -->
                     <g class="fragment" data-fragment-index="0" transform="translate(232, 46)">
                       <rect x="0" y="0" width="195" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
                       <rect x="8" y="6" width="179" height="22" rx="3" fill="#e2e8f0"/>
-                      <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="#0f172a">Coupon B: Gas Porosity</text>
+                      <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="#0f172a">Coupon B: Equiaxed Multi-IPF</text>
 
                       <!-- Round Bar Dogbone Contour (Full View) -->
                       <g class="fragment fade-out" data-fragment-index="1">
@@ -186,30 +195,51 @@
                         <text x="97.5" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="#475569">&Oslash; round bar</text>
                       </g>
 
-                      <!-- Cutaway Cross Section View -->
+                      <!-- Cutaway IPF Microstructure View -->
                       <g class="fragment" data-fragment-index="1">
-                        <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z" fill="url(#cylCutB)" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="4 2"/>
+                        <!-- Clipped Equiaxed Multicolor Mosaic Grains -->
+                        <g clip-path="url(#dogboneClip)" stroke="#1e293b" stroke-width="0.7">
+                          <!-- Row 1 -->
+                          <polygon points="68,30 86,30 84,54 68,54" fill="#3b82f6"/>
+                          <polygon points="86,30 104,30 102,52 84,54" fill="#22c55e"/>
+                          <polygon points="104,30 128,30 128,54 102,52" fill="#eab308"/>
+                          <!-- Row 2 -->
+                          <polygon points="68,54 84,54 82,75 68,75" fill="#a855f7"/>
+                          <polygon points="84,54 96,52 94,74 82,75" fill="#ef4444"/>
+                          <polygon points="96,52 110,54 108,75 94,74" fill="#06b6d4"/>
+                          <polygon points="110,54 128,54 128,75 108,75" fill="#10b981"/>
+                          <!-- Row 3 -->
+                          <polygon points="68,75 84,75 83,96 68,96" fill="#ec4899"/>
+                          <polygon points="84,75 95,74 94,96 83,96" fill="#3b82f6"/>
+                          <polygon points="95,74 109,75 108,96 94,96" fill="#f97316"/>
+                          <polygon points="109,75 128,75 128,96 108,96" fill="#84cc16"/>
+                          <!-- Row 4 -->
+                          <polygon points="68,96 86,96 84,118 68,118" fill="#6366f1"/>
+                          <polygon points="86,96 103,96 102,118 84,118" fill="#22c55e"/>
+                          <polygon points="103,96 128,96 128,118 102,118" fill="#ef4444"/>
+                          <!-- Row 5 -->
+                          <polygon points="68,118 96,118 96,140 68,140" fill="#06b6d4"/>
+                          <polygon points="96,118 128,118 128,140 96,140" fill="#eab308"/>
+                        </g>
+
+                        <!-- Outer Dogbone Border -->
+                        <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="4 2"/>
                         <ellipse cx="97.5" cy="34" rx="25.5" ry="3.5" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>
 
-                        <!-- Equiaxed Grains -->
-                        <circle cx="94" cy="74" r="5" fill="none" stroke="#fdba74" stroke-width="0.8"/>
-                        <circle cx="103" cy="80" r="4.5" fill="none" stroke="#fdba74" stroke-width="0.8"/>
-                        <circle cx="92" cy="92" r="5.5" fill="none" stroke="#fdba74" stroke-width="0.8"/>
-
-                        <!-- Spherical gas pores -->
-                        <circle cx="95" cy="85" r="4.5" fill="#ea580c"/>
-                        <circle cx="104" cy="94" r="3" fill="#ea580c"/>
-                        <circle cx="91" cy="76" r="2.5" fill="#ea580c"/>
-                        <text x="97.5" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#ea580c">Gas Pores</text>
+                        <!-- Spherical gas pores in black with white rim -->
+                        <circle cx="95" cy="85" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="0.8"/>
+                        <circle cx="104" cy="94" r="3" fill="#0f172a" stroke="#ffffff" stroke-width="0.7"/>
+                        <circle cx="91" cy="74" r="2.5" fill="#0f172a" stroke="#ffffff" stroke-width="0.7"/>
+                        <text x="97.5" y="68" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#ffffff">Gas Pores</text>
                         <text x="97.5" y="147" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#ea580c">N<tspan baseline-shift="sub" font-size="7.5">init</tspan> &approx; 3&times;10⁵</text>
                       </g>
                     </g>
 
-                    <!-- Part C: Surface Flaw in Round Bar -->
+                    <!-- Part C: Melt-Pool Chevron <101>/<111> Texture + Surface Flaw -->
                     <g class="fragment" data-fragment-index="0" transform="translate(445, 46)">
                       <rect x="0" y="0" width="195" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
                       <rect x="8" y="6" width="179" height="22" rx="3" fill="#e2e8f0"/>
-                      <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="#0f172a">Coupon C: Surface Flaw</text>
+                      <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="#0f172a">Coupon C: Chevron &lt;101&gt;/&lt;111&gt;</text>
 
                       <!-- Round Bar Dogbone Contour (Full View) -->
                       <g class="fragment fade-out" data-fragment-index="1">
@@ -218,17 +248,30 @@
                         <text x="97.5" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="#475569">&Oslash; round bar</text>
                       </g>
 
-                      <!-- Cutaway Cross Section View -->
+                      <!-- Cutaway IPF Microstructure View -->
                       <g class="fragment" data-fragment-index="1">
-                        <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z" fill="url(#cylCutC)" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 2"/>
+                        <!-- Clipped Curved Melt-Pool Chevron Grains -->
+                        <g clip-path="url(#dogboneClip)" stroke="#1e293b" stroke-width="0.7">
+                          <path d="M 68,30 Q 97.5,46 128,30 L 128,50 Q 97.5,66 68,50 Z" fill="#10b981"/>
+                          <path d="M 68,50 Q 97.5,66 128,50 L 128,70 Q 97.5,86 68,70 Z" fill="#3b82f6"/>
+                          <path d="M 68,70 Q 97.5,86 128,70 L 128,92 Q 97.5,108 68,92 Z" fill="#06b6d4"/>
+                          <path d="M 68,92 Q 97.5,108 128,92 L 128,114 Q 97.5,130 68,114 Z" fill="#22c55e"/>
+                          <path d="M 68,114 Q 97.5,130 128,114 L 128,140 L 68,140 Z" fill="#6366f1"/>
+                          <!-- Radial grain boundaries across melt pool tracks -->
+                          <line x1="84" y1="30" x2="80" y2="140" stroke="#0f172a" stroke-width="0.7"/>
+                          <line x1="97.5" y1="30" x2="97.5" y2="140" stroke="#0f172a" stroke-width="0.7"/>
+                          <line x1="110" y1="30" x2="114" y2="140" stroke="#0f172a" stroke-width="0.7"/>
+                        </g>
+
+                        <!-- Outer Dogbone Border -->
+                        <path d="M 72,34 C 72,32 123,32 123,34 L 123,50 C 123,60 111,57 111,66 L 111,104 C 111,113 123,110 123,120 L 123,136 C 123,138 72,138 72,136 L 72,120 C 72,110 84,113 84,104 L 84,66 C 84,57 72,60 72,50 Z" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 2"/>
                         <ellipse cx="97.5" cy="34" rx="25.5" ry="3.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
 
-                        <!-- Near-surface roughness notch on cylinder boundary -->
-                        <path d="M 84,82 Q 88,85 84,88 Z" fill="#2563eb"/>
-                        <circle cx="84" cy="85" r="4.5" fill="none" stroke="#2563eb" stroke-width="1.2"/>
-                        <circle cx="102" cy="76" r="1.8" fill="#2563eb"/>
+                        <!-- Near-surface notch flaw on cylinder boundary -->
+                        <path d="M 84,81 Q 90,85 84,89 Z" fill="#0f172a" stroke="#ffffff" stroke-width="0.9"/>
+                        <circle cx="84" cy="85" r="5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
 
-                        <text x="97.5" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#2563eb">Surface Notch</text>
+                        <text x="97.5" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#ffffff">Surface Flaw</text>
                         <text x="97.5" y="147" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#2563eb">N<tspan baseline-shift="sub" font-size="7.5">init</tspan> &approx; 4&times;10⁶</text>
                       </g>
                     </g>
@@ -414,13 +457,6 @@
         <div class="slide-num"></div>
       </div>
     </section>
-
-<!-- 3: MERGED MOTIVATION & APPROACH -->
-    <section data-background-color="#EAEDEF" data-sec="2">
-      <div class="sheet">
-        <span class="tick-bl"></span><span class="tick-br"></span>
-        <div class="eyebrow">THE FRAMEWORK<span class="rule"></span></div>
-        <h2 class="h-title">Multi-Scale Fatigue &amp; Certification-by-Analysis</h2>
         <div class="compare-grid" style="grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px;">
           <!-- Card 1: Long Crack Growth (Obj 1) -->
           <div class="compare-card" style="--c:var(--obj1); padding: 14px;">
