@@ -106,15 +106,9 @@
                 <div class="fragment fade-out" data-fragment-index="2" style="width:100%; display:flex; justify-content:center;">
                   <svg viewBox="0 0 660 410" style="width:100%; height:auto;" role="img" aria-label="Frame 1: Grid of identical nominal 2D dogbone coupons with IPF cross-sections revealing lack-of-fusion voids, gas porosity, and distinct grain textures leading to initiation life scatter">
                     <defs>
-                      <!-- Clean 2D Dogbone Clip Path -->
                       <clipPath id="dogboneClip2D">
                         <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z"/>
                       </clipPath>
-                      <linearGradient id="ipfGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stop-color="#ef4444"/>
-                        <stop offset="60%" stop-color="#eab308"/>
-                        <stop offset="100%" stop-color="#22c55e"/>
-                      </linearGradient>
                       <marker id="f1Arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                         <path d="M0,1.5 L8,5 L0,8.5 z" fill="#475569"/>
                       </marker>
@@ -123,22 +117,9 @@
                       </marker>
                     </defs>
 
-                    <!-- Top Banner: Identical Nominal Parts & IPF Color Key -->
-                    <g class="fragment" data-fragment-index="0">
-                      <rect x="20" y="8" width="620" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule)" stroke-width="1.3"/>
-                      <text x="250" y="29" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--text)">NOMINAL LPBF BUILD &middot; IDENTICAL 2D DOGBONE COUPONS</text>
-                      
-                      <!-- Miniature IPF Triangle Legend -->
-                      <g transform="translate(540, 8)" class="fragment" data-fragment-index="1">
-                        <polygon points="25,4 45,28 5,28" fill="url(#ipfGrad)" stroke="#475569" stroke-width="0.8"/>
-                        <text x="25" y="3" text-anchor="middle" font-family="var(--font-mono)" font-size="7" font-weight="700" fill="#ef4444">001</text>
-                        <text x="2" y="30" text-anchor="end" font-family="var(--font-mono)" font-size="7" font-weight="700" fill="#22c55e">101</text>
-                        <text x="48" y="30" text-anchor="start" font-family="var(--font-mono)" font-size="7" font-weight="700" fill="#3b82f6">111</text>
-                      </g>
-                    </g>
                     <!-- 3 2D Dogbone Parts with IPF Cross-Section Cutaways -->
                     <!-- Part A: Coupon A (Columnar BD IPF + Sharp Internal Defect) -->
-                    <g class="fragment" data-fragment-index="0" transform="translate(20, 46)">
+                    <g class="fragment" data-fragment-index="0" transform="translate(20, 16)">
                       <rect x="0" y="0" width="195" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
                       <rect x="8" y="6" width="179" height="22" rx="3" fill="#e2e8f0"/>
                       <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="#0f172a">Coupon A</text>
@@ -166,7 +147,7 @@
                     </g>
 
                     <!-- Part B: Coupon B (Bimodal / Equiaxed X IPF + Gas Porosity) -->
-                    <g class="fragment" data-fragment-index="0" transform="translate(232, 46)">
+                    <g class="fragment" data-fragment-index="0" transform="translate(232, 16)">
                       <rect x="0" y="0" width="195" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
                       <rect x="8" y="6" width="179" height="22" rx="3" fill="#e2e8f0"/>
                       <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="#0f172a">Coupon B</text>
@@ -195,7 +176,7 @@
                     </g>
 
                     <!-- Part C: Coupon C (Chevron X IPF + Internal Defect) -->
-                    <g class="fragment" data-fragment-index="0" transform="translate(445, 46)">
+                    <g class="fragment" data-fragment-index="0" transform="translate(445, 16)">
                       <rect x="0" y="0" width="195" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
                       <rect x="8" y="6" width="179" height="22" rx="3" fill="#e2e8f0"/>
                       <text x="97.5" y="21" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="#0f172a">Coupon C</text>
@@ -204,7 +185,6 @@
                       <g class="fragment fade-out" data-fragment-index="1">
                         <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>
                       </g>
-
                       <!-- Cutaway 2D Real EBSD Microstructure View -->
                       <g class="fragment" data-fragment-index="1">
                         <!-- Clipped Real EBSD Microstructure -->
@@ -225,40 +205,40 @@
 
                     <!-- Downward Merging Arrows to Distribution -->
                     <g class="fragment" data-fragment-index="1" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#f1ArrAcc)">
-                      <path d="M 117,208 L 180,242"/>
-                      <path d="M 330,208 L 330,242"/>
-                      <path d="M 542,208 L 480,242"/>
+                      <path d="M 117,178 L 180,218"/>
+                      <path d="M 330,178 L 330,218"/>
+                      <path d="M 542,178 L 480,218"/>
                     </g>
 
                     <!-- Bottom Box: N_init Probability Distribution -->
-                    <g class="fragment" data-fragment-index="1" transform="translate(20, 246)">
-                      <rect x="0" y="0" width="620" height="154" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
+                    <g class="fragment" data-fragment-index="1" transform="translate(20, 222)">
+                      <rect x="0" y="0" width="620" height="178" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
                       <text x="20" y="24" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)" text-transform="uppercase" letter-spacing="0.6">Initiation Life Probability Distribution: f(N<tspan baseline-shift="sub" font-size="9">init</tspan>)</text>
 
                       <!-- Plot Coordinates -->
                       <g transform="translate(40, 36)">
-                        <line x1="30" y1="80" x2="520" y2="80" stroke="#475569" stroke-width="1.3"/>
-                        <line x1="30" y1="10" x2="30" y2="80" stroke="#475569" stroke-width="1.3"/>
+                        <line x1="30" y1="95" x2="520" y2="95" stroke="#475569" stroke-width="1.3"/>
+                        <line x1="30" y1="10" x2="30" y2="95" stroke="#475569" stroke-width="1.3"/>
                         
-                        <text x="30" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10³</text>
-                        <text x="150" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁴</text>
-                        <text x="270" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁵</text>
-                        <text x="390" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁶</text>
-                        <text x="510" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁷ cycles</text>
+                        <text x="30" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10³</text>
+                        <text x="150" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁴</text>
+                        <text x="270" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁵</text>
+                        <text x="390" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁶</text>
+                        <text x="510" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁷ cycles</text>
 
                         <!-- Shaded PDF curve -->
-                        <path d="M 60,80 C 110,80 140,65 180,25 C 220,5 260,5 300,30 C 350,65 420,80 490,80 Z" fill="var(--accent)" fill-opacity="0.18"/>
-                        <path d="M 60,80 C 110,80 140,65 180,25 C 220,5 260,5 300,30 C 350,65 420,80 490,80" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+                        <path d="M 60,95 C 110,95 140,75 180,30 C 220,8 260,8 300,35 C 350,75 420,95 490,95 Z" fill="var(--accent)" fill-opacity="0.18"/>
+                        <path d="M 60,95 C 110,95 140,75 180,30 C 220,8 260,8 300,35 C 350,75 420,95 490,95" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
 
                         <!-- Points for Coupon A, B, C -->
-                        <circle cx="150" cy="45" r="4.5" fill="#ef4444"/>
-                        <text x="150" y="36" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#dc2626">Coupon A</text>
+                        <circle cx="150" cy="50" r="4.5" fill="#ef4444"/>
+                        <text x="150" y="41" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#dc2626">Coupon A</text>
 
-                        <circle cx="270" cy="18" r="4.5" fill="#f97316"/>
-                        <text x="270" y="10" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#ea580c">Coupon B</text>
+                        <circle cx="270" cy="20" r="4.5" fill="#f97316"/>
+                        <text x="270" y="12" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#ea580c">Coupon B</text>
 
-                        <circle cx="390" cy="60" r="4.5" fill="#3b82f6"/>
-                        <text x="390" y="52" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#2563eb">Coupon C</text>
+                        <circle cx="390" cy="70" r="4.5" fill="#3b82f6"/>
+                        <text x="390" y="62" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#2563eb">Coupon C</text>
                       </g>
                     </g>
                   </svg>
