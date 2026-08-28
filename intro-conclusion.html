@@ -352,15 +352,13 @@
                     <!-- Step 1 (Top Left): N_init Distribution Input -->
                     <g transform="translate(15, 10)">
                       <rect x="0" y="0" width="190" height="150" rx="6" fill="#ffffff" stroke="var(--obj2)" stroke-width="1.5"/>
-                      <text x="95" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj2)">1. INITIATION SCATTER</text>
+                      <text x="95" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj2)">1. INITIATION SCATTER</text>
                       
                       <!-- Mini N_init PDF -->
-                      <g transform="translate(15, 32)">
-                        <line x1="10" y1="70" x2="150" y2="70" stroke="#64748b" stroke-width="1"/>
-                        <path d="M 20,70 C 40,70 50,55 65,25 C 80,10 95,10 110,30 C 125,55 135,70 145,70" fill="none" stroke="var(--obj2)" stroke-width="1.8"/>
-                        <path d="M 20,70 C 40,70 50,55 65,25 C 80,10 95,10 110,30 C 125,55 135,70 145,70 Z" fill="var(--obj2)" fill-opacity="0.15"/>
-                        <text x="80" y="90" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--obj2)">f(N<tspan baseline-shift="sub" font-size="8">init</tspan>)</text>
-                        <text x="80" y="104" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="#64748b">10³ ... 10⁷ cycles</text>
+                      <g transform="translate(15, 38)">
+                        <line x1="10" y1="80" x2="150" y2="80" stroke="#64748b" stroke-width="1"/>
+                        <path d="M 20,80 C 40,80 50,60 65,25 C 80,10 95,10 110,35 C 125,60 135,80 145,80" fill="none" stroke="var(--obj2)" stroke-width="2"/>
+                        <path d="M 20,80 C 40,80 50,60 65,25 C 80,10 95,10 110,35 C 125,60 135,80 145,80 Z" fill="var(--obj2)" fill-opacity="0.18"/>
                       </g>
                     </g>
 
@@ -370,7 +368,7 @@
                     <!-- Step 2 (Top Center): Spatial Location Uncertainty on 2D Dogbone -->
                     <g transform="translate(240, 10)">
                       <rect x="0" y="0" width="200" height="150" rx="6" fill="#ffffff" stroke="var(--obj3)" stroke-width="1.5"/>
-                      <text x="100" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj3)">2. CRACK SITE UNCERTAINTY</text>
+                      <text x="100" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj3)">2. CRACK SITE UNCERTAINTY</text>
 
                       <!-- 2D Dogbone coupon with candidate initiation sites -->
                       <g transform="translate(25, 26)">
@@ -384,19 +382,14 @@
                         <!-- Candidate flaw 1 (Surface notch on gauge edge) -->
                         <circle cx="63" cy="55" r="3.5" fill="#ef4444"/>
                         <line x1="63" y1="55" x2="73" y2="55" stroke="#ef4444" stroke-width="1.8"/>
-                        <text x="48" y="58" text-anchor="end" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#ef4444">x₁*</text>
 
                         <!-- Candidate flaw 2 (Internal core pore) -->
                         <circle cx="75" cy="45" r="3.2" fill="#f59e0b"/>
                         <line x1="75" y1="45" x2="83" y2="45" stroke="#f59e0b" stroke-width="1.5"/>
-                        <text x="75" y="38" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#f59e0b">x₂*</text>
 
                         <!-- Candidate flaw 3 (Shoulder fillet transition) -->
                         <circle cx="87" cy="68" r="3" fill="#3b82f6"/>
                         <line x1="87" y1="68" x2="95" y2="68" stroke="#3b82f6" stroke-width="1.5"/>
-                        <text x="102" y="72" text-anchor="start" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#3b82f6">x₃*</text>
-
-                        <text x="75" y="118" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--obj3)">min N<tspan baseline-shift="sub" font-size="7">init</tspan>(x*) is uncertain!</text>
                       </g>
                     </g>
 
@@ -406,15 +399,13 @@
                     <!-- Step 3 (Top Right): LEFM Propagation Distribution -->
                     <g transform="translate(470, 10)">
                       <rect x="0" y="0" width="175" height="150" rx="6" fill="#ffffff" stroke="var(--obj1)" stroke-width="1.5"/>
-                      <text x="87.5" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj1)">3. PROPAGATION SCATTER</text>
+                      <text x="87.5" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj1)">3. PROPAGATION SCATTER</text>
 
                       <!-- Mini N_LEFM PDF -->
-                      <g transform="translate(12, 32)">
-                        <line x1="10" y1="70" x2="140" y2="70" stroke="#64748b" stroke-width="1"/>
-                        <path d="M 15,70 C 35,70 45,45 65,20 C 80,5 95,25 115,55 C 125,65 135,70 140,70" fill="none" stroke="var(--obj1)" stroke-width="1.8"/>
-                        <path d="M 15,70 C 35,70 45,45 65,20 C 80,5 95,25 115,55 C 125,65 135,70 140,70 Z" fill="var(--obj1)" fill-opacity="0.15"/>
-                        <text x="75" y="90" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--obj1)">f(N<tspan baseline-shift="sub" font-size="8">LEFM</tspan>)</text>
-                        <text x="75" y="104" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="#64748b">Site-dependent &Delta;K</text>
+                      <g transform="translate(12, 38)">
+                        <line x1="10" y1="80" x2="140" y2="80" stroke="#64748b" stroke-width="1"/>
+                        <path d="M 15,80 C 35,80 45,50 65,22 C 80,5 95,25 115,60 C 125,72 135,80 140,80" fill="none" stroke="var(--obj1)" stroke-width="2"/>
+                        <path d="M 15,80 C 35,80 45,50 65,22 C 80,5 95,25 115,60 C 125,72 135,80 140,80 Z" fill="var(--obj1)" fill-opacity="0.18"/>
                       </g>
                     </g>
 
@@ -428,7 +419,7 @@
                     <!-- Step 4 (Bottom Full Width): Combined Total Part Life Distribution N_f -->
                     <g transform="translate(15, 202)">
                       <rect x="0" y="0" width="630" height="198" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
-                      <text x="24" y="26" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--accent)">ULTIMATE PREDICTION: TOTAL PART FATIGUE LIFE POSTERIOR</text>
+                      <text x="24" y="26" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--accent)">TOTAL PART FATIGUE LIFE POSTERIOR</text>
                       <text x="606" y="26" text-anchor="end" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--accent)">N<tspan baseline-shift="sub" font-size="9.5">f</tspan> = N<tspan baseline-shift="sub" font-size="9.5">init</tspan>(x*) + N<tspan baseline-shift="sub" font-size="9.5">LEFM</tspan></text>
 
                       <!-- Full Combined Posterior Plot -->
@@ -441,21 +432,17 @@
                         <text x="155" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁴</text>
                         <text x="285" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁵</text>
                         <text x="415" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁶</text>
-                        <text x="540" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁷ cycles</text>
+                        <text x="540" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">10⁷</text>
 
                         <!-- Combined Full Distribution Curve -->
                         <path d="M 50,105 C 100,105 130,85 170,40 C 210,12 250,12 290,32 C 340,65 420,85 470,95 C 500,102 520,105 535,105 Z" fill="var(--accent)" fill-opacity="0.22"/>
                         <path d="M 50,105 C 100,105 130,85 170,40 C 210,12 250,12 290,32 C 340,65 420,85 470,95 C 500,102 520,105 535,105" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
 
-                        <!-- Critical Design Allowable / Knockdown Comparison -->
+                        <!-- Critical Design Allowable / Knockdown Indicator -->
                         <line x1="125" y1="20" x2="125" y2="105" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
-                        <rect x="75" y="8" width="100" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
-                        <text x="125" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="#dc2626">Empirical Knockdown</text>
 
-                        <!-- Posterior Peak / Confidence Interval -->
-                        <line x1="240" y1="8" x2="240" y2="105" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
-                        <rect x="195" y="8" width="125" height="22" rx="3" fill="#dbeafe" stroke="var(--accent)" stroke-width="1"/>
-                        <text x="257.5" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--accent)">Full Physics UQ Posterior</text>
+                        <!-- Posterior Peak / Confidence Interval Indicator -->
+                        <line x1="240" y1="12" x2="240" y2="105" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
                       </g>
                     </g>
                   </svg>
