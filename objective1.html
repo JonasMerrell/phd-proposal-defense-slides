@@ -394,13 +394,15 @@
                   <!-- Right Face (Transparent) -->
                   <polygon points="20,-35 60,-53 60,67 20,85" fill="rgba(226, 232, 240, 0.40)" stroke="#334155" stroke-width="1.5"/>
 
-                  <!-- Thickness Dimension (t) on Top-Right Edge -->
-                  <g stroke="#475569" stroke-width="1.4">
-                    <line x1="24" y1="-31" x2="64" y2="-49"/>
-                    <line x1="21" y1="-35" x2="27" y2="-27"/>
-                    <line x1="61" y1="-53" x2="67" y2="-45"/>
+                  <!-- Thickness Dimension (t) centered on Right Side Face -->
+                  <g stroke="#334155" stroke-width="1.3">
+                    <line x1="23" y1="23.5" x2="33" y2="19"/>
+                    <line x1="47" y1="13" x2="57" y2="8.5"/>
+                    <!-- End witness ticks on front and back side edges -->
+                    <line x1="20" y1="29" x2="26" y2="19"/>
+                    <line x1="57" y1="13" x2="63" y2="3"/>
                   </g>
-                  <text x="54" y="-33" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#334155">t</text>
+                  <text x="40" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="800" fill="#1e293b">t</text>
 
                   <!-- Width Dimension (2b) centered on Front Face -->
                   <g stroke="#334155" stroke-width="1.3">
