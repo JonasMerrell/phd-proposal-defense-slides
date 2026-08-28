@@ -110,11 +110,11 @@
                       <clipPath id="dogboneClip2D">
                         <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z"/>
                       </clipPath>
-                      <!-- Animated LPBF Build-Up Clip Path -->
+                          <!-- Animated LPBF Build-Up Clip Path -->
                       <clipPath id="lpbfBuildClip">
                         <rect x="50" y="34" width="95" height="104">
-                          <animate attributeName="y" values="136; 34; 34; 136" keyTimes="0; 0.8; 0.95; 1" dur="3.6s" repeatCount="indefinite"/>
-                          <animate attributeName="height" values="0; 102; 102; 0" keyTimes="0; 0.8; 0.95; 1" dur="3.6s" repeatCount="indefinite"/>
+                          <animate attributeName="y" values="136; 34; 34; 136" keyTimes="0; 0.85; 0.95; 1" dur="5.5s" repeatCount="indefinite"/>
+                          <animate attributeName="height" values="0; 102; 102; 0" keyTimes="0; 0.85; 0.95; 1" dur="5.5s" repeatCount="indefinite"/>
                         </rect>
                       </clipPath>
                       <marker id="f1Arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
@@ -144,10 +144,10 @@
                         <!-- Scanning Laser Beam & Melt Pool -->
                         <g>
                           <!-- Vertical Motion (from substrate y=136 up to top y=34) -->
-                          <animateTransform attributeName="transform" type="translate" values="0,136; 0,34; 0,34; 0,136" keyTimes="0; 0.8; 0.95; 1" dur="3.6s" repeatCount="indefinite"/>
-                          <!-- Rapid Horizontal Raster (x=68 <-> 127) -->
+                          <animateTransform attributeName="transform" type="translate" values="0,136; 0,34; 0,34; 0,136" keyTimes="0; 0.85; 0.95; 1" dur="5.5s" repeatCount="indefinite"/>
+                          <!-- Slower, Smooth Horizontal Raster Scan -->
                           <g>
-                            <animateTransform attributeName="transform" type="translate" values="68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0" dur="3.6s" repeatCount="indefinite"/>
+                            <animateTransform attributeName="transform" type="translate" values="68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0" dur="5.5s" repeatCount="indefinite"/>
                             <!-- Laser Ray -->
                             <line x1="0" y1="-38" x2="0" y2="0" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.85"/>
                             <line x1="0" y1="-38" x2="0" y2="0" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.95"/>
@@ -195,10 +195,10 @@
                         <!-- Scanning Laser Beam & Melt Pool -->
                         <g>
                           <!-- Vertical Motion -->
-                          <animateTransform attributeName="transform" type="translate" values="0,136; 0,34; 0,34; 0,136" keyTimes="0; 0.8; 0.95; 1" dur="3.6s" repeatCount="indefinite"/>
-                          <!-- Rapid Horizontal Raster (x=68 <-> 127) -->
+                          <animateTransform attributeName="transform" type="translate" values="0,136; 0,34; 0,34; 0,136" keyTimes="0; 0.85; 0.95; 1" dur="5.5s" repeatCount="indefinite"/>
+                          <!-- Slower, Smooth Horizontal Raster Scan -->
                           <g>
-                            <animateTransform attributeName="transform" type="translate" values="127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0" dur="3.6s" repeatCount="indefinite"/>
+                            <animateTransform attributeName="transform" type="translate" values="127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0" dur="5.5s" repeatCount="indefinite"/>
                             <!-- Laser Ray -->
                             <line x1="0" y1="-38" x2="0" y2="0" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.85"/>
                             <line x1="0" y1="-38" x2="0" y2="0" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.95"/>
@@ -247,10 +247,10 @@
                         <!-- Scanning Laser Beam & Melt Pool -->
                         <g>
                           <!-- Vertical Motion -->
-                          <animateTransform attributeName="transform" type="translate" values="0,136; 0,34; 0,34; 0,136" keyTimes="0; 0.8; 0.95; 1" dur="3.6s" repeatCount="indefinite"/>
-                          <!-- Rapid Horizontal Raster (x=68 <-> 127) -->
+                          <animateTransform attributeName="transform" type="translate" values="0,136; 0,34; 0,34; 0,136" keyTimes="0; 0.85; 0.95; 1" dur="5.5s" repeatCount="indefinite"/>
+                          <!-- Slower, Smooth Horizontal Raster Scan -->
                           <g>
-                            <animateTransform attributeName="transform" type="translate" values="68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0" dur="3.6s" repeatCount="indefinite"/>
+                            <animateTransform attributeName="transform" type="translate" values="68,0; 127,0; 68,0; 127,0; 68,0; 127,0; 68,0; 127,0" dur="5.5s" repeatCount="indefinite"/>
                             <!-- Laser Ray -->
                             <line x1="0" y1="-38" x2="0" y2="0" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.85"/>
                             <line x1="0" y1="-38" x2="0" y2="0" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.95"/>
