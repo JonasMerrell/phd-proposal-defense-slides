@@ -526,17 +526,17 @@
         <div class="compare-grid" style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px;">
           <!-- Card 1: Long Crack Growth (Obj 1) -->
           <div class="compare-card" style="--c:var(--obj1); padding: 16px 18px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div class="compare-text" style="gap: 10px;">
-              <span class="tag" style="font-size:16px; font-weight:700; margin-bottom:4px; letter-spacing:0.5px;">Objective 1: Long-crack growth</span>
-              <div class="row good" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+            <div class="compare-text" style="display:flex; flex-direction:column; gap:10px; height:100%;">
+              <span class="tag" style="font-size:16px; font-weight:700; min-height:24px; display:flex; align-items:center; letter-spacing:0.5px;">Objective 1: Long-crack growth</span>
+              <div class="row good" style="min-height:84px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">State of the Art</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">Handbooks: fast, defensible SIFs<br>FEA (FRANC3D): accurate for complex shapes</span>
               </div>
-              <div class="row bad" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+              <div class="row bad" style="min-height:84px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">Problem</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">Handbooks fail on complex geometries<br>FEA too slow for certification-scale UQ</span>
               </div>
-              <div class="row solution" style="padding:8px 10px; border-radius:6px;">
+              <div class="row solution" style="min-height:114px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">Solution</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">Symbolic regression discovers closed-form equations, more accurate and less complex than handbooks</span>
               </div>
@@ -545,17 +545,17 @@
 
           <!-- Card 2: Initiation (Obj 2) -->
           <div class="compare-card" style="--c:var(--obj2); padding: 16px 18px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div class="compare-text" style="gap: 10px;">
-              <span class="tag" style="font-size:16px; font-weight:700; margin-bottom:4px; letter-spacing:0.5px;">Objective 2: Crack initiation</span>
-              <div class="row good" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+            <div class="compare-text" style="display:flex; flex-direction:column; gap:10px; height:100%;">
+              <span class="tag" style="font-size:16px; font-weight:700; min-height:24px; display:flex; align-items:center; letter-spacing:0.5px;">Objective 2: Crack initiation</span>
+              <div class="row good" style="min-height:84px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">State of the Art</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">CPFE estimates cycles to initiation from microstructure and defect geometry</span>
               </div>
-              <div class="row bad" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+              <div class="row bad" style="min-height:84px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">Problem</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">CPFE is too expensive, taking hours to days per solve</span>
               </div>
-              <div class="row solution" style="padding:8px 10px; border-radius:6px;">
+              <div class="row solution" style="min-height:114px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">Solution</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">A Bayesian surrogate predicts cycles-to-initiation from cheap linear-elastic FE</span>
               </div>
@@ -564,17 +564,17 @@
 
           <!-- Card 3: Multi-Scale Integration (Obj 3) -->
           <div class="compare-card" style="--c:var(--obj3); padding: 16px 18px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div class="compare-text" style="gap: 10px;">
-              <span class="tag" style="font-size:16px; font-weight:700; margin-bottom:4px; letter-spacing:0.5px;">Objective 3: Multi-scale UQ</span>
-              <div class="row good" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+            <div class="compare-text" style="display:flex; flex-direction:column; gap:10px; height:100%;">
+              <span class="tag" style="font-size:16px; font-weight:700; min-height:24px; display:flex; align-items:center; letter-spacing:0.5px;">Objective 3: Multi-scale UQ</span>
+              <div class="row good" style="min-height:84px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">State of the Art</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">Certification by experiment</span>
               </div>
-              <div class="row bad" style="margin-bottom:4px; padding:8px 10px; border-radius:6px;">
+              <div class="row bad" style="min-height:84px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">Problem</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">Very expensive and time-consuming</span>
               </div>
-              <div class="row solution" style="padding:8px 10px; border-radius:6px;">
+              <div class="row solution" style="min-height:114px; display:flex; flex-direction:column; justify-content:flex-start; padding:8px 12px; border-radius:6px;">
                 <span class="k" style="font-size:14px; font-weight:700;">Solution</span>
                 <span class="v" style="font-size:17.5px; line-height:1.36;">Mechanics-based surrogate models allow for rapid life predictions</span>
               </div>
