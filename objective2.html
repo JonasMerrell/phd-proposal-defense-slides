@@ -7,11 +7,11 @@
             <div class="eyebrow obj2">OBJECTIVE 2 &middot; BACKGROUND<span class="rule"></span></div>
             <h2 class="h-title">Fatigue Crack Initiation</h2>
             <ul class="obj-list" style="gap: 10px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Initiation is driven by accumulated plastic strain energy density (<span class="ktx">w^p</span>), localized at microstructure and defect hotspots</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">CPFE computes <span class="ktx">w^p</span> from microstructure and defect geometry</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 17px; line-height: 1.4; padding-left: 18px;"><span class="ktx">w^p</span> is linear past the first cycle because loading becomes mostly elastic under constant amplitude cycling</li>
-              <li class="fragment" data-fragment-index="3" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Each SEVM is cycled until <span class="ktx">\Delta w^p</span> saturates at cycle <span class="ktx">N_s</span>, where <span class="ktx">w^p</span> and <span class="ktx">N_{\text{init}}</span> are evaluated</li>
-              <li class="fragment" data-fragment-index="4" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">A single solve takes hours to days</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Initiation is driven by accumulated plastic strain energy density (<span class="ktx">w^p</span>), localized at microstructure and defect hotspots</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">CPFE computes <span class="ktx">w^p</span> from microstructure and defect geometry</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;"><span class="ktx">w^p</span> is linear past the first cycle because loading becomes mostly elastic under constant amplitude cycling</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">Each SEVM is cycled until <span class="ktx">\Delta w^p</span> saturates at cycle <span class="ktx">N_s</span>, where <span class="ktx">w^p</span> and <span class="ktx">N_{\text{init}}</span> are evaluated</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">A single solve takes hours to days</li>
             </ul>
             <div class="fund-logo"><img src="figs/NSF_logo.png" alt="National Science Foundation logo"/></div>
             <div class="obj-footer">Bandyopadhyay et al., <b>2020</b> &middot; Stopka &amp; Sangid, <b>JMPS</b>, 2023</div>
@@ -69,11 +69,11 @@
         <div class="obj-body">
           <div class="obj-left" style="--c:var(--obj2)">
             <ul class="obj-list" style="gap: 10px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">One pristine model and 4 defect versions: linear porosity, keyhole, and 2 lack of fusion defects</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">EBSD and X-ray CT characterize microstructure and defect geometry</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">15 statistically-equivalent virtual microstructures (SEVMs) per condition: 75 CPFE simulations total</li>
-              <li class="fragment" data-fragment-index="3" style="font-size: 17px; line-height: 1.4; padding-left: 18px;">SEVMs loaded under strain control at 0.62% and 0.75%</li>
-              <li class="fragment" data-fragment-index="4" style="font-size: 17px; line-height: 1.4; padding-left: 18px;"><span class="ktx">N_{\text{init}}</span> computed from the training CPFE was validated against experimental results</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">One pristine model and 4 defect versions: linear porosity, keyhole, and 2 lack of fusion defects</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">EBSD and X-ray CT characterize microstructure and defect geometry</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">15 statistically-equivalent virtual microstructures (SEVMs) per condition: 75 CPFE simulations total</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;">SEVMs loaded under strain control at 0.62% and 0.75%</li>
+              <li style="font-size: 17px; line-height: 1.4; padding-left: 18px;"><span class="ktx">N_{\text{init}}</span> computed from the training CPFE was validated against experimental results</li>
             </ul>
             <div class="obj-footer">Stopka et al., <b>Int. J. Fatigue</b>, 2023 &middot; Stopka &amp; Sangid, <b>JMPS</b>, 2023</div>
           </div>
@@ -96,11 +96,11 @@
         <div class="obj-body" style="grid-template-columns: 0.82fr 1.18fr; gap: 24px;">
           <div class="obj-left" style="--c:var(--obj2)">
             <ul class="obj-list" style="gap: 13px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 19px; line-height: 1.45; padding-left: 20px;">GNNs map grains to nodes and boundaries to edges</li>
-              <li class="fragment" data-fragment-index="5" style="font-size: 19px; line-height: 1.45; padding-left: 20px;">Predicting local fields with realistic variance takes &gt;9,000 simulations</li>
-              <li class="fragment" data-fragment-index="6" style="font-size: 19px; line-height: 1.45; padding-left: 20px;">GNN fails to predict with high microstructure complexity</li>
-              <li class="fragment" data-fragment-index="7" style="font-size: 19px; line-height: 1.45; padding-left: 20px;">With only 75 CPFE runs available, direct learning is infeasible</li>
-              <li class="fragment" data-fragment-index="8" style="font-size: 19px; line-height: 1.45; padding-left: 20px;"><b>Key Need:</b> Mechanics-grounded feature to collapse microstructural variance</li>
+              <li style="font-size: 19px; line-height: 1.45; padding-left: 20px;">GNNs map grains to nodes and boundaries to edges</li>
+              <li style="font-size: 19px; line-height: 1.45; padding-left: 20px;">Predicting local fields with realistic variance takes &gt;9,000 simulations</li>
+              <li style="font-size: 19px; line-height: 1.45; padding-left: 20px;">GNN fails to predict with high microstructure complexity</li>
+              <li style="font-size: 19px; line-height: 1.45; padding-left: 20px;">With only 75 CPFE runs available, direct learning is infeasible</li>
+              <li style="font-size: 19px; line-height: 1.45; padding-left: 20px;"><b>Key Need:</b> Mechanics-grounded feature to collapse microstructural variance</li>
             </ul>
             <div class="obj-footer" style="padding-top: 12px; font-size: 14px;">Sim et al., 2025 &middot; Loiodice et al., 2026 &middot; Merrell et al., 2025</div>
           </div>
@@ -232,7 +232,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="fragment" data-fragment-index="1" style="border-bottom:1px solid var(--rule);">
+                <tr style="border-bottom:1px solid var(--rule);">
                   <td style="padding:4.5px 8px; font-weight:700; color:#1f77b4; white-space:nowrap;">
                     <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:#1f77b4; margin-right:6px;"></span>Dataset #1
                   </td>
@@ -241,7 +241,7 @@
                   <td style="padding:4.5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
                   <td style="padding:4.5px 8px; font-size:12px; color:var(--text-dim);">Orientation only</td>
                 </tr>
-                <tr class="fragment" data-fragment-index="2" style="border-bottom:1px solid var(--rule);">
+                <tr style="border-bottom:1px solid var(--rule);">
                   <td style="padding:4.5px 8px; font-weight:700; color:#ff7f0e; white-space:nowrap;">
                     <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:#ff7f0e; margin-right:6px;"></span>Dataset #2
                   </td>
@@ -250,7 +250,7 @@
                   <td style="padding:4.5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
                   <td style="padding:4.5px 8px; font-size:12px; color:var(--text-dim);">Grain shape only</td>
                 </tr>
-                <tr class="fragment" data-fragment-index="3" style="border-bottom:1px solid var(--rule);">
+                <tr style="border-bottom:1px solid var(--rule);">
                   <td style="padding:4.5px 8px; font-weight:700; color:#2ca02c; white-space:nowrap;">
                     <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:#2ca02c; margin-right:6px;"></span>Dataset #3
                   </td>
@@ -259,7 +259,7 @@
                   <td style="padding:4.5px 8px; text-align:center; color:var(--text-dim);">Fixed</td>
                   <td style="padding:4.5px 8px; font-size:12px; color:var(--text-dim);">Orientation + shape</td>
                 </tr>
-                <tr class="fragment" data-fragment-index="4">
+                <tr>
                   <td style="padding:4.5px 8px; font-weight:700; color:#d62728; white-space:nowrap;">
                     <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:#d62728; margin-right:6px;"></span>Dataset #4
                   </td>
@@ -285,16 +285,16 @@
         <div class="obj-body">
           <div class="obj-left" style="--c:var(--obj2)">
             <ul class="obj-list">
-              <li class="fragment" data-fragment-index="0">Instead of learning w<sup>p</sup> directly, we compute the elastic strain energy density U<sup>e</sup> from one linear-elastic FE solve</li>
-              <li class="fragment" data-fragment-index="2">U<sup>e</sup> and w<sup>p</sup> both have the same units and nearly identical hotspot locations</li>
-              <li class="fragment" data-fragment-index="3">Normalizing by the global polycrystal strain energy density gives a load-independent concentration factor &kappa;</li>
-              <li class="fragment" data-fragment-index="4">This collapses a high-dimensional microstructure into one explainable, mechanics-grounded scalar</li>
+              <li>Instead of learning w<sup>p</sup> directly, we compute the elastic strain energy density U<sup>e</sup> from one linear-elastic FE solve</li>
+              <li>U<sup>e</sup> and w<sup>p</sup> both have the same units and nearly identical hotspot locations</li>
+              <li>Normalizing by the global polycrystal strain energy density gives a load-independent concentration factor &kappa;</li>
+              <li>This collapses a high-dimensional microstructure into one explainable, mechanics-grounded scalar</li>
             </ul>
             <div style="display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:10px;">
-              <div class="eq-row fragment" data-fragment-index="1" style="font-size:18px; padding:6px 14px; margin:0;">
+              <div class="eq-row" style="font-size:18px; padding:6px 14px; margin:0;">
                 <span class="ktx">U^e = \dfrac{1}{2}\,\sigma\varepsilon</span>
               </div>
-              <div class="eq-row fragment" data-fragment-index="3" style="font-size:19px; padding:6px 14px; margin:0;">
+              <div class="eq-row" style="font-size:19px; padding:6px 14px; margin:0;">
                 <span class="ktx">\kappa = \dfrac{U^e(x^*)}{U^{e,\text{global}}}</span>
               </div>
             </div>
@@ -318,14 +318,14 @@
         <div class="obj-body">
           <div class="obj-left" style="--c:var(--obj2); display:flex; flex-direction:column; justify-content:space-between;">
             <ul class="obj-list" style="gap: 8px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Builds on the Bingo GPSR loop (Objective 1), but treats model coefficients as distributions</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Sequential Monte Carlo (SMC) estimates the coefficient posterior; a Laplace-approximated NMLL serves as fitness</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Mechanics constraints are enforced as hard fitness penalties, discarding violating candidates</li>
-              <li class="fragment" data-fragment-index="6" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Constraints shrink the search space, reject non-physical candidates, and cut training data demand</li>
+              <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Builds on the Bingo GPSR loop (Objective 1), but treats model coefficients as distributions</li>
+              <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Sequential Monte Carlo (SMC) estimates the coefficient posterior; a Laplace-approximated NMLL serves as fitness</li>
+              <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Mechanics constraints are enforced as hard fitness penalties, discarding violating candidates</li>
+              <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Constraints shrink the search space, reject non-physical candidates, and cut training data demand</li>
             </ul>
 
             <!-- Simple Equation & AGraph Representation under Bullets -->
-            <div class="fragment" data-fragment-index="0" style="margin-top: 8px; background: var(--surface-1); border: 1.5px solid var(--rule); border-radius: 8px; padding: 8px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <div style="margin-top: 8px; background: var(--surface-1); border: 1.5px solid var(--rule); border-radius: 8px; padding: 8px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 4px; min-height: 26px;">
                 <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px;">AGraph Expression:</span>
                 <div class="r-stack" style="display:inline-grid; text-align:right;">
@@ -445,14 +445,14 @@
         <div class="obj-body" style="grid-template-columns: 0.78fr 1.22fr; gap: 20px;">
           <div class="obj-left" style="--c:var(--obj2); display:flex; flex-direction:column; justify-content:space-between;">
             <ul class="obj-list" style="gap: 8px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">First-order: log-linear in <span class="ktx">U^e</span>, simple but slightly biased</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Second-order: one added nonlinear term captures curvature and tightens credible bands</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 16px; line-height: 1.35; padding-left: 18px;">SMC calibration turns each equation into a distribution over <span class="ktx">N_{\text{init}}</span></li>
+              <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">First-order: log-linear in <span class="ktx">U^e</span>, simple but slightly biased</li>
+              <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">Second-order: one added nonlinear term captures curvature and tightens credible bands</li>
+              <li style="font-size: 16px; line-height: 1.35; padding-left: 18px;">SMC calibration turns each equation into a distribution over <span class="ktx">N_{\text{init}}</span></li>
             </ul>
-            <div class="eq-row fragment" data-fragment-index="0" style="font-size:15px; margin-top:6px;">
+            <div class="eq-row" style="font-size:15px; margin-top:6px;">
               <span class="ktx">N_{init} = \dfrac{A_0}{\left(\kappa(x^*)\,\frac12 E^{\mathrm{Global}}\varepsilon_0^2\right)^{A_1}}</span>
             </div>
-            <div class="eq-row fragment" data-fragment-index="1" style="font-size:15px; margin-top:6px;">
+            <div class="eq-row" style="font-size:15px; margin-top:6px;">
               <span class="ktx">N_{init} = \dfrac{B_0}{\left(\kappa(x^*)\,\frac12 E^{\mathrm{Global}}\varepsilon_0^2\right)^{B_1}}\exp\!\left(\dfrac{B_2}{\kappa(x^*)\,\frac12 E^{\mathrm{Global}}\varepsilon_0^2}\right)</span>
             </div>
             <div class="obj-footer" style="padding-top:6px; font-size:13px;">Merrell et al., <b>IJF</b> (2026)</div>

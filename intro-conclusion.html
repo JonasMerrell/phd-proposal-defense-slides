@@ -81,8 +81,8 @@
               <div class="fragment fade-out" data-fragment-index="3" style="width:100%;">
                 <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">Stage 1 &middot; Initiation Scatter</div>
                 <ul class="obj-list" style="gap: 12px;">
-                  <li class="fragment" data-fragment-index="0" style="font-size: 17px; line-height: 1.35; padding-left: 16px;"><b>Same Nominal Parts:</b> Built under identical machine settings, yet internally distinct.</li>
-                  <li class="fragment" data-fragment-index="1" id="lpbfTriggerFrag" style="font-size: 17px; line-height: 1.35; padding-left: 16px;"><b>Stochastic Defects:</b> LPBF printing dynamically creates unique grain structures and defects in each specimen.</li>
+                  <li style="font-size: 17px; line-height: 1.35; padding-left: 16px;"><b>Same Nominal Parts:</b> Built under identical machine settings, yet internally distinct.</li>
+                  <li style="font-size: 17px; line-height: 1.35; padding-left: 16px;"><b>Stochastic Defects:</b> LPBF printing dynamically creates unique grain structures and defects in each specimen.</li>
                 </ul>
               </div>
 
@@ -541,15 +541,15 @@
           <div class="compare-card" style="--c:var(--obj1); padding: 14px;">
             <div class="compare-text">
               <span class="tag" style="font-size:13px; margin-bottom:6px;">Objective 1: Long-crack growth</span>
-              <div class="row good fragment" data-fragment-index="0" style="margin-bottom:6px; padding:6px 8px;">
+              <div class="row good" style="margin-bottom:6px; padding:6px 8px;">
                 <span class="k" style="font-size:12px;">State of the Art</span>
                 <span class="v" style="font-size:13px;">Handbooks: fast, defensible SIFs<br>FEA (FRANC3D): accurate for any geometry</span>
               </div>
-              <div class="row bad fragment" data-fragment-index="1" style="margin-bottom:6px; padding:6px 8px;">
+              <div class="row bad" style="margin-bottom:6px; padding:6px 8px;">
                 <span class="k" style="font-size:12px;">Problem</span>
                 <span class="v" style="font-size:13px;">Handbooks fail on complex geometries<br>FEA too slow for certification-scale UQ</span>
               </div>
-              <div class="row solution fragment" data-fragment-index="2" style="padding:6px 8px;">
+              <div class="row solution" style="padding:6px 8px;">
                 <span class="k" style="font-size:12px;">Solution</span>
                 <span class="v" style="font-size:13px;">Symbolic regression discovers closed-form equations, more accurate and less complex than handbooks</span>
               </div>
@@ -560,15 +560,15 @@
           <div class="compare-card" style="--c:var(--obj2); padding: 14px;">
             <div class="compare-text">
               <span class="tag" style="font-size:13px; margin-bottom:6px;">Objective 2: Crack initiation</span>
-              <div class="row good fragment" data-fragment-index="0" style="margin-bottom:6px; padding:6px 8px;">
+              <div class="row good" style="margin-bottom:6px; padding:6px 8px;">
                 <span class="k" style="font-size:12px;">State of the Art</span>
                 <span class="v" style="font-size:13px;">CPFE estimates cycles to initiation from microstructure and defect geometry</span>
               </div>
-              <div class="row bad fragment" data-fragment-index="1" style="margin-bottom:6px; padding:6px 8px;">
+              <div class="row bad" style="margin-bottom:6px; padding:6px 8px;">
                 <span class="k" style="font-size:12px;">Problem</span>
                 <span class="v" style="font-size:13px;">CPFE is too expensive, taking hours to days per solve</span>
               </div>
-              <div class="row solution fragment" data-fragment-index="2" style="padding:6px 8px;">
+              <div class="row solution" style="padding:6px 8px;">
                 <span class="k" style="font-size:12px;">Solution</span>
                 <span class="v" style="font-size:13px;">A Bayesian surrogate predicts cycles-to-initiation from cheap linear-elastic FE</span>
               </div>
@@ -579,15 +579,15 @@
           <div class="compare-card" style="--c:var(--obj3); padding: 14px;">
             <div class="compare-text">
               <span class="tag" style="font-size:13px; margin-bottom:6px;">Objective 3: Multi-scale UQ</span>
-              <div class="row good fragment" data-fragment-index="0" style="margin-bottom:6px; padding:6px 8px;">
+              <div class="row good" style="margin-bottom:6px; padding:6px 8px;">
                 <span class="k" style="font-size:12px;">State of the Art</span>
                 <span class="v" style="font-size:13px;">Coupled physics (<span class="ktx">N_f = N_{\text{init}} + N_{\text{LEFM}}</span>) with Monte Carlo</span>
               </div>
-              <div class="row bad fragment" data-fragment-index="1" style="margin-bottom:6px; padding:6px 8px;">
+              <div class="row bad" style="margin-bottom:6px; padding:6px 8px;">
                 <span class="k" style="font-size:12px;">Problem</span>
                 <span class="v" style="font-size:13px;">Propagating defect &amp; texture priors requires millions of expensive solves</span>
               </div>
-              <div class="row solution fragment" data-fragment-index="2" style="padding:6px 8px;">
+              <div class="row solution" style="padding:6px 8px;">
                 <span class="k" style="font-size:12px;">Solution</span>
                 <span class="v" style="font-size:13px;">Active-learning composition of GP surrogates trained at runtime</span>
               </div>
@@ -595,7 +595,7 @@
           </div>
         </div>
 
-        <div class="goal-box fragment" data-fragment-index="3" style="margin-top: 14px; padding: 10px 18px;">
+        <div class="goal-box" style="margin-top: 14px; padding: 10px 18px;">
           <span class="label" style="font-size:14px; padding:3px 10px;">CERTIFICATION GOAL</span>
           <span class="text" style="font-size:17px;">AM part life prediction with full uncertainty quantification in &le; 12 hours, within 30% of experiment</span>
         </div>
@@ -647,7 +647,7 @@
         <div class="eyebrow">SUMMARY<span class="rule"></span></div>
         <h2 class="h-title">Overview</h2>
         <div class="summary-grid">
-          <div class="summary-card fragment" data-fragment-index="0" style="--c:var(--obj1)">
+          <div class="summary-card" style="--c:var(--obj1)">
             <span class="num">OBJ. 01 &middot; PUBLISHED</span>
             <span class="t">New SIF equations</span>
             <span class="d">Bingo automatically created handbook-style equations that outperform current handbook solutions in both accuracy and equation complexity.</span>
@@ -656,7 +656,7 @@
               <span class="pub-doi">DOI: 10.1016/j.engfracmech.2024.110432</span>
             </div>
           </div>
-          <div class="summary-card fragment" data-fragment-index="1" style="--c:var(--obj2)">
+          <div class="summary-card" style="--c:var(--obj2)">
             <span class="num">OBJ. 02 &middot; IN REVIEW</span>
             <span class="t">Initiation surrogate</span>
             <span class="d">We demonstrated that a linear-elastic FE-computed superfeature can predict the distribution of fatigue crack initiation for CT-scanned defects.</span>
@@ -665,7 +665,7 @@
               <span class="pub-doi">In Review (2026)</span>
             </div>
           </div>
-          <div class="summary-card fragment" data-fragment-index="2" style="--c:var(--obj3)">
+          <div class="summary-card" style="--c:var(--obj3)">
             <span class="num">OBJ. 03 &middot; IN PROGRESS</span>
             <span class="t">One probabilistic pipeline</span>
             <span class="d">Both surrogates combine into a validated, uncertainty-aware prediction of total part life under constant &amp; spectrum loading.</span>
@@ -675,7 +675,7 @@
             </div>
           </div>
         </div>
-        <p class="summary-close fragment" data-fragment-index="3">Overall, this work allows mechanics-based surrogate models to replace expensive finite element simulations, allowing for rapid uncertainty quantification of fatigue life for additively manufactured parts.</p>
+        <p class="summary-close">Overall, this work allows mechanics-based surrogate models to replace expensive finite element simulations, allowing for rapid uncertainty quantification of fatigue life for additively manufactured parts.</p>
         <div class="slide-num"></div>
       </div>
     </section>

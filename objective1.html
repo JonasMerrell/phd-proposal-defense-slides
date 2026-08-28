@@ -7,10 +7,10 @@
         <div class="obj-body" style="grid-template-columns: 0.9fr 1.1fr; gap: 20px; align-items: center;">
           <div class="obj-left" style="--c:var(--obj1); display:flex; flex-direction:column; justify-content:space-between;">
             <ul class="obj-list" style="gap: 14px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 20px; line-height: 1.42; padding-left: 22px;">The stress intensity factor (<span class="ktx">K</span>) quantifies the crack-tip driving force under applied stress <span class="ktx">\sigma</span>, crack size <span class="ktx">2c</span>, and depth <span class="ktx">a</span></li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 20px; line-height: 1.42; padding-left: 22px;">In LEFM, crack growth rate follows Paris' Law, which integrates to calculate the cycles to failure <span class="ktx">N_{\text{LEFM}}</span></li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 20px; line-height: 1.42; padding-left: 22px;">Boundary correction factors (<span class="ktx">f_w</span>) are difficult to derive for complex 3D part geometries</li>
-              <li class="fragment" data-fragment-index="3" style="font-size: 20px; line-height: 1.42; padding-left: 22px;"><b>Goal:</b> Discover accurate closed-form <span class="ktx">K</span> models without needing expensive 3D FEA (FRANC3D) at every cycle</li>
+              <li style="font-size: 20px; line-height: 1.42; padding-left: 22px;">The stress intensity factor (<span class="ktx">K</span>) quantifies the crack-tip driving force under applied stress <span class="ktx">\sigma</span>, crack size <span class="ktx">2c</span>, and depth <span class="ktx">a</span></li>
+              <li style="font-size: 20px; line-height: 1.42; padding-left: 22px;">In LEFM, crack growth rate follows Paris' Law, which integrates to calculate the cycles to failure <span class="ktx">N_{\text{LEFM}}</span></li>
+              <li style="font-size: 20px; line-height: 1.42; padding-left: 22px;">Boundary correction factors (<span class="ktx">f_w</span>) are difficult to derive for complex 3D part geometries</li>
+              <li style="font-size: 20px; line-height: 1.42; padding-left: 22px;"><b>Goal:</b> Discover accurate closed-form <span class="ktx">K</span> models without needing expensive 3D FEA (FRANC3D) at every cycle</li>
             </ul>
           </div>
           <div class="obj-right" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%;">
@@ -69,7 +69,7 @@
                 <span class="eq-base">K = \sigma\sqrt{\pi c}</span>
                 <span class="eq-term fw">&nbsp;&times;&nbsp;f_w</span>
               </div>
-              <div class="eq-row fragment" data-fragment-index="1" style="justify-content:center; font-size:17px; padding:4px 14px; margin:0;">
+              <div class="eq-row" style="justify-content:center; font-size:17px; padding:4px 14px; margin:0;">
                 <span class="ktx">\dfrac{dc}{dN} = C(\Delta K)^m \implies N_{\text{LEFM}} = \int_{c_i}^{c_f} \dfrac{dc}{C(\Delta K)^m}</span>
               </div>
             </div>
@@ -88,14 +88,14 @@
         <div class="obj-body" style="grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch;">
           <div class="obj-left" style="--c:var(--obj1); display:flex; flex-direction:column; justify-content:space-between;">
             <ul class="obj-list" style="gap: 12px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Seeded AGraphs:</b> Candidate equations are directed acyclic graphs seeded from known mechanics</li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Physics Fitness:</b> Custom loss functions score accuracy and penalize unphysical behavior</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Evolutionary Loop:</b> Selection, mutation, and crossover evolve expressions over generations</li>
-              <li class="fragment" data-fragment-index="3" style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Interpretable Output:</b> NASA/Utah Bingo yields closed-form solutions on a Pareto front</li>
+              <li style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Seeded AGraphs:</b> Candidate equations are directed acyclic graphs seeded from known mechanics</li>
+              <li style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Physics Fitness:</b> Custom loss functions score accuracy and penalize unphysical behavior</li>
+              <li style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Evolutionary Loop:</b> Selection, mutation, and crossover evolve expressions over generations</li>
+              <li style="font-size: 19px; line-height: 1.4; padding-left: 20px;"><b>Interpretable Output:</b> NASA/Utah Bingo yields closed-form solutions on a Pareto front</li>
             </ul>
 
             <!-- Simple Equation & AGraph Representation -->
-            <div class="fragment" data-fragment-index="0" style="margin-top: 10px; background: var(--surface-1); border: 1.5px solid var(--rule); border-radius: 8px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <div style="margin-top: 10px; background: var(--surface-1); border: 1.5px solid var(--rule); border-radius: 8px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 6px;">
                 <span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px;">AGraph Expression:</span>
                 <span class="ktx" style="font-size:18px; color:var(--text); font-weight:700;">f(x_0, x_1) = (x_0 + c_0) \cdot \sin(x_1)</span>
@@ -317,13 +317,13 @@
         <div class="obj-body" style="grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items:center;">
           <div class="obj-left" style="--c:var(--obj1); display:flex; flex-direction:column; justify-content:space-between;">
             <ul class="obj-list" style="gap: 12px;">
-              <li class="fragment" data-fragment-index="0" style="font-size: 19px; line-height: 1.4; padding-left: 22px;">Domain: aspect ratio <span class="ktx">a/c \in [0.2, 2.0]</span>, depth <span class="ktx">a/t \in [0.2, 0.8]</span>, width <span class="ktx">c/b \in [0, 0.4]</span></li>
-              <li class="fragment" data-fragment-index="1" style="font-size: 19px; line-height: 1.4; padding-left: 22px;">Mechanics decomposition reduces training from full 3D parameter cube to two 2D planar slices</li>
-              <li class="fragment" data-fragment-index="2" style="font-size: 19px; line-height: 1.4; padding-left: 22px;"><span class="ktx">M</span> and <span class="ktx">g</span> trained on <span class="ktx">c/b = 0</span> slice; <span class="ktx">f_w</span> trained on <span class="ktx">a/c = 1</span> slice</li>
+              <li style="font-size: 19px; line-height: 1.4; padding-left: 22px;">Domain: aspect ratio <span class="ktx">a/c \in [0.2, 2.0]</span>, depth <span class="ktx">a/t \in [0.2, 0.8]</span>, width <span class="ktx">c/b \in [0, 0.4]</span></li>
+              <li style="font-size: 19px; line-height: 1.4; padding-left: 22px;">Mechanics decomposition reduces training from full 3D parameter cube to two 2D planar slices</li>
+              <li style="font-size: 19px; line-height: 1.4; padding-left: 22px;"><span class="ktx">M</span> and <span class="ktx">g</span> trained on <span class="ktx">c/b = 0</span> slice; <span class="ktx">f_w</span> trained on <span class="ktx">a/c = 1</span> slice</li>
             </ul>
 
             <!-- Concrete Numerical Savings Cards -->
-            <div class="fragment" data-fragment-index="4" style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
               <div style="background:var(--surface-1); border:1.5px solid var(--obj1); border-radius:6px; padding:8px 12px;">
                 <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--obj1); text-transform:uppercase;">Training FEA Reduction</div>
                 <div style="font-size:22px; font-weight:700; color:var(--text); margin-top:2px;">&gt; 95% Saved</div>
@@ -680,9 +680,9 @@
             <div class="data-table">
               <div class="hd"><span>Model</span><span>Error (%)</span><span>Complexity</span></div>
               <div class="row"><span class="m">Raju&ndash;Newman</span><span class="e">1.62%</span><span class="c">54</span></div>
-              <div class="row highlight fragment" data-fragment-index="2"><span class="m">Bingo &middot; balanced</span><span class="e">1.11%</span><span class="c">32</span></div>
-              <div class="row fragment" data-fragment-index="0"><span class="m">Bingo &middot; similar complexity</span><span class="e">0.81%</span><span class="c">55</span></div>
-              <div class="row highlight fragment" data-fragment-index="1"><span class="m">Bingo &middot; similar error</span><span class="e">1.56%</span><span class="c">25</span></div>
+              <div class="row highlight"><span class="m">Bingo &middot; balanced</span><span class="e">1.11%</span><span class="c">32</span></div>
+              <div class="row"><span class="m">Bingo &middot; similar complexity</span><span class="e">0.81%</span><span class="c">55</span></div>
+              <div class="row highlight"><span class="m">Bingo &middot; similar error</span><span class="e">1.56%</span><span class="c">25</span></div>
             </div>
             <div class="obj-footer"><b>Published</b> &middot; Engineering Fracture Mechanics, 2024 &middot; USNCCM 2024</div>
           </div>
