@@ -650,9 +650,13 @@
                         </clipPath>
                       </defs>
 
-                      <rect x="60" y="28" width="370" height="148" fill="none" stroke="var(--text-dim)" stroke-width="1"/>
-                      <text x="40" y="38" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
-                      <text x="444" y="190" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
+                      <!-- Normal XY axes intersecting at the (0, 0) origin (199, 158) where all 6 curves start -->
+                      <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
+                        <line x1="199" y1="18" x2="199" y2="175"/>
+                        <line x1="50" y1="158" x2="435" y2="158"/>
+                      </g>
+                      <text x="183" y="26" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&sigma;</text>
+                      <text x="446" y="163" text-anchor="middle" font-family="var(--font-body)" font-style="italic" font-size="19" fill="var(--text-dim)">&epsiv;</text>
 
                       <path d="M199,158 C210,138 222,112 236,98 C244,94 250,92 255,90 L255,158 Z" fill="#1f77b4" opacity=".18" stroke="none" clip-path="url(#voigtClip0)"/>
                       <path d="M199,158 C208,150 218,145 227,142 C231,141 233,141 236,140 L236,158 Z" fill="#2ca02c" opacity=".18" stroke="none" clip-path="url(#voigtClip1)"/>
