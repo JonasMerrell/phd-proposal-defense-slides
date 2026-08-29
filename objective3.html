@@ -284,18 +284,21 @@
 
                       <path d="M 50,140 L 100,70 C 112,48 135,28 170,25 C 185,24 195,23.5 210,23" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity="0.7"/>
 
-                      <line x1="87.5" y1="87.5" x2="87.5" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
-                      <text x="87.5" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
-                      <text x="122" y="116" text-anchor="start" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
-                      <path d="M 118,112 L 86,118" stroke="var(--text-dim)" stroke-width="1" fill="none" marker-end="url(#dimArrow)"/>
-
                       <defs>
+                        <marker id="dimArrowA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1.5 L8,5 L0,8.5 z" fill="var(--text-dim)"/>
+                        </marker>
                         <clipPath id="globalRampClipA">
                           <rect id="globalRampClipRectA" x="50" y="12" width="0" height="128">
                             <animate attributeName="width" values="0; 37.5; 37.5; 0" keyTimes="0; 0.55; 0.85; 1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
                           </rect>
                         </clipPath>
                       </defs>
+
+                      <line x1="87.5" y1="87.5" x2="87.5" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
+                      <text x="87.5" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
+                      <text x="122" y="116" text-anchor="start" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
+                      <path d="M 118,112 L 86,118" stroke="var(--text-dim)" stroke-width="1" fill="none" marker-end="url(#dimArrowA)"/>
 
                       <path d="M 50,140 L 87.5,87.5 L 87.5,140 Z" fill="var(--text-dim)" opacity=".22" stroke="none" clip-path="url(#globalRampClipA)"/>
 
@@ -311,6 +314,20 @@
                   <!-- State 2: Global EVPSC curve ramping past yield (Polycrystal microstructure) -->
                   <div id="globalPlotB" class="fragment" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; min-height:0;">
                     <svg id="globalRampSvgB" viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the homogenized EVPSC polycrystal response, ramping past yield into the plastic regime to epsilon zero">
+                      <defs>
+                        <marker id="dimArrowB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1.5 L8,5 L0,8.5 z" fill="var(--text-dim)"/>
+                        </marker>
+                        <clipPath id="globalRampClipB">
+                          <rect id="globalRampClipRectB" x="50" y="12" width="0" height="128">
+                            <animate attributeName="width"
+                              values="0.0; 9.2; 18.5; 27.7; 36.9; 46.2; 54.9; 64.8; 76.5; 89.9; 105.0; 105.0; 89.9; 76.5; 64.8; 54.9; 46.2; 36.9; 27.7; 18.5; 9.2; 0.0"
+                              keyTimes="0; 0.055; 0.110; 0.165; 0.220; 0.275; 0.330; 0.385; 0.440; 0.495; 0.550; 0.850; 0.865; 0.880; 0.895; 0.910; 0.925; 0.940; 0.955; 0.970; 0.985; 1"
+                              dur="4s" repeatCount="indefinite" calcMode="linear"/>
+                          </rect>
+                        </clipPath>
+                      </defs>
+
                       <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
                         <line x1="50" y1="12" x2="50" y2="140"/>
                         <line x1="50" y1="140" x2="300" y2="140"/>
@@ -323,21 +340,10 @@
                       <line x1="155" y1="26" x2="155" y2="140" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 3"/>
                       <text x="155" y="155" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-dim)">&epsiv;&#8320;</text>
 
-                      <defs>
-                        <clipPath id="globalRampClipB">
-                          <rect id="globalRampClipRectB" x="50" y="12" width="0" height="128">
-                            <animate attributeName="width"
-                              values="0.0; 9.2; 18.5; 27.7; 36.9; 46.2; 54.9; 64.8; 76.5; 89.9; 105.0; 105.0; 89.9; 76.5; 64.8; 54.9; 46.2; 36.9; 27.7; 18.5; 9.2; 0.0"
-                              keyTimes="0; 0.055; 0.110; 0.165; 0.220; 0.275; 0.330; 0.385; 0.440; 0.495; 0.550; 0.850; 0.865; 0.880; 0.895; 0.910; 0.925; 0.940; 0.955; 0.970; 0.985; 1"
-                              dur="4s" repeatCount="indefinite" calcMode="linear"/>
-                          </rect>
-                        </clipPath>
-                      </defs>
-
                       <path d="M 50,140 L 100,70 C 112,48 135,28 155,26 L 155,140 Z" fill="var(--text-dim)" opacity=".22" stroke="none" clip-path="url(#globalRampClipB)"/>
 
                       <text x="185" y="90" text-anchor="start" font-family="var(--font-mono)" font-size="13" fill="var(--text-dim)">U<tspan baseline-shift="super" font-size="9">T,Global</tspan></text>
-                      <path d="M 180,86 L 138,95" stroke="var(--text-dim)" stroke-width="1" fill="none" marker-end="url(#dimArrow)"/>
+                      <path d="M 180,86 L 138,95" stroke="var(--text-dim)" stroke-width="1" fill="none" marker-end="url(#dimArrowB)"/>
 
                       <path pathLength="100" d="M 50,140 L 100,70 C 112,48 135,28 155,26" stroke="var(--text-dim)" stroke-width="2.4" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
                         <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="4s" repeatCount="indefinite" calcMode="linear"/>
@@ -673,15 +679,28 @@
       <script>
         (function(){
           function resetSvgs(){
-            ['#globalRampSvg', '#plateWarpSvg', '#polycrystalGlobalSvg', '#localZoomSvg', '#tripleJunctionZoomSvg', '#localPlotA svg', '#localPlotB svg'].forEach(function(sel){
+            var selectors = [
+              '#globalRampSvgA',
+              '#globalRampSvgB',
+              '#plateWarpSvg',
+              '#polycrystalGlobalSvg',
+              '#localZoomSvg',
+              '#tripleJunctionZoomSvg',
+              '#localPlotA svg',
+              '#localPlotB svg'
+            ];
+            selectors.forEach(function(sel){
               var svg = document.querySelector(sel);
-              if (svg && svg.setCurrentTime) svg.setCurrentTime(0);
+              if (svg && svg.setCurrentTime) {
+                try { svg.setCurrentTime(0); } catch(e){}
+              }
             });
           }
           if (typeof Reveal !== 'undefined') {
+            Reveal.on('ready', resetSvgs);
+            Reveal.on('slidechanged', resetSvgs);
             Reveal.on('fragmentshown', resetSvgs);
             Reveal.on('fragmenthidden', resetSvgs);
-            Reveal.on('slidechanged', resetSvgs);
           }
         })();
       </script>
