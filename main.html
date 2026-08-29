@@ -159,10 +159,10 @@ p{ margin: 0; }
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 46px;
-  line-height: 1.05;
-  letter-spacing: .001em;
-  max-width: 44ch;
-  text-wrap: balance;
+  line-height: 1.15;
+  letter-spacing: -.005em;
+  max-width: 1020px;
+  padding-bottom: 4px;
   background: linear-gradient(92deg, var(--text) 0%, var(--text) 55%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -186,31 +186,31 @@ p{ margin: 0; }
   letter-spacing: .04em;
 }
 .title-meta .name{ color: var(--text); font-size: 16.5px; }
-.title-committee{ margin-top: 2px; max-width: 66ch; }
+.title-committee{ margin-top: 4px; max-width: 840px; }
 .title-committee .label{
   display: block;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--text-dim);
   border-top: 1px solid var(--rule);
-  padding-top: 12px;
-  margin-bottom: 9px;
+  padding-top: 10px;
+  margin-bottom: 8px;
 }
-.title-committee-list{ display: flex; flex-direction: column; gap: 8px; }
+.title-committee-list{ display: flex; flex-direction: column; gap: 7px; }
 .title-committee-row{
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 16px;
   color: var(--text-dim);
   white-space: nowrap;
 }
-.title-committee-row .n{ color: var(--text); font-weight: 600; font-family: var(--font-body); font-size: 18px; white-space: nowrap; }
-.title-committee-row .r{ color: var(--accent); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-.title-committee-row .w{ color: var(--text-dim); margin-left: auto; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+.title-committee-row .n{ color: var(--text); font-weight: 600; font-family: var(--font-body); font-size: 17px; min-width: 200px; white-space: nowrap; }
+.title-committee-row .r{ color: var(--accent); font-size: 14.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.title-committee-row .w{ color: var(--text-dim); font-size: 15.5px; margin-left: auto; text-align: right; white-space: nowrap; overflow: visible; }
 .crack-wrap{ position: absolute; right: 70px; bottom: 90px; width: 300px; opacity: .5; }
 .crack-wrap svg{ width: 100%; height: auto; overflow: visible; }
 .crack-path{
