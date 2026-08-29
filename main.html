@@ -687,7 +687,17 @@ p{ margin: 0; }
 
 /* ============ summary ============ */
 .summary-grid{ display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 10px; }
-.summary-card{ display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 3px solid var(--c); }
+.summary-card{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--c);
+  border-radius: 8px;
+  padding: 20px 22px 22px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
 .summary-card .num{ font-family: var(--font-mono); font-size: 15px; color: var(--c); letter-spacing: .08em; }
 .summary-card .t{ font-family: var(--font-display); font-weight: 700; font-size: 23px; }
 .summary-card .d{ font-size: 16px; color: var(--text-muted); line-height: 1.5; }
