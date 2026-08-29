@@ -85,12 +85,12 @@
                 </ul>
               </div>
 
-              <!-- Text for Stage 2 -->
+                  <!-- Text for Stage 2 -->
               <div class="fragment" data-fragment-index="3" style="width:100%;">
                 <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">Stage 2 &middot; Spatial &amp; Total Life UQ</div>
                 <ul class="obj-list" style="gap: 14px;">
-                  <li style="font-size: 18px; line-height: 1.4; padding-left: 18px;"><b>Location Uncertainty:</b> Competing defect hotspots mean the critical crack initiation site is uncertain.</li>
-                  <li style="font-size: 18px; line-height: 1.4; padding-left: 18px;"><b>Total Life Posterior:</b> Initiation scatter (<span class="ktx">N_{\text{init}}</span>) + growth scatter (<span class="ktx">N_{\text{LEFM}}</span>) yield the final wide <span class="ktx">N_f</span> distribution we must predict.</li>
+                  <li class="fragment" data-fragment-index="4" style="font-size: 18px; line-height: 1.4; padding-left: 18px;"><b>Location Uncertainty:</b> Competing defect hotspots mean the critical crack initiation site is uncertain.</li>
+                  <li class="fragment" data-fragment-index="6" style="font-size: 18px; line-height: 1.4; padding-left: 18px;"><b>Total Life Posterior:</b> Initiation scatter (<span class="ktx">N_{\text{init}}</span>) + growth scatter (<span class="ktx">N_{\text{LEFM}}</span>) yield the final wide <span class="ktx">N_f</span> distribution we must predict.</li>
                 </ul>
               </div>
             </div>
@@ -250,15 +250,14 @@
                       <!-- Ghost Outline / Powder Bed -->
                       <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>
 
-                      <!-- Animated Printing of EBSD Microstructure + Gas Pores -->
+                      <!-- Animated Printing of EBSD Microstructure + Subsurface Pore -->
                       <g clip-path="url(#lpbfBuildClip)">
                         <g clip-path="url(#dogboneClip2D)">
                           <image href="figs/ebsd_coupon_b.png" x="68" y="34" width="59" height="102" preserveAspectRatio="none"/>
                         </g>
-                        <!-- Spherical gas pores in black with white rim -->
-                        <circle cx="95" cy="85" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="0.9"/>
-                        <circle cx="104" cy="94" r="3" fill="#0f172a" stroke="#ffffff" stroke-width="0.8"/>
-                        <circle cx="91" cy="74" r="2.5" fill="#0f172a" stroke="#ffffff" stroke-width="0.8"/>
+                        <!-- Small Gas pore near surface -->
+                        <ellipse cx="76" cy="74" rx="4.5" ry="3.5" fill="#0f172a" stroke="#ffffff" stroke-width="0.9"/>
+                        <circle cx="76" cy="74" r="6.5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
                       </g>
 
                       <!-- Single-Shot Scanning Laser Beam & Melt Pool -->
@@ -282,7 +281,7 @@
                       <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z" fill="none" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4 2"/>
                     </g>
 
-                    <!-- Part C: Coupon C (Animated LPBF Build -> Chevron X IPF) -->
+                    <!-- Part C: Coupon C (Animated LPBF Build -> Clean Fine-Grained IPF) -->
                     <g transform="translate(445, 205)">
                       <rect x="0" y="0" width="195" height="158" rx="6" fill="#f8fafc" stroke="#2563eb" stroke-width="1.3"/>
                       <rect x="8" y="6" width="179" height="22" rx="3" fill="#dbeafe"/>
@@ -293,14 +292,11 @@
                       <!-- Ghost Outline / Powder Bed -->
                       <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>
 
-                      <!-- Animated Printing of EBSD Microstructure + Internal Defect -->
+                      <!-- Animated Printing of EBSD Microstructure (Defect Free) -->
                       <g clip-path="url(#lpbfBuildClip)">
                         <g clip-path="url(#dogboneClip2D)">
                           <image href="figs/ebsd_coupon_c.png" x="68" y="34" width="59" height="102" preserveAspectRatio="none"/>
                         </g>
-                        <!-- Internal defect inside Chevron gauge section -->
-                        <circle cx="96" cy="82" r="4.2" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
-                        <circle cx="96" cy="82" r="6.8" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
                       </g>
 
                       <!-- Single-Shot Scanning Laser Beam & Melt Pool -->
@@ -338,8 +334,10 @@
                     <defs>
                       <marker id="f2Arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                         <path d="M0,1.5 L8,5 L0,8.5 z" fill="#475569"/>
+                      </marker>
                       <marker id="f2ArrAcc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                         <path d="M0,1.5 L8,5 L0,8.5 z" fill="var(--accent)"/>
+                      </marker>
                       <marker id="tensArrowUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                         <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
                       </marker>
@@ -348,8 +346,8 @@
                       </marker>
                     </defs>
 
-                    <!-- Step 1 (Top Left): N_init Distribution Input -->
-                    <g transform="translate(15, 10)">
+                    <!-- Step 1 (Top Left): N_init Distribution Input (Fragment 3) -->
+                    <g class="fragment" data-fragment-index="3" transform="translate(15, 10)">
                       <rect x="0" y="0" width="190" height="150" rx="6" fill="#ffffff" stroke="var(--obj2)" stroke-width="1.5"/>
                       <text x="95" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj2)">1. INITIATION SCATTER</text>
                       
@@ -361,11 +359,11 @@
                       </g>
                     </g>
 
-                    <!-- Arrow Step 1 -> Step 2 -->
-                    <path d="M 205,85 L 235,85" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#f2Arr)"/>
+                    <!-- Arrow Step 1 -> Step 2 (Fragment 4) -->
+                    <path class="fragment" data-fragment-index="4" d="M 205,85 L 235,85" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#f2Arr)"/>
 
-                    <!-- Step 2 (Top Center): Spatial Location Uncertainty on 2D Dogbone -->
-                    <g transform="translate(240, 10)">
+                    <!-- Step 2 (Top Center): Spatial Location Uncertainty on 2D Dogbone (Fragment 4) -->
+                    <g class="fragment" data-fragment-index="4" transform="translate(240, 10)">
                       <rect x="0" y="0" width="200" height="150" rx="6" fill="#ffffff" stroke="var(--obj3)" stroke-width="1.5"/>
                       <text x="100" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj3)">2. CRACK SITE UNCERTAINTY</text>
 
@@ -392,11 +390,11 @@
                       </g>
                     </g>
 
-                    <!-- Arrow Step 2 -> Step 3 -->
-                    <path d="M 440,85 L 465,85" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#f2Arr)"/>
+                    <!-- Arrow Step 2 -> Step 3 (Fragment 5) -->
+                    <path class="fragment" data-fragment-index="5" d="M 440,85 L 465,85" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#f2Arr)"/>
 
-                    <!-- Step 3 (Top Right): LEFM Propagation Distribution -->
-                    <g transform="translate(470, 10)">
+                    <!-- Step 3 (Top Right): LEFM Propagation Distribution (Fragment 5) -->
+                    <g class="fragment" data-fragment-index="5" transform="translate(470, 10)">
                       <rect x="0" y="0" width="175" height="150" rx="6" fill="#ffffff" stroke="var(--obj1)" stroke-width="1.5"/>
                       <text x="87.5" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--obj1)">3. PROPAGATION SCATTER</text>
 
@@ -408,15 +406,15 @@
                       </g>
                     </g>
 
-                    <!-- Downward Merging Path to Final Total Life Distribution -->
-                    <g fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#f2ArrAcc)">
+                    <!-- Downward Merging Path to Final Total Life Distribution (Fragment 6) -->
+                    <g class="fragment" data-fragment-index="6" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#f2ArrAcc)">
                       <path d="M 110,160 L 250,195"/>
                       <path d="M 340,160 L 340,195"/>
                       <path d="M 557,160 L 430,195"/>
                     </g>
 
-                    <!-- Step 4 (Bottom Full Width): Combined Total Part Life Distribution N_f -->
-                    <g transform="translate(15, 202)">
+                    <!-- Step 4 (Bottom Full Width): Combined Total Part Life Distribution N_f (Fragment 6) -->
+                    <g class="fragment" data-fragment-index="6" transform="translate(15, 202)">
                       <rect x="0" y="0" width="630" height="198" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
                       <text x="24" y="26" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--accent)">TOTAL PART FATIGUE LIFE POSTERIOR</text>
                       <text x="606" y="26" text-anchor="end" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--accent)">N<tspan baseline-shift="sub" font-size="9.5">f</tspan> = N<tspan baseline-shift="sub" font-size="9.5">init</tspan>(x*) + N<tspan baseline-shift="sub" font-size="9.5">LEFM</tspan></text>
@@ -436,12 +434,6 @@
                         <!-- Combined Full Distribution Curve -->
                         <path d="M 50,105 C 100,105 130,85 170,40 C 210,12 250,12 290,32 C 340,65 420,85 470,95 C 500,102 520,105 535,105 Z" fill="var(--accent)" fill-opacity="0.22"/>
                         <path d="M 50,105 C 100,105 130,85 170,40 C 210,12 250,12 290,32 C 340,65 420,85 470,95 C 500,102 520,105 535,105" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
-
-                        <!-- Critical Design Allowable / Knockdown Indicator -->
-                        <line x1="125" y1="20" x2="125" y2="105" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
-
-                        <!-- Posterior Peak / Confidence Interval Indicator -->
-                        <line x1="240" y1="12" x2="240" y2="105" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
                       </g>
                     </g>
                   </svg>
