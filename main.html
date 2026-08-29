@@ -1200,11 +1200,16 @@ tspan.lbl-dim{ fill: var(--text-dim); }
     if(!root) return;
     var svgs = root.querySelectorAll ? root.querySelectorAll('svg') : [];
     svgs.forEach(function(svg){
+      if(svg.id === 'slide3Frame1Svg') return;
       try {
         if(svg.setCurrentTime) svg.setCurrentTime(0);
       } catch(e){}
       var anims = svg.querySelectorAll('animate, animateTransform, animateMotion');
       anims.forEach(function(anim){
+        var beginAttr = anim.getAttribute('begin');
+        if (beginAttr && (beginAttr === 'indefinite' || beginAttr.indexOf('.begin') !== -1)) {
+          return;
+        }
         try {
           if(anim.beginElement) anim.beginElement();
         } catch(e){}

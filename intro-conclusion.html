@@ -454,26 +454,45 @@
       </div>
       <script>
         (function(){
+          var printTimeout = null;
+
           function startPrint() {
-            var anim = document.getElementById('animBuildY');
-            if (anim && anim.beginElement) {
-              try { anim.beginElement(); } catch(e){}
-            }
+            if (printTimeout) clearTimeout(printTimeout);
+            var animIds = [
+              'animBuildY', 'animBuildH',
+              'laserFadeA', 'laserRiseA', 'laserScanA',
+              'laserFadeB', 'laserRiseB', 'laserScanB',
+              'laserFadeC', 'laserRiseC', 'laserScanC'
+            ];
+            animIds.forEach(function(id){
+              var el = document.getElementById(id);
+              if (el && el.beginElement) {
+                try { el.beginElement(); } catch(e){}
+              }
+            });
+
             var btnText = document.getElementById('startPrintBtnText');
             var btnBg = document.getElementById('startPrintBtnBg');
             if (btnText) btnText.textContent = '⚡ PRINTING...';
             if (btnBg) btnBg.setAttribute('fill', '#ea580c');
-            setTimeout(function(){
-              if (btnText) btnText.textContent = '✓ PRINT COMPLETE';
-              if (btnBg) btnBg.setAttribute('fill', '#16a34a');
+
+            printTimeout = setTimeout(function(){
+              if (btnText) btnText.textContent = '↻ REPLAY PRINT';
+              if (btnBg) btnBg.setAttribute('fill', 'var(--accent)');
             }, 5500);
           }
 
           function resetPrint() {
-            var svg = document.getElementById('slide3Frame1Svg');
-            if (svg && svg.setCurrentTime) {
-              try { svg.setCurrentTime(0); } catch(e){}
+            if (printTimeout) clearTimeout(printTimeout);
+            var clipRect = document.getElementById('lpbfClipRect');
+            if (clipRect) {
+              clipRect.setAttribute('y', '136');
+              clipRect.setAttribute('height', '0');
             }
+            ['laserGroupA', 'laserGroupB', 'laserGroupC'].forEach(function(gid){
+              var g = document.getElementById(gid);
+              if (g) g.setAttribute('opacity', '0');
+            });
             var btnText = document.getElementById('startPrintBtnText');
             var btnBg = document.getElementById('startPrintBtnBg');
             if (btnText) btnText.textContent = '▶ START PRINT';
@@ -488,29 +507,14 @@
             });
           }
 
-          function onFragShown(event){
-            if (event && event.fragment) {
-              var fragIdx = event.fragment.getAttribute('data-fragment-index');
-              var fragId = event.fragment.id;
-              if (fragIdx === '1' || fragId === 'lpbfTriggerFrag') {
-                startPrint();
-              }
-            }
-          }
-
-          function onFragHidden(event){
-            if (event && event.fragment) {
-              var fragIdx = event.fragment.getAttribute('data-fragment-index');
-              var fragId = event.fragment.id;
-              if (fragIdx === '1' || fragId === 'lpbfTriggerFrag') {
+          if (typeof Reveal !== 'undefined') {
+            Reveal.on('slidechanged', function(event){
+              // Reset Slide 3 print state when navigating away or back to it
+              var cur = Reveal.getCurrentSlide ? Reveal.getCurrentSlide() : (event ? event.currentSlide : null);
+              if (!cur || !cur.querySelector('#slide3Frame1Svg')) {
                 resetPrint();
               }
-            }
-          }
-
-          if (typeof Reveal !== 'undefined') {
-            Reveal.on('fragmentshown', onFragShown);
-            Reveal.on('fragmenthidden', onFragHidden);
+            });
           }
         })();
       </script>
