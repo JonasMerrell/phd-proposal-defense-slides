@@ -1185,8 +1185,42 @@ tspan.lbl-dim{ fill: var(--text-dim); }
     transition: 'fade',
     transitionSpeed: 'fast'
   });
-  Reveal.on('ready', function(event){ updateToc(event.indexh); });
-  Reveal.on('slidechanged', function(event){ updateToc(event.indexh); });
+  function syncSlideAnimations(slideEl){
+    var root = slideEl || (Reveal.getCurrentSlide ? Reveal.getCurrentSlide() : document);
+    if(!root) return;
+    var svgs = root.querySelectorAll ? root.querySelectorAll('svg') : [];
+    svgs.forEach(function(svg){
+      try {
+        if(svg.setCurrentTime) svg.setCurrentTime(0);
+      } catch(e){}
+      var anims = svg.querySelectorAll('animate, animateTransform, animateMotion');
+      anims.forEach(function(anim){
+        try {
+          if(anim.beginElement) anim.beginElement();
+        } catch(e){}
+      });
+    });
+  }
+
+  Reveal.on('ready', function(event){
+    updateToc(event.indexh);
+    syncSlideAnimations(event.currentSlide);
+  });
+  Reveal.on('slidechanged', function(event){
+    updateToc(event.indexh);
+    syncSlideAnimations(event.currentSlide);
+    requestAnimationFrame(function(){ syncSlideAnimations(event.currentSlide); });
+  });
+  Reveal.on('fragmentshown', function(event){
+    var slide = event.fragment ? event.fragment.closest('section') : null;
+    syncSlideAnimations(slide);
+    requestAnimationFrame(function(){ syncSlideAnimations(slide); });
+  });
+  Reveal.on('fragmenthidden', function(event){
+    var slide = event.fragment ? event.fragment.closest('section') : null;
+    syncSlideAnimations(slide);
+    requestAnimationFrame(function(){ syncSlideAnimations(slide); });
+  });
 
   var wheelNavLocked = false;
   document.addEventListener('wheel', function(e){

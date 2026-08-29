@@ -569,7 +569,7 @@
               <div class="diagram-wrap" style="width:100%; height:100%; min-height:0;">
                 <div class="r-stack" style="width:100%; height:100%; min-height:0;">
                   <div id="localPlotA" class="fragment fade-out" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; min-height:0;">
-                    <svg viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the local material-point crystal plasticity response at x star, ramping past yield into extensive plastic flow to match 9 times the global strain energy density">
+                    <svg id="localPlotASvg" viewBox="0 0 460 160" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Animated stress-strain plot of the local material-point crystal plasticity response at x star, ramping past yield into extensive plastic flow to match 9 times the global strain energy density">
                       <g stroke="var(--text-dim)" stroke-width="1.2" fill="none">
                         <line x1="50" y1="12" x2="50" y2="140"/>
                         <line x1="50" y1="140" x2="300" y2="140"/>
@@ -605,7 +605,7 @@
                     </svg>
                   </div>
                   <div id="localPlotB" class="fragment" data-fragment-index="0" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; min-height:0;">
-                    <svg viewBox="0 0 460 200" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Stress-strain plot of the single-crystal response along the six independent Voigt loading directions, each a distinctly colored curve, with the area under each curve filling in from zero strain and all six reaching their full extent together, in sync with the ramp animation above">
+                    <svg id="localPlotBSvg" viewBox="0 0 460 200" style="width:100%; height:100%; max-height:260px;" role="img" aria-label="Stress-strain plot of the single-crystal response along the six independent Voigt loading directions, each a distinctly colored curve, with the area under each curve filling in from zero strain and all six reaching their full extent together, in sync with the ramp animation above">
                       <defs>
                         <clipPath id="voigtClip0">
                           <rect x="199" y="158" width="0" height="0">
@@ -690,21 +690,40 @@
               '#polycrystalGlobalSvg',
               '#localZoomSvg',
               '#tripleJunctionZoomSvg',
+              '#localPlotASvg',
+              '#localPlotBSvg',
               '#localPlotA svg',
               '#localPlotB svg'
             ];
             selectors.forEach(function(sel){
               var svg = document.querySelector(sel);
-              if (svg && svg.setCurrentTime) {
-                try { svg.setCurrentTime(0); } catch(e){}
+              if (svg) {
+                try {
+                  if (svg.setCurrentTime) svg.setCurrentTime(0);
+                } catch(e){}
+                var anims = svg.querySelectorAll('animate, animateTransform, animateMotion');
+                anims.forEach(function(anim){
+                  try {
+                    if (anim.beginElement) anim.beginElement();
+                  } catch(e){}
+                });
               }
             });
           }
           if (typeof Reveal !== 'undefined') {
             Reveal.on('ready', resetSvgs);
-            Reveal.on('slidechanged', resetSvgs);
-            Reveal.on('fragmentshown', resetSvgs);
-            Reveal.on('fragmenthidden', resetSvgs);
+            Reveal.on('slidechanged', function(event){
+              resetSvgs();
+              requestAnimationFrame(resetSvgs);
+            });
+            Reveal.on('fragmentshown', function(event){
+              resetSvgs();
+              requestAnimationFrame(resetSvgs);
+            });
+            Reveal.on('fragmenthidden', function(event){
+              resetSvgs();
+              requestAnimationFrame(resetSvgs);
+            });
           }
         })();
       </script>
