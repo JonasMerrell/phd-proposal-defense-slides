@@ -605,19 +605,33 @@
           <div class="fig-card fill" style="flex:1 1 auto; min-height:0;">
             <img src="figs/gantt.svg" alt="Gantt chart of the dissertation timeline from 2022 through 2027 rendered directly from gantt.tex."/>
           </div>
-          <!-- Milestone callout including Flight Spectrum Loading -->
-          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; background:var(--surface-1); border:1.5px solid var(--rule); border-radius:8px; padding:10px 16px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
-            <div style="border-left:3px solid var(--obj1); padding-left:10px;">
-              <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--obj1); text-transform:uppercase;">Objective 1 &middot; Complete</div>
-              <div style="font-size:13px; color:var(--text); font-weight:600;">Published in EFM (2024)</div>
+          <!-- Milestone Progress Cards -->
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; width:100%;">
+            <div style="background:var(--surface); border:1px solid var(--rule); border-top:3.5px solid var(--obj1); border-radius:8px; padding:10px 16px; box-shadow:0 1px 4px rgba(0,0,0,0.03); display:flex; flex-direction:column; gap:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:var(--obj1); letter-spacing:0.04em;">OBJECTIVE 1</span>
+                <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; background:rgba(168,69,31,0.12); color:var(--obj1); padding:2px 7px; border-radius:10px; border:1px solid rgba(168,69,31,0.25);">✓ COMPLETE</span>
+              </div>
+              <div style="font-size:14px; color:var(--text); font-weight:700; line-height:1.25;">Published in EFM (2024)</div>
+              <div style="font-size:12px; color:var(--text-dim); line-height:1.3;">Mechanics-informed GPSR SIF surrogates</div>
             </div>
-            <div style="border-left:3px solid var(--obj2); padding-left:10px;">
-              <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--obj2); text-transform:uppercase;">Objective 2 &middot; In Review</div>
-              <div style="font-size:13px; color:var(--text); font-weight:600;">Submitted to IJF (2026)</div>
+
+            <div style="background:var(--surface); border:1px solid var(--rule); border-top:3.5px solid var(--obj2); border-radius:8px; padding:10px 16px; box-shadow:0 1px 4px rgba(0,0,0,0.03); display:flex; flex-direction:column; gap:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:var(--obj2); letter-spacing:0.04em;">OBJECTIVE 2</span>
+                <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; background:rgba(31,122,114,0.12); color:var(--obj2); padding:2px 7px; border-radius:10px; border:1px solid rgba(31,122,114,0.25);">● IN REVIEW</span>
+              </div>
+              <div style="font-size:14px; color:var(--text); font-weight:700; line-height:1.25;">Submitted to IJF (2026)</div>
+              <div style="font-size:12px; color:var(--text-dim); line-height:1.3;">Elastic &kappa; superfeature for crack initiation</div>
             </div>
-            <div style="border-left:3px solid var(--obj3); padding-left:10px;">
-              <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--obj3); text-transform:uppercase;">Objective 3 &middot; By End of 2026</div>
-              <div style="font-size:13px; color:var(--text); font-weight:600;">Flight Spectrum Loading &amp; UQ Integration</div>
+
+            <div style="background:var(--surface); border:1px solid var(--rule); border-top:3.5px solid var(--obj3); border-radius:8px; padding:10px 16px; box-shadow:0 1px 4px rgba(0,0,0,0.03); display:flex; flex-direction:column; gap:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:var(--obj3); letter-spacing:0.04em;">OBJECTIVE 3</span>
+                <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; background:rgba(147,105,26,0.12); color:var(--obj3); padding:2px 7px; border-radius:10px; border:1px solid rgba(147,105,26,0.25);">◐ IN PROGRESS</span>
+              </div>
+              <div style="font-size:14px; color:var(--text); font-weight:700; line-height:1.25;">Targeting End of 2026</div>
+              <div style="font-size:12px; color:var(--text-dim); line-height:1.3;">Flight spectrum loading &amp; active UQ integration</div>
             </div>
           </div>
         </div>
