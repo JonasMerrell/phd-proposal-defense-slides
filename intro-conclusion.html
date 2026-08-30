@@ -250,14 +250,16 @@
                       <!-- Ghost Outline / Powder Bed -->
                       <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>
 
-                      <!-- Animated Printing of EBSD Microstructure + Subsurface Pore -->
+                      <!-- Animated Printing of EBSD Microstructure + Gas Pores -->
                       <g clip-path="url(#lpbfBuildClip)">
                         <g clip-path="url(#dogboneClip2D)">
                           <image href="figs/ebsd_coupon_b.png" x="68" y="34" width="59" height="102" preserveAspectRatio="none"/>
                         </g>
-                        <!-- Small Gas pore near surface -->
-                        <ellipse cx="76" cy="74" rx="4.5" ry="3.5" fill="#0f172a" stroke="#ffffff" stroke-width="0.9"/>
-                        <circle cx="76" cy="74" r="6.5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        <!-- Spherical gas pores in black with white rim inside gauge -->
+                        <circle cx="96" cy="84" r="4.2" fill="#0f172a" stroke="#ffffff" stroke-width="0.9"/>
+                        <circle cx="96" cy="84" r="6.8" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        <circle cx="104" cy="92" r="2.8" fill="#0f172a" stroke="#ffffff" stroke-width="0.8"/>
+                        <circle cx="90" cy="76" r="2.2" fill="#0f172a" stroke="#ffffff" stroke-width="0.8"/>
                       </g>
 
                       <!-- Single-Shot Scanning Laser Beam & Melt Pool -->
@@ -292,11 +294,14 @@
                       <!-- Ghost Outline / Powder Bed -->
                       <path d="M 68,34 L 127,34 L 127,50 C 127,62 112,56 112,68 L 112,102 C 112,114 127,108 127,120 L 127,136 L 68,136 L 68,120 C 68,108 83,114 83,102 L 83,68 C 83,56 68,62 68,50 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>
 
-                      <!-- Animated Printing of EBSD Microstructure (Defect Free) -->
+                      <!-- Animated Printing of EBSD Microstructure + Surface Notch Flaw -->
                       <g clip-path="url(#lpbfBuildClip)">
                         <g clip-path="url(#dogboneClip2D)">
                           <image href="figs/ebsd_coupon_c.png" x="68" y="34" width="59" height="102" preserveAspectRatio="none"/>
                         </g>
+                        <!-- Surface notch flaw on the reduced gauge edge (x=83) -->
+                        <path d="M 83,80 Q 89,84 83,88 Z" fill="#0f172a" stroke="#ffffff" stroke-width="0.9"/>
+                        <circle cx="85" cy="84" r="5.5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
                       </g>
 
                       <!-- Single-Shot Scanning Laser Beam & Melt Pool -->
