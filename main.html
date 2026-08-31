@@ -135,6 +135,36 @@ html, body{ background: var(--bg); }
   font-size: 14px;
   color: var(--text-dim);
   letter-spacing: .08em;
+  cursor: pointer;
+  user-select: none;
+  z-index: 40;
+  transition: color .15s ease;
+}
+.slide-num:hover{
+  color: var(--text);
+}
+.slide-num-input{
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #0f172a);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--accent, #0284c7);
+  border-radius: 4px;
+  padding: 1px 4px;
+  text-align: center;
+  outline: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  width: 44px;
+  box-sizing: border-box;
+}
+.slide-num-input::-webkit-outer-spin-button,
+.slide-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.slide-num-input[type=number] {
+  -moz-appearance: textfield;
 }
 
 h1, h2, h3{ font-family: var(--font-display); font-weight: 800; text-wrap: balance; margin: 0; }
@@ -1145,10 +1175,99 @@ tspan.lbl-dim{ fill: var(--text-dim); }
       sheet.appendChild(body);
     }
     var numEl = sectionEl.querySelector('.slide-num');
+    if(!numEl && sheet){
+      numEl = document.createElement('div');
+      numEl.className = 'slide-num';
+      sheet.appendChild(numEl);
+    }
     if(numEl){
       var n = (idx + 1) < 10 ? '0' + (idx + 1) : '' + (idx + 1);
       numEl.textContent = n + ' / ' + allSections.length;
+      numEl.title = 'Double-click to jump to slide';
     }
+  });
+
+  // Double click slide number to jump to a specific slide
+  document.addEventListener('dblclick', function(e){
+    var numEl = e.target && e.target.closest && e.target.closest('.slide-num');
+    if(!numEl) return;
+    if(numEl.querySelector('.slide-num-input')) return;
+
+    var sectionEl = numEl.closest('section');
+    var totalSections = document.querySelectorAll('.slides > section');
+    var allSectionsArr = Array.prototype.slice.call(totalSections);
+    var slideIdx = allSectionsArr.indexOf(sectionEl);
+    if(slideIdx < 0) slideIdx = Reveal.getIndices().h;
+    var currentNum = slideIdx + 1;
+    var totalSlides = allSectionsArr.length;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    numEl.innerHTML = '';
+    var input = document.createElement('input');
+    input.type = 'number';
+    input.min = '1';
+    input.max = '' + totalSlides;
+    input.value = '' + currentNum;
+    input.className = 'slide-num-input';
+
+    var spanSuffix = document.createElement('span');
+    spanSuffix.textContent = ' / ' + totalSlides;
+
+    numEl.appendChild(input);
+    numEl.appendChild(spanSuffix);
+
+    var isClosing = false;
+    function restore(){
+      var curIdx = allSectionsArr.indexOf(sectionEl);
+      if(curIdx < 0) curIdx = Reveal.getIndices().h;
+      var n = (curIdx + 1) < 10 ? '0' + (curIdx + 1) : '' + (curIdx + 1);
+      numEl.textContent = n + ' / ' + totalSlides;
+    }
+
+    function commit(){
+      if(isClosing) return;
+      isClosing = true;
+      var target = parseInt(input.value, 10);
+      if(!isNaN(target) && target >= 1 && target <= totalSlides){
+        Reveal.slide(target - 1, 0, -1);
+      }
+      restore();
+    }
+
+    function cancel(){
+      if(isClosing) return;
+      isClosing = true;
+      restore();
+    }
+
+    input.addEventListener('keydown', function(evt){
+      evt.stopPropagation();
+      if(evt.key === 'Enter'){
+        evt.preventDefault();
+        commit();
+      } else if(evt.key === 'Escape'){
+        evt.preventDefault();
+        cancel();
+      }
+    });
+    input.addEventListener('keyup', function(evt){ evt.stopPropagation(); });
+    input.addEventListener('keypress', function(evt){ evt.stopPropagation(); });
+    input.addEventListener('click', function(evt){ evt.stopPropagation(); });
+    input.addEventListener('dblclick', function(evt){ evt.stopPropagation(); });
+    input.addEventListener('mousedown', function(evt){ evt.stopPropagation(); });
+
+    input.addEventListener('blur', function(){
+      setTimeout(function(){
+        if(!isClosing){
+          cancel();
+        }
+      }, 60);
+    });
+
+    input.focus();
+    input.select();
   });
 
   // First slide index of each section, so a click on a toc label lands on the
